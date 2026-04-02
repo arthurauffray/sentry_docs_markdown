@@ -1,0 +1,2325 @@
+# Sentry Documentation Structure
+
+This document describes the full structure of the Sentry documentation.
+
+## Naming Conventions
+
+File titles follow the original Sentry document structure with these transformations:
+
+- `index.mdx` → renamed to `{parent_folder}.md` (e.g., `platforms/python/index.mdx` → `platforms/python/python.md`)
+- Other `.mdx` files → `.md` extension
+- Directory hierarchy preserved from the original Sentry docs
+
+## Hierarchy
+
+The documentation is organized into three levels:
+
+1. **Category**: Top-level groups (e.g., `platforms`, `product`, `concepts`, `api`, `organization`)
+2. **Section**: Folders within categories (e.g., `python`, `issues`, `alerts`, `search`)
+3. **Document**: Markdown files containing specific documentation
+
+### Section Notes
+
+- Each section may contain a markdown file with the **same name as the section folder** which serves as an intro (e.g., `/issues/issues.md`)
+- The `platforms/` category contains SDK-specific documentation for 20+ languages/frameworks
+- The `product/` category covers Sentry's product features and UI
+
+---
+
+## Full Structure
+
+### account (3 docs total)
+
+- 📁 **auth-tokens** (1 docs)
+  - 📄 `auth-tokens.md` *(intro)*
+- 📁 **user-settings** (1 docs)
+  - 📄 `user-settings.md` *(intro)*
+- 📄 `account.md`
+
+### ai (16 docs total)
+
+- 📁 **monitoring** (11 docs)
+  - 📄 `monitoring.md` *(intro)*
+  - 📁 **agents** (6 docs)
+    - 📄 `agents.md` *(intro)*
+    - 📄 `costs.md`
+    - 📄 `dashboards.md`
+    - 📄 `getting-started.md`
+    - 📄 `naming.md`
+    - 📄 `privacy.md`
+  - 📁 **conversations** (1 docs)
+    - 📄 `conversations.md` *(intro)*
+  - 📁 **mcp** (3 docs)
+    - 📄 `dashboard.md`
+    - 📄 `getting-started.md`
+    - 📄 `mcp.md` *(intro)*
+- 📄 `agent-skills.md`
+- 📄 `ai.md`
+- 📄 `dotagents.md`
+- 📄 `mcp.md`
+- 📄 `sentry-cli.md`
+
+### api (8 docs total)
+
+- 📁 **guides** (2 docs)
+  - 📄 `create-auth-token.md`
+  - 📄 `teams-tutorial.md`
+- 📄 `api.md`
+- 📄 `auth.md`
+- 📄 `pagination.md`
+- 📄 `permissions.md`
+- 📄 `ratelimits.md`
+- 📄 `requests.md`
+
+### cli (8 docs total)
+
+- 📄 `cli.md`
+- 📄 `configuration.md`
+- 📄 `crons.md`
+- 📄 `dif.md`
+- 📄 `installation.md`
+- 📄 `logs.md`
+- 📄 `releases.md`
+- 📄 `send-event.md`
+
+### concepts (46 docs total)
+
+- 📁 **data-management** (7 docs)
+  - 📄 `data-management.md` *(intro)*
+  - 📄 `size-limits.md`
+  - 📁 **event-grouping** (4 docs)
+    - 📄 `event-grouping.md` *(intro)*
+    - 📄 `fingerprint-rules.md`
+    - 📄 `stack-trace-rules.md`
+    - 📁 **merging-issues** (1 docs)
+      - 📄 `merging-issues.md` *(intro)*
+  - 📁 **filtering** (1 docs)
+    - 📄 `filtering.md` *(intro)*
+- 📁 **key-terms** (11 docs)
+  - 📄 `dsn-explainer.md`
+  - 📄 `extrapolation.md`
+  - 📄 `key-terms.md` *(intro)*
+  - 📄 `sample-rates.md`
+  - 📁 **enrich-data** (1 docs)
+    - 📄 `enrich-data.md` *(intro)*
+  - 📁 **environments** (1 docs)
+    - 📄 `environments.md` *(intro)*
+  - 📁 **tracing** (5 docs)
+    - 📄 `distributed-tracing.md`
+    - 📄 `event-detail.md`
+    - 📄 `span-metrics.md`
+    - 📄 `trace-view.md`
+    - 📄 `tracing.md` *(intro)*
+- 📁 **migration** (1 docs)
+  - 📄 `migration.md` *(intro)*
+- 📁 **otlp** (17 docs)
+  - 📄 `otlp.md` *(intro)*
+  - 📄 `sentry-with-otel.md`
+  - 📁 **direct** (3 docs)
+    - 📄 `direct.md` *(intro)*
+    - 📄 `logs.md`
+    - 📄 `traces.md`
+  - 📁 **forwarding** (12 docs)
+    - 📄 `forwarding.md` *(intro)*
+    - 📁 **pipelines** (5 docs)
+      - 📄 `collector.md`
+      - 📄 `fluentbit.md`
+      - 📄 `pipelines.md` *(intro)*
+      - 📄 `sentry-exporter.md`
+      - 📄 `vector.md`
+    - 📁 **sources** (6 docs)
+      - 📄 `aws-cloudwatch.md`
+      - 📄 `kafka.md`
+      - 📄 `nginx.md`
+      - 📄 `sources.md` *(intro)*
+      - 📄 `syslog.md`
+      - 📄 `windows-events.md`
+- 📁 **search** (9 docs)
+  - 📄 `saved-searches.md`
+  - 📄 `search.md` *(intro)*
+  - 📁 **searchable-properties** (7 docs)
+    - 📄 `events.md`
+    - 📄 `issues.md`
+    - 📄 `releases.md`
+    - 📄 `searchable-properties.md` *(intro)*
+    - 📄 `session-replay.md`
+    - 📄 `spans.md`
+    - 📄 `user-feedback.md`
+- 📄 `concepts.md`
+
+### contributing (28 docs total)
+
+- 📁 **approach** (12 docs)
+  - 📄 `approach.md` *(intro)*
+  - 📁 **product-docs** (2 docs)
+    - 📄 `product-docs.md` *(intro)*
+    - 📄 `write-index.md`
+  - 📁 **sdk-docs** (9 docs)
+    - 📄 `common_content.md`
+    - 📄 `sdk-docs.md` *(intro)*
+    - 📄 `write-configuration.md`
+    - 📄 `write-data-management.md`
+    - 📄 `write-enriching-events.md`
+    - 📄 `write-getting-started.md`
+    - 📄 `write-performance.md`
+    - 📄 `write-quick-start.md`
+    - 📄 `write-usage.md`
+- 📁 **pages** (10 docs)
+  - 📄 `banners.md`
+  - 📄 `charts-diagrams.md`
+  - 📄 `components.md`
+  - 📄 `frontmatter.md`
+  - 📄 `images.md`
+  - 📄 `llm-support.md`
+  - 📄 `pages.md` *(intro)*
+  - 📄 `redirects.md`
+  - 📄 `search.md`
+  - 📄 `variables.md`
+- 📁 **platforms** (3 docs)
+  - 📄 `platforms.md` *(intro)*
+  - 📄 `versioning.md`
+  - 📁 **platform-icons** (1 docs)
+    - 📄 `platform-icons.md` *(intro)*
+- 📄 `contributing.md`
+- 📄 `environment.md`
+- 📄 `linking.md`
+
+### guides (7 docs total)
+
+- 📄 `custom-spans.md`
+- 📄 `guides.md`
+- 📄 `issues-errors.md`
+- 📄 `logs.md`
+- 📄 `metrics.md`
+- 📄 `querying-traces.md`
+- 📄 `session-replay.md`
+
+### organization (119 docs total)
+
+- 📁 **authentication** (8 docs)
+  - 📄 `authentication.md` *(intro)*
+  - 📁 **sso** (6 docs)
+    - 📄 `azure-sso.md`
+    - 📄 `ping-sso.md`
+    - 📄 `saml2.md`
+    - 📄 `sso.md` *(intro)*
+    - 📁 **okta-sso** (2 docs)
+      - 📄 `okta-scim.md`
+      - 📄 `okta-sso.md` *(intro)*
+  - 📁 **two-factor-authentication** (1 docs)
+    - 📄 `two-factor-authentication.md` *(intro)*
+- 📁 **data-storage-location** (1 docs)
+  - 📄 `data-storage-location.md` *(intro)*
+- 📁 **dynamic-sampling** (1 docs)
+  - 📄 `dynamic-sampling.md` *(intro)*
+- 📁 **early-adopter-features** (1 docs)
+  - 📄 `early-adopter-features.md` *(intro)*
+- 📁 **getting-started** (1 docs)
+  - 📄 `getting-started.md` *(intro)*
+- 📁 **integrations** (105 docs)
+  - 📄 `integrations.md` *(intro)*
+  - 📄 `troubleshooting.md`
+  - 📁 **cloud-monitoring** (5 docs)
+    - 📄 `cloud-monitoring.md` *(intro)*
+    - 📁 **aws-lambda** (2 docs)
+      - 📄 `aws-lambda.md` *(intro)*
+      - 📄 `how-it-works.md`
+    - 📁 **cloudflare-workers** (1 docs)
+      - 📄 `cloudflare-workers.md` *(intro)*
+    - 📁 **gcp-cloud-run** (1 docs)
+      - 📄 `gcp-cloud-run.md` *(intro)*
+  - 📁 **compliance** (6 docs)
+    - 📄 `compliance.md` *(intro)*
+    - 📁 **cloudeagle** (1 docs)
+      - 📄 `cloudeagle.md` *(intro)*
+    - 📁 **elba** (1 docs)
+      - 📄 `elba.md` *(intro)*
+    - 📁 **truto** (1 docs)
+      - 📄 `truto.md` *(intro)*
+    - 📁 **vanta** (1 docs)
+      - 📄 `vanta.md` *(intro)*
+    - 📁 **vanta-eu** (1 docs)
+      - 📄 `vanta-eu.md` *(intro)*
+  - 📁 **cursor** (1 docs)
+    - 📄 `cursor.md` *(intro)*
+  - 📁 **data-forwarding** (5 docs)
+    - 📄 `data-forwarding.md` *(intro)*
+    - 📁 **amazon-sqs** (1 docs)
+      - 📄 `amazon-sqs.md` *(intro)*
+    - 📁 **grafana** (1 docs)
+      - 📄 `grafana.md` *(intro)*
+    - 📁 **segment** (1 docs)
+      - 📄 `segment.md` *(intro)*
+    - 📁 **splunk** (1 docs)
+      - 📄 `splunk.md` *(intro)*
+  - 📁 **debugging** (12 docs)
+    - 📄 `debugging.md` *(intro)*
+    - 📁 **apigene** (1 docs)
+      - 📄 `apigene.md` *(intro)*
+    - 📁 **codecomet** (1 docs)
+      - 📄 `codecomet.md` *(intro)*
+    - 📁 **foamai** (1 docs)
+      - 📄 `foamai.md` *(intro)*
+    - 📁 **logicstar** (1 docs)
+      - 📄 `logicstar.md` *(intro)*
+    - 📁 **phoebeai** (1 docs)
+      - 📄 `phoebeai.md` *(intro)*
+    - 📁 **qckfx** (1 docs)
+      - 📄 `qckfx.md` *(intro)*
+    - 📁 **revisedev** (1 docs)
+      - 📄 `revisedev.md` *(intro)*
+    - 📁 **rookout** (1 docs)
+      - 📄 `rookout.md` *(intro)*
+    - 📁 **sevvy** (1 docs)
+      - 📄 `sevvy.md` *(intro)*
+    - 📁 **sourcery** (1 docs)
+      - 📄 `sourcery.md` *(intro)*
+    - 📁 **tembo** (1 docs)
+      - 📄 `tembo.md` *(intro)*
+  - 📁 **deployment** (4 docs)
+    - 📄 `deployment.md` *(intro)*
+    - 📁 **expo** (1 docs)
+      - 📄 `expo.md` *(intro)*
+    - 📁 **heroku** (1 docs)
+      - 📄 `heroku.md` *(intro)*
+    - 📁 **vercel** (1 docs)
+      - 📄 `vercel.md` *(intro)*
+  - 📁 **feature-flag** (8 docs)
+    - 📄 `feature-flag.md` *(intro)*
+    - 📁 **flagsmith** (1 docs)
+      - 📄 `flagsmith.md` *(intro)*
+    - 📁 **generic** (1 docs)
+      - 📄 `generic.md` *(intro)*
+    - 📁 **keyflow** (1 docs)
+      - 📄 `keyflow.md` *(intro)*
+    - 📁 **launchdarkly** (1 docs)
+      - 📄 `launchdarkly.md` *(intro)*
+    - 📁 **split** (1 docs)
+      - 📄 `split.md` *(intro)*
+    - 📁 **statsig** (1 docs)
+      - 📄 `statsig.md` *(intro)*
+    - 📁 **unleash** (1 docs)
+      - 📄 `unleash.md` *(intro)*
+  - 📁 **integration-platform** (16 docs)
+    - 📄 `integration-platform.md` *(intro)*
+    - 📄 `internal-integration.md`
+    - 📄 `public-integration.md`
+    - 📄 `webhooks.md`
+    - 📁 **ui-components** (5 docs)
+      - 📄 `alert-rule-action.md`
+      - 📄 `formfield.md`
+      - 📄 `issue-link.md`
+      - 📄 `stacktrace-link.md`
+      - 📄 `ui-components.md` *(intro)*
+    - 📁 **webhooks** (7 docs)
+      - 📄 `comments.md`
+      - 📄 `errors.md`
+      - 📄 `installation.md`
+      - 📄 `issue-alerts.md`
+      - 📄 `issues.md`
+      - 📄 `metric-alerts.md`
+      - 📄 `seer.md`
+  - 📁 **issue-tracking** (18 docs)
+    - 📄 `issue-tracking.md` *(intro)*
+    - 📄 `sourcegraph.md`
+    - 📁 **asana** (1 docs)
+      - 📄 `asana.md` *(intro)*
+    - 📁 **bugsniff** (1 docs)
+      - 📄 `bugsniff.md` *(intro)*
+    - 📁 **clickup** (1 docs)
+      - 📄 `clickup.md` *(intro)*
+    - 📁 **factory** (1 docs)
+      - 📄 `factory.md` *(intro)*
+    - 📁 **goast** (1 docs)
+      - 📄 `goast.md` *(intro)*
+    - 📁 **height** (1 docs)
+      - 📄 `height.md` *(intro)*
+    - 📁 **incidentio** (1 docs)
+      - 📄 `incidentio.md` *(intro)*
+    - 📁 **jira** (1 docs)
+      - 📄 `jira.md` *(intro)*
+    - 📁 **kitemaker** (1 docs)
+      - 📄 `kitemaker.md` *(intro)*
+    - 📁 **linear** (1 docs)
+      - 📄 `linear.md` *(intro)*
+    - 📁 **makeplane** (1 docs)
+      - 📄 `makeplane.md` *(intro)*
+    - 📁 **sentry-linear-agent** (1 docs)
+      - 📄 `sentry-linear-agent.md` *(intro)*
+    - 📁 **shortcut** (1 docs)
+      - 📄 `shortcut.md` *(intro)*
+    - 📁 **starsling** (1 docs)
+      - 📄 `starsling.md` *(intro)*
+    - 📁 **teamcamp** (1 docs)
+      - 📄 `teamcamp.md` *(intro)*
+    - 📁 **teamwork** (1 docs)
+      - 📄 `teamwork.md` *(intro)*
+  - 📁 **notification-incidents** (14 docs)
+    - 📄 `notification-incidents.md` *(intro)*
+    - 📁 **blar** (1 docs)
+      - 📄 `blar.md` *(intro)*
+    - 📁 **cased** (1 docs)
+      - 📄 `cased.md` *(intro)*
+    - 📁 **discord** (1 docs)
+      - 📄 `discord.md` *(intro)*
+    - 📁 **glueai** (1 docs)
+      - 📄 `glueai.md` *(intro)*
+    - 📁 **msteams** (1 docs)
+      - 📄 `msteams.md` *(intro)*
+    - 📁 **opsgenie** (1 docs)
+      - 📄 `opsgenie.md` *(intro)*
+    - 📁 **pagerduty** (1 docs)
+      - 📄 `pagerduty.md` *(intro)*
+    - 📁 **pagertree** (1 docs)
+      - 📄 `pagertree.md` *(intro)*
+    - 📁 **rootly** (1 docs)
+      - 📄 `rootly.md` *(intro)*
+    - 📁 **signl4** (1 docs)
+      - 📄 `signl4.md` *(intro)*
+    - 📁 **slack** (1 docs)
+      - 📄 `slack.md` *(intro)*
+    - 📁 **spikesh** (1 docs)
+      - 📄 `spikesh.md` *(intro)*
+    - 📁 **telegram-alerts-bot** (1 docs)
+      - 📄 `telegram-alerts-bot.md` *(intro)*
+  - 📁 **session-replay** (6 docs)
+    - 📄 `betterbugs.md`
+    - 📄 `fullstory.md`
+    - 📄 `jam.md`
+    - 📄 `openreplay.md`
+    - 📄 `session-replay.md` *(intro)*
+    - 📁 **atlas** (1 docs)
+      - 📄 `atlas.md` *(intro)*
+  - 📁 **source-code-mgmt** (7 docs)
+    - 📄 `source-code-mgmt.md` *(intro)*
+    - 📁 **azure-devops** (1 docs)
+      - 📄 `azure-devops.md` *(intro)*
+    - 📁 **bitbucket** (1 docs)
+      - 📄 `bitbucket.md` *(intro)*
+    - 📁 **continuedev** (1 docs)
+      - 📄 `continuedev.md` *(intro)*
+    - 📁 **github** (1 docs)
+      - 📄 `github.md` *(intro)*
+    - 📁 **gitlab** (1 docs)
+      - 📄 `gitlab.md` *(intro)*
+    - 📁 **perforce** (1 docs)
+      - 📄 `perforce.md` *(intro)*
+  - 📁 **third-party-integrations** (1 docs)
+    - 📄 `third-party-integrations.md` *(intro)*
+- 📁 **membership** (1 docs)
+  - 📄 `membership.md` *(intro)*
+- 📄 `organization.md`
+
+### platforms (1716 docs total)
+
+- 📁 **android** (107 docs)
+  - 📄 `android.md` *(intro)*
+  - 📁 **build-distribution** (3 docs)
+    - 📄 `auto-update.md`
+    - 📄 `build-distribution.md` *(intro)*
+    - 📄 `install-groups.md`
+  - 📁 **configuration** (16 docs)
+    - 📄 `app-not-respond.md`
+    - 📄 `bill-of-materials.md`
+    - 📄 `configuration.md` *(intro)*
+    - 📄 `draining.md`
+    - 📄 `environments.md`
+    - 📄 `filtering.md`
+    - 📄 `gradle.md`
+    - 📄 `multi-process-apps.md`
+    - 📄 `options.md`
+    - 📄 `pre-release-versions.md`
+    - 📄 `releases.md`
+    - 📄 `sampling.md`
+    - 📄 `shared-environments.md`
+    - 📄 `tombstones.md`
+    - 📄 `using-ndk.md`
+    - 📄 `webview.md`
+  - 📁 **data-management** (9 docs)
+    - 📄 `data-collected.md`
+    - 📄 `data-management.md` *(intro)*
+    - 📁 **debug-files** (6 docs)
+      - 📄 `debug-files.md` *(intro)*
+    - 📁 **sensitive-data** (1 docs)
+      - 📄 `sensitive-data.md` *(intro)*
+  - 📁 **enhance-errors** (4 docs)
+    - 📄 `enhance-errors.md` *(intro)*
+    - 📄 `kotlin-compiler-plugin.md`
+    - 📄 `proguard.md`
+    - 📄 `source-context.md`
+  - 📁 **enriching-events** (12 docs)
+    - 📄 `enriching-events.md` *(intro)*
+    - 📁 **attachments** (1 docs)
+      - 📄 `attachments.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **context** (2 docs)
+      - 📄 `context.md` *(intro)*
+      - 📄 `default-context.md`
+    - 📁 **identify-user** (1 docs)
+      - 📄 `identify-user.md` *(intro)*
+    - 📁 **scopes** (2 docs)
+      - 📄 `index__v7.x.md`
+      - 📄 `scopes.md` *(intro)*
+    - 📁 **screenshots** (1 docs)
+      - 📄 `screenshots.md` *(intro)*
+    - 📁 **tags** (1 docs)
+      - 📄 `tags.md` *(intro)*
+    - 📁 **transaction-name** (1 docs)
+      - 📄 `transaction-name.md` *(intro)*
+    - 📁 **viewhierarchy** (1 docs)
+      - 📄 `viewhierarchy.md` *(intro)*
+  - 📁 **feature-flags** (1 docs)
+    - 📄 `feature-flags.md` *(intro)*
+  - 📁 **features** (1 docs)
+    - 📄 `features.md` *(intro)*
+  - 📁 **integrations** (15 docs)
+    - 📄 `integrations.md` *(intro)*
+    - 📁 **apollo2** (1 docs)
+      - 📄 `apollo2.md` *(intro)*
+    - 📁 **apollo3** (1 docs)
+      - 📄 `apollo3.md` *(intro)*
+    - 📁 **apollo4** (1 docs)
+      - 📄 `apollo4.md` *(intro)*
+    - 📁 **file-io** (1 docs)
+      - 📄 `file-io.md` *(intro)*
+    - 📁 **fragment** (1 docs)
+      - 📄 `fragment.md` *(intro)*
+    - 📁 **jetpack-compose** (1 docs)
+      - 📄 `jetpack-compose.md` *(intro)*
+    - 📁 **ktor-client** (1 docs)
+      - 📄 `ktor-client.md` *(intro)*
+    - 📁 **launchdarkly** (1 docs)
+      - 📄 `launchdarkly.md` *(intro)*
+    - 📁 **logcat** (1 docs)
+      - 📄 `logcat.md` *(intro)*
+    - 📁 **navigation** (1 docs)
+      - 📄 `navigation.md` *(intro)*
+    - 📁 **okhttp** (1 docs)
+      - 📄 `okhttp.md` *(intro)*
+    - 📁 **room-and-sqlite** (1 docs)
+      - 📄 `room-and-sqlite.md` *(intro)*
+    - 📁 **spotlight** (1 docs)
+      - 📄 `spotlight.md` *(intro)*
+    - 📁 **timber** (1 docs)
+      - 📄 `timber.md` *(intro)*
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+  - 📁 **manual-setup** (1 docs)
+    - 📄 `manual-setup.md` *(intro)*
+  - 📁 **metrics** (1 docs)
+    - 📄 `metrics.md` *(intro)*
+  - 📁 **migration** (15 docs)
+    - 📄 `gradle-plugin-v1-to-v2.md`
+    - 📄 `gradle-plugin-v2-to-v3.md`
+    - 📄 `gradle-plugin-v3-to-v4.md`
+    - 📄 `migration.md` *(intro)*
+    - 📄 `timber-v5-6-2.md`
+    - 📄 `v1-to-v2.md`
+    - 📄 `v2-to-v3.md`
+    - 📄 `v4-1-to-v4-2.md`
+    - 📄 `v4-3-to-v5.md`
+    - 📄 `v5-to-v6.md`
+    - 📄 `v6-14-to-v6-15.md`
+    - 📄 `v6-2-to-v6-3.md`
+    - 📄 `v6-to-v6-2.md`
+    - 📄 `v6-to-v7.md`
+    - 📄 `v7-to-v8.md`
+  - 📁 **overhead** (1 docs)
+    - 📄 `overhead.md` *(intro)*
+  - 📁 **profiling** (2 docs)
+    - 📄 `profiling.md` *(intro)*
+    - 📁 **troubleshooting** (1 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+  - 📁 **releases** (1 docs)
+    - 📄 `releases.md` *(intro)*
+  - 📁 **session-replay** (5 docs)
+    - 📄 `configuration.md`
+    - 📄 `performance-overhead.md`
+    - 📄 `session-replay.md` *(intro)*
+    - 📄 `troubleshooting.md`
+    - 📁 **privacy** (1 docs)
+      - 📄 `privacy.md` *(intro)*
+  - 📁 **size-analysis** (2 docs)
+    - 📄 `insights.md`
+    - 📄 `size-analysis.md` *(intro)*
+  - 📁 **tracing** (9 docs)
+    - 📄 `tracing.md` *(intro)*
+    - 📁 **instrumentation** (5 docs)
+      - 📄 `automatic-instrumentation.md`
+      - 📄 `custom-instrumentation.md`
+      - 📄 `instrumentation.md` *(intro)*
+      - 📄 `perf-v2.md`
+      - 📄 `performance-metrics.md`
+    - 📁 **trace-propagation** (3 docs)
+      - 📄 `trace-propagation.md` *(intro)*
+  - 📁 **troubleshooting** (2 docs)
+    - 📄 `troubleshooting.md` *(intro)*
+    - 📁 **mixed-versions** (1 docs)
+      - 📄 `mixed-versions.md` *(intro)*
+  - 📁 **usage** (3 docs)
+    - 📄 `usage.md` *(intro)*
+    - 📁 **sdk-fingerprinting** (1 docs)
+      - 📄 `sdk-fingerprinting.md` *(intro)*
+    - 📁 **set-level** (1 docs)
+      - 📄 `set-level.md` *(intro)*
+  - 📁 **user-feedback** (2 docs)
+    - 📄 `user-feedback.md` *(intro)*
+    - 📁 **configuration** (1 docs)
+      - 📄 `configuration.md` *(intro)*
+- 📁 **apple** (94 docs)
+  - 📄 `apple.md` *(intro)*
+  - 📁 **common** (78 docs)
+    - 📄 `common.md` *(intro)*
+    - 📁 **configuration** (16 docs)
+      - 📄 `app-hangs.md`
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `draining.md`
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `graphql-operation-tracking.md`
+      - 📄 `http-client-errors.md`
+      - 📄 `metric-kit.md`
+      - 📄 `options.md`
+      - 📄 `out-of-memory.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+      - 📄 `shared-environments.md`
+      - 📄 `swizzling.md`
+      - 📄 `watchdog-terminations.md`
+      - 📄 `webview.md`
+    - 📁 **data-management** (10 docs)
+      - 📄 `apple-privacy-manifest.md`
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **dsym** (1 docs)
+      - 📄 `dsym.md` *(intro)*
+    - 📁 **enriching-events** (9 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **features** (2 docs)
+      - 📄 `experimental-features.md`
+      - 📄 `features.md` *(intro)*
+    - 📁 **install** (5 docs)
+      - 📄 `carthage.md`
+      - 📄 `cocoapods.md`
+      - 📄 `install.md` *(intro)*
+      - 📄 `manual-install.md`
+      - 📄 `swift-package-manager.md`
+    - 📁 **integrations** (2 docs)
+      - 📄 `default.md`
+      - 📄 `integrations.md` *(intro)*
+    - 📁 **logs** (1 docs)
+      - 📄 `logs.md` *(intro)*
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
+    - 📁 **migration** (6 docs)
+      - 📄 `migration.md` *(intro)*
+      - 📄 `v4-to-v5.md`
+      - 📄 `v5-to-v6.md`
+      - 📄 `v6-to-v7.md`
+      - 📄 `v7-to-v8.md`
+      - 📄 `v8-to-v9.md`
+    - 📁 **overhead** (1 docs)
+      - 📄 `overhead.md` *(intro)*
+    - 📁 **profiling** (2 docs)
+      - 📄 `profiling.md` *(intro)*
+    - 📁 **releases** (1 docs)
+      - 📄 `releases.md` *(intro)*
+    - 📁 **session-replay** (4 docs)
+      - 📄 `customredact.md`
+      - 📄 `performance-overhead.md`
+      - 📄 `session-replay.md` *(intro)*
+      - 📄 `troubleshooting.md`
+    - 📁 **sourcecontext** (1 docs)
+      - 📄 `sourcecontext.md` *(intro)*
+    - 📁 **tracing** (8 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **troubleshooting** (1 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+    - 📁 **usage** (4 docs)
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (2 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (15 docs)
+    - 📁 **ios** (7 docs)
+      - 📄 `manual-setup.md`
+    - 📁 **macos** (2 docs)
+      - 📄 `macos.md` *(intro)*
+    - 📁 **tvos** (2 docs)
+      - 📄 `tvos.md` *(intro)*
+    - 📁 **visionos** (2 docs)
+      - 📄 `visionos.md` *(intro)*
+    - 📁 **watchos** (2 docs)
+      - 📄 `watchos.md` *(intro)*
+- 📁 **dart** (120 docs)
+  - 📁 **common** (43 docs)
+    - 📄 `common.md` *(intro)*
+    - 📁 **configuration** (6 docs)
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+    - 📁 **data-management** (3 docs)
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **debug-symbols** (1 docs)
+      - 📄 `debug-symbols.md` *(intro)*
+    - 📁 **enriching-events** (8 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **feature-flags** (1 docs)
+      - 📄 `feature-flags.md` *(intro)*
+    - 📁 **features** (1 docs)
+      - 📄 `features.md` *(intro)*
+    - 📁 **integrations** (6 docs)
+      - 📄 `dio.md`
+      - 📄 `file.md`
+      - 📄 `firebase-remote-config.md`
+      - 📄 `http-integration.md`
+      - 📄 `integrations.md` *(intro)*
+      - 📄 `logging.md`
+    - 📁 **logs** (1 docs)
+      - 📄 `logs.md` *(intro)*
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
+    - 📁 **migration** (1 docs)
+      - 📄 `migration.md` *(intro)*
+    - 📁 **overhead** (1 docs)
+      - 📄 `overhead.md` *(intro)*
+    - 📁 **tracing** (8 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **usage** (3 docs)
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (1 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (77 docs)
+    - 📁 **flutter** (77 docs)
+      - 📄 `flutter.md` *(intro)*
+      - 📄 `manual-setup.md`
+      - 📄 `migration.md`
+      - 📄 `native-init.md`
+      - 📄 `troubleshooting.md`
+- 📁 **dotnet** (94 docs)
+  - 📄 `dotnet.md` *(intro)*
+  - 📁 **common** (61 docs)
+    - 📄 `common.md` *(intro)*
+    - 📄 `legacy-sdk.md`
+    - 📄 `troubleshooting.md`
+    - 📄 `unit-testing.md`
+    - 📁 **configuration** (13 docs)
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `diagnostic-logger.md`
+      - 📄 `disable-integrations.md`
+      - 📄 `draining.md`
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `graphql-client-errors.md`
+      - 📄 `heap-dumps.md`
+      - 📄 `http-client-errors.md`
+      - 📄 `msbuild.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+    - 📁 **crons** (2 docs)
+      - 📄 `crons.md` *(intro)*
+    - 📁 **data-management** (9 docs)
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **enriching-events** (9 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **logs** (1 docs)
+      - 📄 `logs.md` *(intro)*
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
+    - 📁 **migration** (1 docs)
+      - 📄 `migration.md` *(intro)*
+    - 📁 **profiling** (2 docs)
+      - 📄 `profiling.md` *(intro)*
+    - 📁 **security-policy-reporting** (1 docs)
+      - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **tracing** (13 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **usage** (3 docs)
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (2 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (32 docs)
+    - 📁 **android** (1 docs)
+      - 📄 `android.md` *(intro)*
+    - 📁 **apple** (1 docs)
+      - 📄 `apple.md` *(intro)*
+    - 📁 **aspnet** (4 docs)
+      - 📄 `aspnet.md` *(intro)*
+      - 📄 `troubleshooting.md`
+    - 📁 **aspnetcore** (4 docs)
+      - 📄 `aspnetcore.md` *(intro)*
+      - 📄 `builtin-sampling-context.md`
+      - 📄 `features.md`
+    - 📁 **aws-lambda** (1 docs)
+      - 📄 `aws-lambda.md` *(intro)*
+    - 📁 **azure-functions-worker** (1 docs)
+      - 📄 `azure-functions-worker.md` *(intro)*
+    - 📁 **blazor-webassembly** (1 docs)
+      - 📄 `blazor-webassembly.md` *(intro)*
+    - 📁 **entityframework** (2 docs)
+      - 📄 `entityframework.md` *(intro)*
+      - 📄 `troubleshooting.md`
+    - 📁 **extensions-logging** (1 docs)
+      - 📄 `extensions-logging.md` *(intro)*
+    - 📁 **google-cloud-functions** (1 docs)
+      - 📄 `google-cloud-functions.md` *(intro)*
+    - 📁 **log4net** (1 docs)
+      - 📄 `log4net.md` *(intro)*
+    - 📁 **maui** (2 docs)
+      - 📄 `maui.md` *(intro)*
+    - 📁 **nlog** (2 docs)
+      - 📄 `nlog.md` *(intro)*
+    - 📁 **serilog** (1 docs)
+      - 📄 `serilog.md` *(intro)*
+    - 📁 **winforms** (1 docs)
+      - 📄 `winforms.md` *(intro)*
+    - 📁 **winui** (1 docs)
+      - 📄 `winui.md` *(intro)*
+    - 📁 **wpf** (1 docs)
+      - 📄 `wpf.md` *(intro)*
+    - 📁 **xamarin** (6 docs)
+      - 📄 `ignoring-exceptions.md`
+      - 📄 `troubleshooting.md`
+      - 📄 `xamarin.md` *(intro)*
+- 📁 **elixir** (31 docs)
+  - 📄 `elixir.md` *(intro)*
+  - 📄 `migration.md`
+  - 📁 **configuration** (6 docs)
+    - 📄 `configuration.md` *(intro)*
+    - 📄 `environments.md`
+    - 📄 `filtering.md`
+    - 📄 `logging.md`
+    - 📄 `options.md`
+    - 📄 `releases.md`
+  - 📁 **crons** (2 docs)
+    - 📄 `crons.md` *(intro)*
+    - 📄 `troubleshooting.md`
+  - 📁 **data-management** (3 docs)
+    - 📄 `data-collected.md`
+    - 📄 `data-management.md` *(intro)*
+    - 📁 **sensitive-data** (1 docs)
+      - 📄 `sensitive-data.md` *(intro)*
+  - 📁 **enriching-events** (5 docs)
+    - 📄 `enriching-events.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **context** (1 docs)
+      - 📄 `context.md` *(intro)*
+    - 📁 **identify-user** (1 docs)
+      - 📄 `identify-user.md` *(intro)*
+    - 📁 **tags** (1 docs)
+      - 📄 `tags.md` *(intro)*
+  - 📁 **integrations** (5 docs)
+    - 📄 `integrations.md` *(intro)*
+    - 📁 **oban** (1 docs)
+      - 📄 `oban.md` *(intro)*
+    - 📁 **plug_and_phoenix** (1 docs)
+      - 📄 `plug_and_phoenix.md` *(intro)*
+    - 📁 **quantum** (1 docs)
+      - 📄 `quantum.md` *(intro)*
+    - 📁 **telemetry** (1 docs)
+      - 📄 `telemetry.md` *(intro)*
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+  - 📁 **security-policy-reporting** (1 docs)
+    - 📄 `security-policy-reporting.md` *(intro)*
+  - 📁 **tracing** (1 docs)
+    - 📄 `tracing.md` *(intro)*
+  - 📁 **usage** (3 docs)
+    - 📄 `usage.md` *(intro)*
+    - 📁 **sdk-fingerprinting** (1 docs)
+      - 📄 `sdk-fingerprinting.md` *(intro)*
+    - 📁 **set-level** (1 docs)
+      - 📄 `set-level.md` *(intro)*
+  - 📁 **user-feedback** (2 docs)
+    - 📄 `user-feedback.md` *(intro)*
+    - 📁 **configuration** (1 docs)
+      - 📄 `configuration.md` *(intro)*
+- 📁 **go** (63 docs)
+  - 📁 **common** (51 docs)
+    - 📄 `common.md` *(intro)*
+    - 📄 `migration.md`
+    - 📄 `troubleshooting.md`
+    - 📁 **configuration** (8 docs)
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `draining.md`
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+      - 📄 `transports.md`
+    - 📁 **crons** (1 docs)
+      - 📄 `crons.md` *(intro)*
+    - 📁 **data-management** (3 docs)
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **enriching-events** (8 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **integrations** (1 docs)
+      - 📄 `integrations.md` *(intro)*
+    - 📁 **logs** (5 docs)
+      - 📄 `logrus.md`
+      - 📄 `logs.md` *(intro)*
+      - 📄 `slog.md`
+      - 📄 `zap.md`
+      - 📄 `zerolog.md`
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
+    - 📁 **security-policy-reporting** (1 docs)
+      - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **tracing** (12 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **usage** (6 docs)
+      - 📄 `concurrency.md`
+      - 📄 `panics.md`
+      - 📄 `serverless.md`
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (2 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (7 docs)
+    - 📁 **echo** (1 docs)
+      - 📄 `echo.md` *(intro)*
+    - 📁 **fasthttp** (1 docs)
+      - 📄 `fasthttp.md` *(intro)*
+    - 📁 **fiber** (1 docs)
+      - 📄 `fiber.md` *(intro)*
+    - 📁 **gin** (1 docs)
+      - 📄 `gin.md` *(intro)*
+    - 📁 **http** (1 docs)
+      - 📄 `http.md` *(intro)*
+    - 📁 **iris** (1 docs)
+      - 📄 `iris.md` *(intro)*
+    - 📁 **negroni** (1 docs)
+      - 📄 `negroni.md` *(intro)*
+  - 📁 **legacy-sdk** (5 docs)
+    - 📄 `config.md`
+    - 📄 `context.md`
+    - 📄 `integrations.md`
+    - 📄 `legacy-sdk.md` *(intro)*
+    - 📄 `usage.md`
+- 📁 **godot** (28 docs)
+  - 📄 `godot.md` *(intro)*
+  - 📁 **configuration** (9 docs)
+    - 📄 `android.md`
+    - 📄 `configuration.md` *(intro)*
+    - 📄 `environments.md`
+    - 📄 `filtering.md`
+    - 📄 `options.md`
+    - 📄 `releases.md`
+    - 📄 `sampling.md`
+    - 📄 `stack-traces.md`
+    - 📄 `steam.md`
+  - 📁 **data-management** (4 docs)
+    - 📄 `data-collected.md`
+    - 📄 `data-management.md` *(intro)*
+    - 📁 **sensitive-data** (1 docs)
+      - 📄 `sensitive-data.md` *(intro)*
+    - 📁 **store-minidumps-as-attachments** (1 docs)
+      - 📄 `store-minidumps-as-attachments.md` *(intro)*
+  - 📁 **enriching-events** (8 docs)
+    - 📄 `enriching-events.md` *(intro)*
+    - 📁 **attachments** (1 docs)
+      - 📄 `attachments.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **context** (1 docs)
+      - 📄 `context.md` *(intro)*
+    - 📁 **identify-user** (1 docs)
+      - 📄 `identify-user.md` *(intro)*
+    - 📁 **screenshots** (1 docs)
+      - 📄 `screenshots.md` *(intro)*
+    - 📁 **tags** (1 docs)
+      - 📄 `tags.md` *(intro)*
+    - 📁 **view-hierarchy** (1 docs)
+      - 📄 `view-hierarchy.md` *(intro)*
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+  - 📁 **metrics** (1 docs)
+    - 📄 `metrics.md` *(intro)*
+  - 📁 **migration** (1 docs)
+    - 📄 `migration.md` *(intro)*
+  - 📁 **usage** (2 docs)
+    - 📄 `usage.md` *(intro)*
+    - 📁 **set-level** (1 docs)
+      - 📄 `set-level.md` *(intro)*
+  - 📁 **user-feedback** (1 docs)
+    - 📄 `user-feedback.md` *(intro)*
+- 📁 **java** (112 docs)
+  - 📄 `usage.md`
+  - 📁 **common** (95 docs)
+    - 📄 `common.md` *(intro)*
+    - 📁 **async** (1 docs)
+      - 📄 `async.md` *(intro)*
+    - 📁 **configuration** (8 docs)
+      - 📄 `bill-of-materials.md`
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `draining.md`
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+    - 📁 **crons** (2 docs)
+      - 📄 `crons.md` *(intro)*
+      - 📄 `troubleshooting.md`
+    - 📁 **data-management** (3 docs)
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **enriching-events** (9 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **feature-flags** (1 docs)
+      - 📄 `feature-flags.md` *(intro)*
+    - 📁 **gradle** (1 docs)
+      - 📄 `gradle.md` *(intro)*
+    - 📁 **integrations** (12 docs)
+      - 📄 `caffeine.md`
+      - 📄 `ehcache.md`
+      - 📄 `graphql.md`
+      - 📄 `graphql22.md`
+      - 📄 `integrations.md` *(intro)*
+      - 📄 `jcache.md`
+      - 📄 `launchdarkly.md`
+      - 📄 `openfeature.md`
+      - 📄 `quartz.md`
+      - 📄 `reactor.md`
+      - 📄 `redis.md`
+      - 📄 `spotlight.md`
+    - 📁 **legacy** (10 docs)
+      - 📄 `legacy.md` *(intro)*
+      - 📄 `migration.md`
+      - 📄 `usage.md`
+    - 📁 **logs** (1 docs)
+      - 📄 `logs.md` *(intro)*
+    - 📁 **maven** (1 docs)
+      - 📄 `maven.md` *(intro)*
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
+    - 📁 **migration** (7 docs)
+      - 📄 `1.x-to-4.x.md`
+      - 📄 `4.1-to-4.2.md`
+      - 📄 `4.3-to-5.0.md`
+      - 📄 `5.x-to-6.0.md`
+      - 📄 `6.x-to-7.0.md`
+      - 📄 `7.x-to-8.0.md`
+      - 📄 `migration.md` *(intro)*
+    - 📁 **opentelemetry** (8 docs)
+      - 📄 `opentelemetry.md` *(intro)*
+    - 📁 **profiling** (1 docs)
+      - 📄 `profiling.md` *(intro)*
+    - 📁 **security-policy-reporting** (1 docs)
+      - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **source-context** (1 docs)
+      - 📄 `source-context.md` *(intro)*
+    - 📁 **tracing** (19 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **troubleshooting** (3 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+    - 📁 **usage** (3 docs)
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (1 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (16 docs)
+    - 📁 **jul** (2 docs)
+    - 📁 **log4j2** (1 docs)
+      - 📄 `advanced_usage.md`
+    - 📁 **logback** (2 docs)
+    - 📁 **spring** (3 docs)
+      - 📄 `advanced-usage.md`
+      - 📄 `spring.md` *(intro)*
+    - 📁 **spring-boot** (8 docs)
+      - 📄 `advanced-usage.md`
+      - 📄 `record-user.md`
+      - 📄 `spring-boot.md` *(intro)*
+      - 📄 `webflux.md`
+- 📁 **javascript** (451 docs)
+  - 📁 **common** (204 docs)
+    - 📄 `common.md` *(intro)*
+    - 📄 `sampling.md`
+    - 📁 **ai-agent-monitoring** (2 docs)
+      - 📄 `ai-agent-monitoring.md` *(intro)*
+      - 📄 `mastra.md`
+    - 📁 **ai-agent-monitoring-browser** (1 docs)
+      - 📄 `ai-agent-monitoring-browser.md` *(intro)*
+    - 📁 **best-practices** (7 docs)
+      - 📄 `best-practices.md` *(intro)*
+      - 📄 `micro-frontends.md`
+      - 📄 `multiple-sentry-instances.md`
+      - 📄 `offline-caching.md`
+      - 📄 `sentry-testkit.md`
+      - 📄 `shared-environments.md`
+      - 📄 `web-workers.md`
+    - 📁 **configuration** (99 docs)
+      - 📄 `apis.md`
+      - 📄 `async-context.md`
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `event-loop-block.md`
+      - 📄 `filtering.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `transports.md`
+      - 📄 `tree-shaking.md`
+    - 📁 **crons** (2 docs)
+      - 📄 `crons.md` *(intro)*
+      - 📄 `troubleshooting.md`
+    - 📁 **data-management** (9 docs)
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **enriching-events** (10 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **feature-flags** (1 docs)
+      - 📄 `feature-flags.md` *(intro)*
+    - 📁 **install** (9 docs)
+      - 📄 `commonjs.md`
+      - 📄 `esm-without-import.md`
+      - 📄 `esm.md`
+      - 📄 `esm__v8.x.md`
+      - 📄 `install.md` *(intro)*
+      - 📄 `late-initialization.md`
+      - 📄 `lightweight.md`
+      - 📄 `loader.md`
+      - 📄 `npm.md`
+    - 📁 **logs** (1 docs)
+      - 📄 `logs.md` *(intro)*
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
+    - 📁 **migration** (9 docs)
+      - 📄 `migration.md` *(intro)*
+      - 📄 `v4-to-v5_v6.md`
+      - 📄 `v6-to-v7.md`
+      - 📄 `v8-to-v9.md`
+      - 📄 `v9-to-v10.md`
+    - 📁 **opentelemetry** (3 docs)
+      - 📄 `custom-setup.md`
+      - 📄 `opentelemetry.md` *(intro)*
+      - 📄 `using-opentelemetry-apis.md`
+    - 📁 **profiling** (1 docs)
+      - 📄 `profiling.md` *(intro)*
+    - 📁 **security-policy-reporting** (1 docs)
+      - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **session-replay** (6 docs)
+      - 📄 `configuration.md`
+      - 📄 `issue-types.md`
+      - 📄 `privacy.md`
+      - 📄 `session-replay.md` *(intro)*
+      - 📄 `troubleshooting.md`
+      - 📄 `understanding-sessions.md`
+    - 📁 **sourcemaps** (20 docs)
+      - 📄 `sourcemaps.md` *(intro)*
+    - 📁 **tracing** (14 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **troubleshooting** (2 docs)
+      - 📄 `supported-browsers.md`
+      - 📄 `troubleshooting.md` *(intro)*
+    - 📁 **usage** (1 docs)
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (3 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (240 docs)
+    - 📁 **angular** (6 docs)
+      - 📄 `angular.md` *(intro)*
+      - 📄 `angular1.md`
+      - 📄 `manual-setup.md`
+    - 📁 **astro** (4 docs)
+      - 📄 `astro.md` *(intro)*
+    - 📁 **aws-lambda** (15 docs)
+      - 📄 `aws-lambda.md` *(intro)*
+      - 📄 `troubleshooting.md`
+    - 📁 **azure-functions** (3 docs)
+      - 📄 `azure-functions.md` *(intro)*
+    - 📁 **bun** (2 docs)
+      - 📄 `bun.md` *(intro)*
+    - 📁 **capacitor** (12 docs)
+      - 📄 `capacitor.md` *(intro)*
+      - 📄 `dsym.md`
+      - 📄 `ionic.md`
+      - 📄 `troubleshooting.md`
+    - 📁 **cloudflare** (15 docs)
+      - 📄 `cloudflare.md` *(intro)*
+    - 📁 **connect** (3 docs)
+      - 📄 `connect.md` *(intro)*
+    - 📁 **cordova** (4 docs)
+      - 📄 `cordova.md` *(intro)*
+      - 📄 `ionic.md`
+      - 📄 `troubleshooting.md`
+      - 📄 `upload-debug.md`
+    - 📁 **deno** (3 docs)
+      - 📄 `deno.md` *(intro)*
+    - 📁 **effect** (1 docs)
+      - 📄 `effect.md` *(intro)*
+    - 📁 **electron** (21 docs)
+      - 📄 `electron.md` *(intro)*
+    - 📁 **ember** (3 docs)
+      - 📄 `ember.md` *(intro)*
+    - 📁 **express** (4 docs)
+      - 📄 `express.md` *(intro)*
+      - 📄 `index__v7.x.md`
+    - 📁 **fastify** (4 docs)
+      - 📄 `fastify.md` *(intro)*
+    - 📁 **firebase** (1 docs)
+      - 📄 `firebase.md` *(intro)*
+    - 📁 **gatsby** (4 docs)
+      - 📄 `gatsby.md` *(intro)*
+    - 📁 **gcp-functions** (3 docs)
+      - 📄 `gcp-functions.md` *(intro)*
+    - 📁 **hapi** (3 docs)
+      - 📄 `hapi.md` *(intro)*
+    - 📁 **hono** (1 docs)
+      - 📄 `hono.md` *(intro)*
+    - 📁 **koa** (3 docs)
+      - 📄 `koa.md` *(intro)*
+    - 📁 **nestjs** (14 docs)
+      - 📄 `nestjs.md` *(intro)*
+    - 📁 **nextjs** (14 docs)
+      - 📄 `nextjs.md` *(intro)*
+    - 📁 **node** (10 docs)
+      - 📄 `node.md` *(intro)*
+    - 📁 **nuxt** (15 docs)
+      - 📄 `manual-setup.md`
+      - 📄 `nuxt.md` *(intro)*
+    - 📁 **react** (12 docs)
+      - 📄 `react.md` *(intro)*
+    - 📁 **react-router** (7 docs)
+      - 📄 `manual-setup.md`
+      - 📄 `react-router.md` *(intro)*
+    - 📁 **remix** (8 docs)
+      - 📄 `manual-setup.md`
+      - 📄 `manual-setup__v8.x.md`
+      - 📄 `remix.md` *(intro)*
+    - 📁 **solid** (5 docs)
+      - 📄 `solid.md` *(intro)*
+    - 📁 **solidstart** (12 docs)
+      - 📄 `solidstart.md` *(intro)*
+    - 📁 **svelte** (3 docs)
+      - 📄 `svelte.md` *(intro)*
+    - 📁 **sveltekit** (10 docs)
+      - 📄 `manual-setup.md`
+      - 📄 `manual-setup__v10.7.0.md`
+      - 📄 `manual-setup__v8.x.md`
+      - 📄 `sveltekit.md` *(intro)*
+    - 📁 **tanstackstart-react** (8 docs)
+      - 📄 `tanstackstart-react.md` *(intro)*
+    - 📁 **vue** (6 docs)
+      - 📄 `vue.md` *(intro)*
+    - 📁 **wasm** (1 docs)
+      - 📄 `wasm.md` *(intro)*
+  - 📁 **legacy-sdk** (7 docs)
+    - 📄 `config.md`
+    - 📄 `install.md`
+    - 📄 `integrations.md`
+    - 📄 `legacy-sdk.md` *(intro)*
+    - 📄 `sourcemaps.md`
+    - 📄 `tips.md`
+    - 📄 `usage.md`
+- 📁 **kotlin** (33 docs)
+  - 📄 `kotlin.md` *(intro)*
+  - 📁 **guides** (32 docs)
+    - 📁 **compose-multiplatform** (1 docs)
+      - 📄 `compose-multiplatform.md` *(intro)*
+    - 📁 **kotlin-multiplatform** (31 docs)
+      - 📄 `initialization-strategies.md`
+      - 📄 `kotlin-multiplatform.md` *(intro)*
+      - 📄 `native-access-sdk.md`
+      - 📄 `troubleshooting.md`
+- 📁 **native** (56 docs)
+  - 📁 **advanced-usage** (6 docs)
+    - 📄 `advanced-usage.md` *(intro)*
+    - 📁 **backend-tradeoffs** (1 docs)
+      - 📄 `backend-tradeoffs.md` *(intro)*
+    - 📁 **container-environments** (1 docs)
+      - 📄 `container-environments.md` *(intro)*
+    - 📁 **external-crash-reporter** (1 docs)
+      - 📄 `external-crash-reporter.md` *(intro)*
+    - 📁 **signal-handling** (1 docs)
+      - 📄 `signal-handling.md` *(intro)*
+    - 📁 **stack-overflow-handling** (1 docs)
+      - 📄 `stack-overflow-handling.md` *(intro)*
+  - 📁 **common** (39 docs)
+    - 📄 `common.md` *(intro)*
+    - 📄 `debug-information.md`
+    - 📁 **configuration** (7 docs)
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `draining.md`
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+    - 📁 **data-management** (10 docs)
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **enriching-events** (10 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **security-policy-reporting** (1 docs)
+      - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **tracing** (6 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **usage** (3 docs)
+      - 📄 `usage.md` *(intro)*
+  - 📁 **configuration** (3 docs)
+    - 📄 `transports.md`
+    - 📁 **backends** (2 docs)
+      - 📄 `backends.md` *(intro)*
+      - 📄 `crashpad.md`
+  - 📁 **guides** (4 docs)
+    - 📁 **breakpad** (1 docs)
+      - 📄 `breakpad.md` *(intro)*
+    - 📁 **crashpad** (1 docs)
+      - 📄 `crashpad.md` *(intro)*
+    - 📁 **minidumps** (1 docs)
+      - 📄 `minidumps.md` *(intro)*
+    - 📁 **wasm** (1 docs)
+      - 📄 `wasm.md` *(intro)*
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+  - 📁 **metrics** (1 docs)
+    - 📄 `metrics.md` *(intro)*
+  - 📁 **usage** (1 docs)
+    - 📄 `crashes.md`
+  - 📁 **user-feedback** (1 docs)
+    - 📄 `user-feedback.md` *(intro)*
+- 📁 **nintendo-switch** (1 docs)
+  - 📄 `nintendo-switch.md` *(intro)*
+- 📁 **php** (68 docs)
+  - 📄 `php.md` *(intro)*
+  - 📁 **common** (38 docs)
+    - 📁 **configuration** (6 docs)
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+    - 📁 **crons** (1 docs)
+      - 📄 `crons.md` *(intro)*
+    - 📁 **data-management** (3 docs)
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **enriching-events** (5 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **feature-flags** (1 docs)
+      - 📄 `feature-flags.md` *(intro)*
+    - 📁 **integrations** (2 docs)
+      - 📄 `integrations.md` *(intro)*
+      - 📄 `monolog.md`
+    - 📁 **logs** (1 docs)
+      - 📄 `logs.md` *(intro)*
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
+    - 📁 **profiling** (1 docs)
+      - 📄 `profiling.md` *(intro)*
+    - 📁 **security-policy-reporting** (1 docs)
+      - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **tracing** (10 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **troubleshooting** (1 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+    - 📁 **usage** (3 docs)
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (2 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (25 docs)
+    - 📁 **laravel** (16 docs)
+      - 📄 `laravel.md` *(intro)*
+    - 📁 **symfony** (9 docs)
+      - 📄 `symfony.md` *(intro)*
+  - 📁 **legacy-sdk** (4 docs)
+    - 📄 `config.md`
+    - 📄 `integrations.md`
+    - 📄 `legacy-sdk.md` *(intro)*
+    - 📄 `usage.md`
+- 📁 **playstation** (1 docs)
+  - 📄 `playstation.md` *(intro)*
+- 📁 **powershell** (26 docs)
+  - 📄 `powershell.md` *(intro)*
+  - 📄 `troubleshooting.md`
+  - 📁 **configuration** (7 docs)
+    - 📄 `configuration.md` *(intro)*
+    - 📄 `draining.md`
+    - 📄 `environments.md`
+    - 📄 `filtering.md`
+    - 📄 `options.md`
+    - 📄 `releases.md`
+    - 📄 `sampling.md`
+  - 📁 **data-management** (3 docs)
+    - 📄 `data-collected.md`
+    - 📄 `data-management.md` *(intro)*
+    - 📁 **sensitive-data** (1 docs)
+      - 📄 `sensitive-data.md` *(intro)*
+  - 📁 **enriching-events** (7 docs)
+    - 📄 `enriching-events.md` *(intro)*
+    - 📁 **attachments** (1 docs)
+      - 📄 `attachments.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **context** (1 docs)
+      - 📄 `context.md` *(intro)*
+    - 📁 **identify-user** (1 docs)
+      - 📄 `identify-user.md` *(intro)*
+    - 📁 **scopes** (1 docs)
+      - 📄 `scopes.md` *(intro)*
+    - 📁 **tags** (1 docs)
+      - 📄 `tags.md` *(intro)*
+  - 📁 **tracing** (5 docs)
+    - 📄 `tracing.md` *(intro)*
+    - 📁 **instrumentation** (3 docs)
+      - 📄 `custom-instrumentation.md`
+      - 📄 `instrumentation.md` *(intro)*
+      - 📄 `performance-metrics.md`
+    - 📁 **troubleshooting** (1 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+  - 📁 **usage** (2 docs)
+    - 📄 `usage.md` *(intro)*
+    - 📁 **set-level** (1 docs)
+      - 📄 `set-level.md` *(intro)*
+- 📁 **python** (139 docs)
+  - 📄 `python.md` *(intro)*
+  - 📄 `sampling.md`
+  - 📄 `troubleshooting.md`
+  - 📁 **configuration** (9 docs)
+    - 📄 `configuration.md` *(intro)*
+    - 📄 `draining.md`
+    - 📄 `draining__v1.x.md`
+    - 📄 `environments.md`
+    - 📄 `options.md`
+    - 📄 `releases.md`
+    - 📄 `sessions.md`
+    - 📁 **filtering** (2 docs)
+      - 📄 `filtering.md` *(intro)*
+      - 📄 `hints.md`
+  - 📁 **crons** (1 docs)
+    - 📄 `crons.md` *(intro)*
+  - 📁 **data-management** (3 docs)
+    - 📄 `data-collected.md`
+    - 📄 `data-management.md` *(intro)*
+    - 📁 **sensitive-data** (1 docs)
+      - 📄 `sensitive-data.md` *(intro)*
+  - 📁 **enriching-events** (9 docs)
+    - 📄 `enriching-events.md` *(intro)*
+    - 📁 **attachments** (1 docs)
+      - 📄 `attachments.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **context** (1 docs)
+      - 📄 `context.md` *(intro)*
+    - 📁 **event-processors** (1 docs)
+      - 📄 `event-processors.md` *(intro)*
+    - 📁 **identify-user** (1 docs)
+      - 📄 `identify-user.md` *(intro)*
+    - 📁 **scopes** (1 docs)
+      - 📄 `scopes.md` *(intro)*
+    - 📁 **tags** (1 docs)
+      - 📄 `tags.md` *(intro)*
+    - 📁 **transaction-name** (1 docs)
+      - 📄 `transaction-name.md` *(intro)*
+  - 📁 **feature-flags** (1 docs)
+    - 📄 `feature-flags.md` *(intro)*
+  - 📁 **integrations** (74 docs)
+    - 📄 `default-integrations.md`
+    - 📄 `integrations.md` *(intro)*
+    - 📁 **aiohttp** (2 docs)
+      - 📄 `aiohttp-client.md`
+      - 📄 `aiohttp.md` *(intro)*
+    - 📁 **airflow** (1 docs)
+      - 📄 `airflow.md` *(intro)*
+    - 📁 **anthropic** (1 docs)
+      - 📄 `anthropic.md` *(intro)*
+    - 📁 **ariadne** (1 docs)
+      - 📄 `ariadne.md` *(intro)*
+    - 📁 **arq** (1 docs)
+      - 📄 `arq.md` *(intro)*
+    - 📁 **asgi** (1 docs)
+      - 📄 `asgi.md` *(intro)*
+    - 📁 **asyncio** (1 docs)
+      - 📄 `asyncio.md` *(intro)*
+    - 📁 **asyncpg** (1 docs)
+      - 📄 `asyncpg.md` *(intro)*
+    - 📁 **aws-lambda** (4 docs)
+      - 📄 `aws-lambda.md` *(intro)*
+    - 📁 **beam** (1 docs)
+      - 📄 `beam.md` *(intro)*
+    - 📁 **boto3** (1 docs)
+      - 📄 `boto3.md` *(intro)*
+    - 📁 **bottle** (1 docs)
+      - 📄 `bottle.md` *(intro)*
+    - 📁 **celery** (2 docs)
+      - 📄 `celery.md` *(intro)*
+      - 📄 `crons.md`
+    - 📁 **chalice** (1 docs)
+      - 📄 `chalice.md` *(intro)*
+    - 📁 **clickhouse-driver** (1 docs)
+      - 📄 `clickhouse-driver.md` *(intro)*
+    - 📁 **cloudresourcecontext** (1 docs)
+      - 📄 `cloudresourcecontext.md` *(intro)*
+    - 📁 **django** (2 docs)
+      - 📄 `django.md` *(intro)*
+      - 📄 `http_errors.md`
+    - 📁 **dramatiq** (1 docs)
+      - 📄 `dramatiq.md` *(intro)*
+    - 📁 **falcon** (1 docs)
+      - 📄 `falcon.md` *(intro)*
+    - 📁 **fastapi** (1 docs)
+      - 📄 `fastapi.md` *(intro)*
+    - 📁 **flask** (1 docs)
+      - 📄 `flask.md` *(intro)*
+    - 📁 **gcp-functions** (1 docs)
+      - 📄 `gcp-functions.md` *(intro)*
+    - 📁 **gnu_backtrace** (1 docs)
+      - 📄 `gnu_backtrace.md` *(intro)*
+    - 📁 **google-genai** (1 docs)
+      - 📄 `google-genai.md` *(intro)*
+    - 📁 **gql** (1 docs)
+      - 📄 `gql.md` *(intro)*
+    - 📁 **graphene** (1 docs)
+      - 📄 `graphene.md` *(intro)*
+    - 📁 **grpc** (1 docs)
+      - 📄 `grpc.md` *(intro)*
+    - 📁 **httpx** (1 docs)
+      - 📄 `httpx.md` *(intro)*
+    - 📁 **huey** (1 docs)
+      - 📄 `huey.md` *(intro)*
+    - 📁 **huggingface_hub** (1 docs)
+      - 📄 `huggingface_hub.md` *(intro)*
+    - 📁 **langchain** (1 docs)
+      - 📄 `langchain.md` *(intro)*
+    - 📁 **langgraph** (1 docs)
+      - 📄 `langgraph.md` *(intro)*
+    - 📁 **launchdarkly** (1 docs)
+      - 📄 `launchdarkly.md` *(intro)*
+    - 📁 **litellm** (1 docs)
+      - 📄 `litellm.md` *(intro)*
+    - 📁 **litestar** (1 docs)
+      - 📄 `litestar.md` *(intro)*
+    - 📁 **logging** (1 docs)
+      - 📄 `logging.md` *(intro)*
+    - 📁 **loguru** (1 docs)
+      - 📄 `loguru.md` *(intro)*
+    - 📁 **mcp** (1 docs)
+      - 📄 `mcp.md` *(intro)*
+    - 📁 **openai** (1 docs)
+      - 📄 `openai.md` *(intro)*
+    - 📁 **openai-agents** (1 docs)
+      - 📄 `openai-agents.md` *(intro)*
+    - 📁 **openfeature** (1 docs)
+      - 📄 `openfeature.md` *(intro)*
+    - 📁 **otlp** (1 docs)
+      - 📄 `otlp.md` *(intro)*
+    - 📁 **pure_eval** (1 docs)
+      - 📄 `pure_eval.md` *(intro)*
+    - 📁 **pydantic-ai** (1 docs)
+      - 📄 `pydantic-ai.md` *(intro)*
+    - 📁 **pymongo** (1 docs)
+      - 📄 `pymongo.md` *(intro)*
+    - 📁 **pyramid** (1 docs)
+      - 📄 `pyramid.md` *(intro)*
+    - 📁 **quart** (1 docs)
+      - 📄 `quart.md` *(intro)*
+    - 📁 **ray** (1 docs)
+      - 📄 `ray.md` *(intro)*
+    - 📁 **redis** (1 docs)
+      - 📄 `redis.md` *(intro)*
+    - 📁 **rq** (1 docs)
+      - 📄 `rq.md` *(intro)*
+    - 📁 **rust_tracing** (1 docs)
+      - 📄 `rust_tracing.md` *(intro)*
+    - 📁 **sanic** (1 docs)
+      - 📄 `sanic.md` *(intro)*
+    - 📁 **serverless** (1 docs)
+      - 📄 `serverless.md` *(intro)*
+    - 📁 **socket** (1 docs)
+      - 📄 `socket.md` *(intro)*
+    - 📁 **spark** (1 docs)
+      - 📄 `spark.md` *(intro)*
+    - 📁 **sqlalchemy** (1 docs)
+      - 📄 `sqlalchemy.md` *(intro)*
+    - 📁 **starlette** (1 docs)
+      - 📄 `starlette.md` *(intro)*
+    - 📁 **starlite** (1 docs)
+      - 📄 `starlite.md` *(intro)*
+    - 📁 **statsig** (1 docs)
+      - 📄 `statsig.md` *(intro)*
+    - 📁 **strawberry** (1 docs)
+      - 📄 `strawberry.md` *(intro)*
+    - 📁 **sys_exit** (1 docs)
+      - 📄 `sys_exit.md` *(intro)*
+    - 📁 **tornado** (1 docs)
+      - 📄 `tornado.md` *(intro)*
+    - 📁 **tryton** (1 docs)
+      - 📄 `tryton.md` *(intro)*
+    - 📁 **typer** (1 docs)
+      - 📄 `typer.md` *(intro)*
+    - 📁 **unleash** (1 docs)
+      - 📄 `unleash.md` *(intro)*
+    - 📁 **wsgi** (1 docs)
+      - 📄 `wsgi.md` *(intro)*
+  - 📁 **legacy-sdk** (8 docs)
+    - 📄 `advanced.md`
+    - 📄 `api.md`
+    - 📄 `breadcrumbs.md`
+    - 📄 `integrations.md`
+    - 📄 `legacy-sdk.md` *(intro)*
+    - 📄 `platform-support.md`
+    - 📄 `transports.md`
+    - 📄 `usage.md`
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+  - 📁 **metrics** (1 docs)
+    - 📄 `metrics.md` *(intro)*
+  - 📁 **migration** (3 docs)
+    - 📄 `1.x-to-2.x.md`
+    - 📄 `migration.md` *(intro)*
+    - 📄 `raven-to-sentry-sdk.md`
+  - 📁 **profiling** (1 docs)
+    - 📄 `profiling.md` *(intro)*
+  - 📁 **security-policy-reporting** (1 docs)
+    - 📄 `security-policy-reporting.md` *(intro)*
+  - 📁 **tracing** (20 docs)
+    - 📄 `tracing.md` *(intro)*
+    - 📁 **configure-sampling** (1 docs)
+      - 📄 `configure-sampling.md` *(intro)*
+    - 📁 **distributed-tracing** (4 docs)
+      - 📄 `distributed-tracing.md` *(intro)*
+    - 📁 **instrumentation** (9 docs)
+      - 📄 `automatic-instrumentation.md`
+      - 📄 `instrumentation.md` *(intro)*
+      - 📄 `opentelemetry.md`
+    - 📁 **span-lifecycle** (1 docs)
+      - 📄 `span-lifecycle.md` *(intro)*
+    - 📁 **span-metrics** (3 docs)
+      - 📄 `examples.md`
+      - 📄 `performance-metrics.md`
+      - 📄 `span-metrics.md` *(intro)*
+    - 📁 **troubleshooting** (1 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+  - 📁 **usage** (2 docs)
+    - 📄 `usage.md` *(intro)*
+    - 📁 **sdk-fingerprinting** (1 docs)
+      - 📄 `sdk-fingerprinting.md` *(intro)*
+  - 📁 **user-feedback** (2 docs)
+    - 📄 `user-feedback.md` *(intro)*
+    - 📁 **configuration** (1 docs)
+      - 📄 `configuration.md` *(intro)*
+- 📁 **react-native** (108 docs)
+  - 📄 `react-native.md` *(intro)*
+  - 📁 **build-distribution** (1 docs)
+    - 📄 `build-distribution.md` *(intro)*
+  - 📁 **configuration** (10 docs)
+    - 📄 `app-hangs.md`
+    - 📄 `configuration.md` *(intro)*
+    - 📄 `draining.md`
+    - 📄 `environments.md`
+    - 📄 `filtering.md`
+    - 📄 `options.md`
+    - 📄 `releases.md`
+    - 📄 `sampling.md`
+    - 📄 `touchevents.md`
+    - 📄 `webview.md`
+  - 📁 **data-management** (10 docs)
+    - 📄 `apple-privacy-manifest.md`
+    - 📄 `data-collected.md`
+    - 📄 `data-management.md` *(intro)*
+    - 📁 **debug-files** (6 docs)
+      - 📄 `debug-files.md` *(intro)*
+    - 📁 **sensitive-data** (1 docs)
+      - 📄 `sensitive-data.md` *(intro)*
+  - 📁 **enriching-events** (11 docs)
+    - 📄 `enriching-events.md` *(intro)*
+    - 📁 **attachments** (1 docs)
+      - 📄 `attachments.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **context** (1 docs)
+      - 📄 `context.md` *(intro)*
+    - 📁 **event-processors** (1 docs)
+      - 📄 `event-processors.md` *(intro)*
+    - 📁 **identify-user** (1 docs)
+      - 📄 `identify-user.md` *(intro)*
+    - 📁 **scopes** (1 docs)
+      - 📄 `scopes.md` *(intro)*
+    - 📁 **screenshots** (1 docs)
+      - 📄 `screenshots.md` *(intro)*
+    - 📁 **tags** (1 docs)
+      - 📄 `tags.md` *(intro)*
+    - 📁 **transaction-name** (1 docs)
+      - 📄 `transaction-name.md` *(intro)*
+    - 📁 **viewhierarchy** (1 docs)
+      - 📄 `viewhierarchy.md` *(intro)*
+  - 📁 **feature-flags** (1 docs)
+    - 📄 `feature-flags.md` *(intro)*
+  - 📁 **features** (1 docs)
+    - 📄 `features.md` *(intro)*
+  - 📁 **integrations** (11 docs)
+    - 📄 `component-names.md`
+    - 📄 `component-tracking.md`
+    - 📄 `consola.md`
+    - 📄 `console-logging.md`
+    - 📄 `custom.md`
+    - 📄 `default.md`
+    - 📄 `error-boundary.md`
+    - 📄 `integrations.md` *(intro)*
+    - 📄 `plugin.md`
+    - 📄 `redux.md`
+    - 📄 `unhandled-rejections.md`
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+  - 📁 **manual-setup** (11 docs)
+    - 📄 `app-start-error-capture.md`
+    - 📄 `expo.md`
+    - 📄 `hermes.md`
+    - 📄 `manual-setup.md` *(intro)*
+    - 📄 `metro.md`
+    - 📄 `native-init.md`
+    - 📄 `playground.md`
+    - 📄 `ram-bundles.md`
+    - 📁 **expo** (3 docs)
+      - 📄 `eas-build-hooks.md`
+      - 📄 `expo-updates.md`
+      - 📄 `gradle.md`
+  - 📁 **metrics** (1 docs)
+    - 📄 `metrics.md` *(intro)*
+  - 📁 **migration** (6 docs)
+    - 📄 `before-v5.md`
+    - 📄 `migration.md` *(intro)*
+    - 📄 `sentry-expo.md`
+    - 📄 `v5-to-v6.md`
+    - 📄 `v6-to-v7.md`
+    - 📄 `v7-to-v8.md`
+  - 📁 **overhead** (1 docs)
+    - 📄 `overhead.md` *(intro)*
+  - 📁 **profiling** (2 docs)
+    - 📄 `profiling.md` *(intro)*
+    - 📁 **troubleshooting** (1 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+  - 📁 **releases** (1 docs)
+    - 📄 `releases.md` *(intro)*
+  - 📁 **session-replay** (3 docs)
+    - 📄 `performance-overhead.md`
+    - 📄 `session-replay.md` *(intro)*
+    - 📁 **privacy** (1 docs)
+      - 📄 `privacy.md` *(intro)*
+  - 📁 **size-analysis** (2 docs)
+    - 📄 `insights.md`
+    - 📄 `size-analysis.md` *(intro)*
+  - 📁 **sourcemaps** (11 docs)
+    - 📄 `debug-ids.md`
+    - 📄 `sourcemaps.md` *(intro)*
+    - 📁 **troubleshooting** (3 docs)
+      - 📄 `legacy-uploading-methods.md`
+      - 📄 `optional-release-and-distribution.md`
+      - 📄 `troubleshooting.md` *(intro)*
+    - 📁 **uploading** (6 docs)
+      - 📄 `codepush.md`
+      - 📄 `expo-advanced.md`
+      - 📄 `expo.md`
+      - 📄 `hermes.md`
+      - 📄 `jsc.md`
+      - 📄 `uploading.md` *(intro)*
+  - 📁 **tracing** (15 docs)
+    - 📄 `tracing.md` *(intro)*
+    - 📁 **instrumentation** (11 docs)
+      - 📄 `automatic-instrumentation.md`
+      - 📄 `custom-instrumentation.md`
+      - 📄 `custom-navigation.md`
+      - 📄 `expo-resources.md`
+      - 📄 `expo-router.md`
+      - 📄 `instrumentation.md` *(intro)*
+      - 📄 `performance-metrics.md`
+      - 📄 `react-native-navigation.md`
+      - 📄 `react-navigation.md`
+      - 📄 `time-to-display.md`
+      - 📄 `user-interaction-instrumentation.md`
+    - 📁 **trace-propagation** (2 docs)
+      - 📄 `trace-propagation.md` *(intro)*
+    - 📁 **troubleshooting** (1 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+  - 📁 **troubleshooting** (1 docs)
+    - 📄 `troubleshooting.md` *(intro)*
+  - 📁 **upload-debug** (1 docs)
+    - 📄 `upload-debug.md` *(intro)*
+  - 📁 **usage** (4 docs)
+    - 📄 `event-information.md`
+    - 📄 `usage.md` *(intro)*
+    - 📁 **sdk-fingerprinting** (1 docs)
+      - 📄 `sdk-fingerprinting.md` *(intro)*
+    - 📁 **set-level** (1 docs)
+      - 📄 `set-level.md` *(intro)*
+  - 📁 **user-feedback** (2 docs)
+    - 📄 `user-feedback.md` *(intro)*
+    - 📁 **configuration** (1 docs)
+      - 📄 `configuration.md` *(intro)*
+- 📁 **ruby** (50 docs)
+  - 📁 **common** (48 docs)
+    - 📄 `common.md` *(intro)*
+    - 📄 `migration.md`
+    - 📄 `troubleshooting.md`
+    - 📁 **configuration** (7 docs)
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `integration_options.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+    - 📁 **crons** (1 docs)
+      - 📄 `crons.md` *(intro)*
+    - 📁 **data-management** (3 docs)
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **enriching-events** (9 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **integrations** (3 docs)
+      - 📄 `integrations.md` *(intro)*
+      - 📄 `logging.md`
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
+    - 📁 **profiling** (1 docs)
+      - 📄 `profiling.md` *(intro)*
+    - 📁 **security-policy-reporting** (1 docs)
+      - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **tracing** (14 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **usage** (3 docs)
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (2 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (1 docs)
+    - 📁 **rails** (1 docs)
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+- 📁 **rust** (35 docs)
+  - 📄 `rust.md` *(intro)*
+  - 📁 **common** (31 docs)
+    - 📁 **configuration** (7 docs)
+      - 📄 `configuration.md` *(intro)*
+      - 📄 `draining.md`
+      - 📄 `environments.md`
+      - 📄 `filtering.md`
+      - 📄 `options.md`
+      - 📄 `releases.md`
+      - 📄 `sampling.md`
+    - 📁 **data-management** (3 docs)
+      - 📄 `data-collected.md`
+      - 📄 `data-management.md` *(intro)*
+    - 📁 **enriching-events** (6 docs)
+      - 📄 `enriching-events.md` *(intro)*
+    - 📁 **logs** (1 docs)
+      - 📄 `logs.md` *(intro)*
+    - 📁 **security-policy-reporting** (1 docs)
+      - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **source-context** (1 docs)
+      - 📄 `source-context.md` *(intro)*
+    - 📁 **tracing** (7 docs)
+      - 📄 `tracing.md` *(intro)*
+    - 📁 **troubleshooting** (1 docs)
+      - 📄 `troubleshooting.md` *(intro)*
+    - 📁 **usage** (2 docs)
+      - 📄 `usage.md` *(intro)*
+    - 📁 **user-feedback** (2 docs)
+      - 📄 `user-feedback.md` *(intro)*
+  - 📁 **guides** (3 docs)
+    - 📁 **actix-web** (1 docs)
+      - 📄 `actix-web.md` *(intro)*
+    - 📁 **axum** (1 docs)
+      - 📄 `axum.md` *(intro)*
+    - 📁 **tracing** (1 docs)
+      - 📄 `tracing.md` *(intro)*
+- 📁 **unity** (53 docs)
+  - 📄 `unity.md` *(intro)*
+  - 📁 **configuration** (12 docs)
+    - 📄 `configuration.md` *(intro)*
+    - 📄 `environments.md`
+    - 📄 `filtering.md`
+    - 📄 `releases.md`
+    - 📄 `sampling.md`
+    - 📁 **app-not-responding** (1 docs)
+      - 📄 `app-not-responding.md` *(intro)*
+    - 📁 **diagnostic-logger** (1 docs)
+      - 📄 `diagnostic-logger.md` *(intro)*
+    - 📁 **event-debouncing** (1 docs)
+      - 📄 `event-debouncing.md` *(intro)*
+    - 📁 **il2cpp** (1 docs)
+      - 📄 `il2cpp.md` *(intro)*
+    - 📁 **options** (3 docs)
+      - 📄 `options.md` *(intro)*
+  - 📁 **data-management** (10 docs)
+    - 📄 `data-collected.md`
+    - 📄 `data-management.md` *(intro)*
+    - 📁 **debug-files** (6 docs)
+      - 📄 `debug-files.md` *(intro)*
+    - 📁 **sensitive-data** (1 docs)
+      - 📄 `sensitive-data.md` *(intro)*
+    - 📁 **store-minidumps-as-attachments** (1 docs)
+      - 📄 `store-minidumps-as-attachments.md` *(intro)*
+  - 📁 **enriching-events** (10 docs)
+    - 📄 `enriching-events.md` *(intro)*
+    - 📁 **attachments** (1 docs)
+      - 📄 `attachments.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **context** (1 docs)
+      - 📄 `context.md` *(intro)*
+    - 📁 **identify-user** (1 docs)
+      - 📄 `identify-user.md` *(intro)*
+    - 📁 **scopes** (1 docs)
+      - 📄 `scopes.md` *(intro)*
+    - 📁 **screenshots** (1 docs)
+      - 📄 `screenshots.md` *(intro)*
+    - 📁 **tags** (1 docs)
+      - 📄 `tags.md` *(intro)*
+    - 📁 **transaction-name** (1 docs)
+      - 📄 `transaction-name.md` *(intro)*
+    - 📁 **view-hierarchy** (1 docs)
+      - 📄 `view-hierarchy.md` *(intro)*
+  - 📁 **game-consoles** (1 docs)
+    - 📄 `game-consoles.md` *(intro)*
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+  - 📁 **metrics** (1 docs)
+    - 📄 `metrics.md` *(intro)*
+  - 📁 **migration** (1 docs)
+    - 📄 `migration.md` *(intro)*
+  - 📁 **native-support** (1 docs)
+    - 📄 `native-support.md` *(intro)*
+  - 📁 **tracing** (8 docs)
+    - 📄 `tracing.md` *(intro)*
+    - 📁 **instrumentation** (4 docs)
+      - 📄 `automatic-instrumentation.md`
+      - 📄 `custom-instrumentation.md`
+      - 📄 `instrumentation.md` *(intro)*
+      - 📄 `performance-metrics.md`
+    - 📁 **trace-propagation** (3 docs)
+      - 📄 `trace-propagation.md` *(intro)*
+  - 📁 **troubleshooting** (2 docs)
+    - 📄 `known-limitations.md`
+    - 📄 `troubleshooting.md` *(intro)*
+  - 📁 **usage** (4 docs)
+    - 📄 `usage.md` *(intro)*
+    - 📁 **automatic-error-capture** (1 docs)
+      - 📄 `automatic-error-capture.md` *(intro)*
+    - 📁 **sdk-fingerprinting** (1 docs)
+      - 📄 `sdk-fingerprinting.md` *(intro)*
+    - 📁 **set-level** (1 docs)
+      - 📄 `set-level.md` *(intro)*
+  - 📁 **user-feedback** (1 docs)
+    - 📄 `user-feedback.md` *(intro)*
+- 📁 **unreal** (44 docs)
+  - 📄 `unreal.md` *(intro)*
+  - 📁 **configuration** (10 docs)
+    - 📄 `configuration.md` *(intro)*
+    - 📄 `environments.md`
+    - 📄 `filtering.md`
+    - 📄 `options.md`
+    - 📄 `releases.md`
+    - 📄 `sampling.md`
+    - 📁 **app-hangs** (1 docs)
+      - 📄 `app-hangs.md` *(intro)*
+    - 📁 **debug-symbols** (1 docs)
+      - 📄 `debug-symbols.md` *(intro)*
+    - 📁 **native-backend** (1 docs)
+      - 📄 `native-backend.md` *(intro)*
+    - 📁 **setup-crashreporter** (1 docs)
+      - 📄 `setup-crashreporter.md` *(intro)*
+  - 📁 **data-management** (10 docs)
+    - 📄 `data-collected.md`
+    - 📄 `data-management.md` *(intro)*
+    - 📁 **debug-files** (6 docs)
+      - 📄 `debug-files.md` *(intro)*
+    - 📁 **sensitive-data** (1 docs)
+      - 📄 `sensitive-data.md` *(intro)*
+    - 📁 **store-minidumps-as-attachments** (1 docs)
+      - 📄 `store-minidumps-as-attachments.md` *(intro)*
+  - 📁 **enriching-events** (8 docs)
+    - 📄 `enriching-events.md` *(intro)*
+    - 📁 **attachments** (1 docs)
+      - 📄 `attachments.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **context** (1 docs)
+      - 📄 `context.md` *(intro)*
+    - 📁 **identify-user** (1 docs)
+      - 📄 `identify-user.md` *(intro)*
+    - 📁 **scopes** (1 docs)
+      - 📄 `scopes.md` *(intro)*
+    - 📁 **screenshots** (1 docs)
+      - 📄 `screenshots.md` *(intro)*
+    - 📁 **tags** (1 docs)
+      - 📄 `tags.md` *(intro)*
+  - 📁 **game-consoles** (1 docs)
+    - 📄 `game-consoles.md` *(intro)*
+  - 📁 **install** (1 docs)
+    - 📄 `install.md` *(intro)*
+  - 📁 **logs** (1 docs)
+    - 📄 `logs.md` *(intro)*
+  - 📁 **metrics** (1 docs)
+    - 📄 `metrics.md` *(intro)*
+  - 📁 **migration** (1 docs)
+    - 📄 `migration.md` *(intro)*
+  - 📁 **tracing** (5 docs)
+    - 📄 `tracing.md` *(intro)*
+    - 📁 **instrumentation** (2 docs)
+      - 📄 `custom-instrumentation.md`
+      - 📄 `instrumentation.md` *(intro)*
+    - 📁 **trace-propagation** (2 docs)
+      - 📄 `trace-propagation.md` *(intro)*
+  - 📁 **troubleshooting** (1 docs)
+    - 📄 `troubleshooting.md` *(intro)*
+  - 📁 **usage** (3 docs)
+    - 📄 `usage.md` *(intro)*
+    - 📁 **sdk-fingerprinting** (1 docs)
+      - 📄 `sdk-fingerprinting.md` *(intro)*
+    - 📁 **set-level** (1 docs)
+      - 📄 `set-level.md` *(intro)*
+  - 📁 **user-feedback** (1 docs)
+    - 📄 `user-feedback.md` *(intro)*
+- 📁 **xbox** (1 docs)
+  - 📄 `xbox.md` *(intro)*
+- 📄 `platforms.md`
+
+### pricing (15 docs total)
+
+- 📁 **quotas** (13 docs)
+  - 📄 `legacy-manage-transaction-quota.md`
+  - 📄 `manage-attachments-quota.md`
+  - 📄 `manage-continuous-profile-hours.md`
+  - 📄 `manage-cron-monitors.md`
+  - 📄 `manage-event-stream-guide.md`
+  - 📄 `manage-logs-quota.md`
+  - 📄 `manage-replay-quota.md`
+  - 📄 `manage-seer-budget.md`
+  - 📄 `manage-transaction-quota.md`
+  - 📄 `manage-ui-profile-hours.md`
+  - 📄 `quotas.md` *(intro)*
+  - 📄 `spend-allocation.md`
+  - 📄 `spike-protection.md`
+- 📄 `legacy-pricing.md`
+- 📄 `pricing.md`
+
+### product (232 docs total)
+
+- 📁 **ai-in-sentry** (5 docs)
+  - 📄 `ai-in-sentry.md` *(intro)*
+  - 📁 **ai-privacy-and-security** (1 docs)
+    - 📄 `ai-privacy-and-security.md` *(intro)*
+  - 📁 **seer** (3 docs)
+    - 📄 `seer.md` *(intro)*
+    - 📁 **autofix** (1 docs)
+      - 📄 `autofix.md` *(intro)*
+    - 📁 **code-review** (1 docs)
+      - 📄 `code-review.md` *(intro)*
+- 📁 **alerts** (10 docs)
+  - 📄 `alert-types.md`
+  - 📄 `alerts.md` *(intro)*
+  - 📄 `best-practices.md`
+  - 📁 **create-alerts** (5 docs)
+    - 📄 `create-alerts.md` *(intro)*
+    - 📄 `issue-alert-config.md`
+    - 📄 `metric-alert-config.md`
+    - 📄 `routing-alerts.md`
+    - 📄 `uptime-alert-config.md`
+  - 📁 **notifications** (2 docs)
+    - 📄 `notification-settings.md`
+    - 📄 `notifications.md` *(intro)*
+- 📁 **build-distribution** (1 docs)
+  - 📄 `build-distribution.md` *(intro)*
+- 📁 **codecov** (4 docs)
+  - 📄 `codecov.md` *(intro)*
+  - 📄 `how-it-works.md`
+  - 📄 `set-up.md`
+  - 📄 `troubleshooting.md`
+- 📁 **crons** (7 docs)
+  - 📄 `alerts-backend-insights-migration.md`
+  - 📄 `crons.md` *(intro)*
+  - 📄 `job-monitoring.md`
+  - 📄 `legacy-endpoint-migration.md`
+  - 📄 `troubleshooting.md`
+  - 📁 **getting-started** (2 docs)
+    - 📄 `getting-started.md` *(intro)*
+    - 📁 **http** (1 docs)
+      - 📄 `http.md` *(intro)*
+- 📁 **dashboards** (24 docs)
+  - 📄 `dashboards.md` *(intro)*
+  - 📁 **custom-dashboards** (1 docs)
+    - 📄 `custom-dashboards.md` *(intro)*
+  - 📁 **sentry-dashboards** (20 docs)
+    - 📄 `outbound-api-requests.md`
+    - 📄 `sentry-dashboards.md` *(intro)*
+    - 📄 `transaction-summary.md`
+    - 📁 **ai** (3 docs)
+      - 📄 `agents.md`
+      - 📄 `ai.md` *(intro)*
+      - 📄 `mcp.md`
+    - 📁 **backend** (4 docs)
+      - 📄 `backend.md` *(intro)*
+      - 📄 `caches.md`
+      - 📄 `queries.md`
+      - 📄 `queues.md`
+    - 📁 **frontend** (5 docs)
+      - 📄 `assets.md`
+      - 📄 `frontend.md` *(intro)*
+      - 📄 `session-health.md`
+    - 📁 **mobile** (5 docs)
+      - 📄 `mobile.md` *(intro)*
+      - 📄 `session-health.md`
+  - 📁 **widget-builder** (1 docs)
+    - 📄 `widget-builder.md` *(intro)*
+  - 📁 **widget-library** (1 docs)
+    - 📄 `widget-library.md` *(intro)*
+- 📁 **drains** (7 docs)
+  - 📄 `cloudflare.md`
+  - 📄 `drains.md` *(intro)*
+  - 📄 `heroku.md`
+  - 📄 `openrouter.md`
+  - 📄 `shopify-hydrogen.md`
+  - 📄 `supabase.md`
+  - 📄 `vercel.md`
+- 📁 **explore** (28 docs)
+  - 📄 `explore.md` *(intro)*
+  - 📁 **discover-queries** (4 docs)
+    - 📄 `discover-queries.md` *(intro)*
+    - 📄 `query-builder.md`
+    - 📄 `uncover-trends.md`
+    - 📁 **query-builder** (1 docs)
+      - 📄 `query-equations.md`
+  - 📁 **logs** (2 docs)
+    - 📄 `logs.md` *(intro)*
+    - 📁 **getting-started** (1 docs)
+      - 📄 `getting-started.md` *(intro)*
+  - 📁 **metrics** (2 docs)
+    - 📄 `metrics.md` *(intro)*
+    - 📁 **getting-started** (1 docs)
+      - 📄 `getting-started.md` *(intro)*
+  - 📁 **profiling** (10 docs)
+    - 📄 `continuous-ui-profiling-migration-guide.md`
+    - 📄 `differential-flamegraphs.md`
+    - 📄 `flame-charts-graphs.md`
+    - 📄 `getting-started.md`
+    - 📄 `performance-overhead.md`
+    - 📄 `profile-details.md`
+    - 📄 `profiling.md` *(intro)*
+    - 📄 `transaction-vs-continuous-profiling.md`
+    - 📁 **mobile-app-profiling** (2 docs)
+      - 📄 `metrics.md`
+      - 📄 `mobile-app-profiling.md` *(intro)*
+  - 📁 **session-replay** (8 docs)
+    - 📄 `access-control.md`
+    - 📄 `replay-details.md`
+    - 📄 `replay-page-and-filters.md`
+    - 📄 `session-replay.md` *(intro)*
+    - 📁 **mobile** (2 docs)
+      - 📄 `mobile.md` *(intro)*
+      - 📄 `performance-overhead.md`
+    - 📁 **web** (2 docs)
+      - 📄 `performance-overhead.md`
+      - 📄 `web.md` *(intro)*
+  - 📁 **trace-explorer** (1 docs)
+    - 📄 `trace-explorer.md` *(intro)*
+- 📁 **insights** (27 docs)
+  - 📄 `getting-started.md`
+  - 📄 `insights.md` *(intro)*
+  - 📄 `performance-overhead.md`
+  - 📁 **backend** (7 docs)
+    - 📄 `backend.md` *(intro)*
+    - 📄 `queries.md`
+    - 📄 `requests.md`
+    - 📁 **caches** (2 docs)
+      - 📄 `cache-page.md`
+      - 📄 `caches.md` *(intro)*
+    - 📁 **queue-monitoring** (2 docs)
+      - 📄 `queue-monitoring.md` *(intro)*
+      - 📄 `queues-page.md`
+  - 📁 **frontend** (6 docs)
+    - 📄 `assets.md`
+    - 📄 `frontend.md` *(intro)*
+    - 📄 `network-requests.md`
+    - 📄 `session-health.md`
+    - 📁 **web-vitals** (2 docs)
+      - 📄 `web-vitals-concepts.md`
+      - 📄 `web-vitals.md` *(intro)*
+  - 📁 **mobile** (6 docs)
+    - 📄 `mobile.md` *(intro)*
+    - 📄 `network-requests.md`
+    - 📄 `session-health.md`
+    - 📁 **mobile-vitals** (3 docs)
+      - 📄 `app-starts.md`
+      - 📄 `mobile-vitals.md` *(intro)*
+      - 📄 `screen-loads.md`
+  - 📁 **overview** (5 docs)
+    - 📄 `metrics.md`
+    - 📄 `overview.md` *(intro)*
+    - 📄 `transaction-summary.md`
+    - 📁 **filters-display** (2 docs)
+      - 📄 `filters-display.md` *(intro)*
+      - 📄 `widgets.md`
+- 📁 **issues** (37 docs)
+  - 📄 `issues.md` *(intro)*
+  - 📁 **grouping-and-fingerprints** (1 docs)
+    - 📄 `grouping-and-fingerprints.md` *(intro)*
+  - 📁 **issue-details** (28 docs)
+    - 📄 `issue-details.md` *(intro)*
+    - 📁 **breadcrumbs** (1 docs)
+      - 📄 `breadcrumbs.md` *(intro)*
+    - 📁 **error-issues** (1 docs)
+      - 📄 `error-issues.md` *(intro)*
+    - 📁 **feature-flags** (1 docs)
+      - 📄 `feature-flags.md` *(intro)*
+    - 📁 **performance-issues** (19 docs)
+      - 📄 `db-main-thread-io.md`
+      - 📄 `file-main-thread-io.md`
+      - 📄 `function-regressions.md`
+      - 📄 `n-one-api-calls.md`
+      - 📄 `n-one-queries.md`
+      - 📄 `performance-issues.md` *(intro)*
+    - 📁 **query-injection-issues** (1 docs)
+      - 📄 `query-injection-issues.md` *(intro)*
+    - 📁 **replay-issues** (3 docs)
+      - 📄 `hydration-error.md`
+      - 📄 `rage-clicks.md`
+      - 📄 `replay-issues.md` *(intro)*
+    - 📁 **uptime-issues** (1 docs)
+      - 📄 `uptime-issues.md` *(intro)*
+  - 📁 **issue-priority** (1 docs)
+    - 📄 `issue-priority.md` *(intro)*
+  - 📁 **issue-views** (1 docs)
+    - 📄 `issue-views.md` *(intro)*
+  - 📁 **ownership-rules** (1 docs)
+    - 📄 `ownership-rules.md` *(intro)*
+  - 📁 **reprocessing** (1 docs)
+    - 📄 `reprocessing.md` *(intro)*
+  - 📁 **states-triage** (2 docs)
+    - 📄 `states-triage.md` *(intro)*
+    - 📁 **escalating-issues** (1 docs)
+      - 📄 `escalating-issues.md` *(intro)*
+  - 📁 **suspect-commits** (1 docs)
+    - 📄 `suspect-commits.md` *(intro)*
+- 📁 **new-monitors-and-alerts** (17 docs)
+  - 📄 `new-monitors-and-alerts.md` *(intro)*
+  - 📁 **alerts** (4 docs)
+    - 📄 `alerts.md` *(intro)*
+    - 📄 `best-practices.md`
+    - 📁 **notifications** (2 docs)
+      - 📄 `notification-settings.md`
+      - 📄 `notifications.md` *(intro)*
+  - 📁 **monitors** (12 docs)
+    - 📄 `monitors.md` *(intro)*
+    - 📁 **crons** (7 docs)
+      - 📄 `alerts-backend-insights-migration.md`
+      - 📄 `crons.md` *(intro)*
+      - 📄 `job-monitoring.md`
+      - 📄 `legacy-endpoint-migration.md`
+      - 📄 `troubleshooting.md`
+    - 📁 **uptime-monitoring** (4 docs)
+      - 📄 `automatic-detection.md`
+      - 📄 `troubleshooting.md`
+      - 📄 `uptime-monitoring.md` *(intro)*
+      - 📄 `uptime-tracing.md`
+- 📁 **onboarding** (3 docs)
+  - 📄 `alerts-dashboards.md`
+  - 📄 `data-enrichment.md`
+  - 📄 `onboarding.md` *(intro)*
+- 📁 **partnership-platform** (3 docs)
+  - 📄 `account-provisioning-api.md`
+  - 📄 `oauth-integration.md`
+  - 📄 `partnership-platform.md` *(intro)*
+- 📁 **projects** (2 docs)
+  - 📄 `projects.md` *(intro)*
+  - 📁 **project-details** (1 docs)
+    - 📄 `project-details.md` *(intro)*
+- 📁 **relay** (7 docs)
+  - 📄 `getting-started.md`
+  - 📄 `operating-guidelines.md`
+  - 📄 `options.md`
+  - 📄 `relay.md` *(intro)*
+  - 📁 **modes** (1 docs)
+    - 📄 `modes.md` *(intro)*
+  - 📁 **monitoring** (2 docs)
+    - 📄 `collected-metrics.md`
+    - 📄 `monitoring.md` *(intro)*
+- 📁 **releases** (19 docs)
+  - 📄 `naming-releases.md`
+  - 📄 `release-details.md`
+  - 📄 `releases.md` *(intro)*
+  - 📁 **associate-commits** (1 docs)
+    - 📄 `associate-commits.md` *(intro)*
+  - 📁 **health** (1 docs)
+    - 📄 `health.md` *(intro)*
+  - 📁 **releases-throughout-sentry** (1 docs)
+    - 📄 `releases-throughout-sentry.md` *(intro)*
+  - 📁 **setup** (8 docs)
+    - 📄 `setup.md` *(intro)*
+    - 📁 **release-automation** (7 docs)
+      - 📄 `release-automation.md` *(intro)*
+  - 📁 **usage** (5 docs)
+    - 📄 `archive-release.md`
+    - 📄 `restore-release.md`
+    - 📄 `sorting-filtering.md`
+    - 📄 `time-range.md`
+    - 📄 `usage.md` *(intro)*
+- 📁 **sentry-basics** (18 docs)
+  - 📄 `performance-monitoring.md`
+  - 📄 `sentry-basics.md` *(intro)*
+  - 📄 `user-feedback-basics.md`
+  - 📁 **distributed-tracing** (5 docs)
+    - 📄 `create-new-project.md`
+    - 📄 `distributed-tracing.md` *(intro)*
+    - 📄 `generate-first-error.md`
+    - 📄 `initialize-sentry-sdk-backend.md`
+    - 📄 `initialize-sentry-sdk-frontend.md`
+  - 📁 **integrate-backend** (4 docs)
+    - 📄 `capturing-errors.md`
+    - 📄 `configuration-options.md`
+    - 📄 `getting-started.md`
+    - 📄 `integrate-backend.md` *(intro)*
+  - 📁 **integrate-frontend** (6 docs)
+    - 📄 `configure-scms.md`
+    - 📄 `create-new-project.md`
+    - 📄 `generate-first-error.md`
+    - 📄 `initialize-sentry-sdk.md`
+    - 📄 `integrate-frontend.md` *(intro)*
+    - 📄 `upload-source-maps.md`
+- 📁 **sentry-toolbar** (3 docs)
+  - 📄 `faq.md`
+  - 📄 `sentry-toolbar.md` *(intro)*
+  - 📄 `setup.md`
+- 📁 **size-analysis** (2 docs)
+  - 📄 `integrating-into-ci.md`
+  - 📄 `size-analysis.md` *(intro)*
+- 📁 **stats** (1 docs)
+  - 📄 `stats.md` *(intro)*
+- 📁 **uptime-monitoring** (4 docs)
+  - 📄 `automatic-detection.md`
+  - 📄 `troubleshooting.md`
+  - 📄 `uptime-monitoring.md` *(intro)*
+  - 📄 `uptime-tracing.md`
+- 📁 **user-feedback** (2 docs)
+  - 📄 `setup.md`
+  - 📄 `user-feedback.md` *(intro)*
+- 📄 `product.md`
+
+### security-legal-pii (17 docs total)
+
+- 📁 **scrubbing** (7 docs)
+  - 📄 `advanced-datascrubbing.md`
+  - 📄 `attachment-scrubbing.md`
+  - 📄 `protecting-user-privacy.md`
+  - 📄 `restrict-display.md`
+  - 📄 `scrubbing.md` *(intro)*
+  - 📁 **server-side-scrubbing** (2 docs)
+    - 📄 `event-pii-fields.md`
+    - 📄 `server-side-scrubbing.md` *(intro)*
+- 📁 **security** (9 docs)
+  - 📄 `data-retention-periods.md`
+  - 📄 `ip-ranges.md`
+  - 📄 `mobile-privacy.md`
+  - 📄 `security.md` *(intro)*
+  - 📄 `service-data-usage.md`
+  - 📄 `soc2.md`
+  - 📄 `ssl.md`
+  - 📄 `tax-documents.md`
+  - 📄 `terms.md`
+- 📄 `security-legal-pii.md`
+

@@ -1,0 +1,88 @@
+# Sentry Docs Markdown
+
+An offline-first, LLM-optimized collection of the entire Sentry documentation. Mirrors the official Sentry docs in clean, structured Markdown — all JSX/MDX components stripped — perfectly formatted for RAG (Retrieval Augmented Generation) and AI context.
+
+## Navigation
+
+- [README.md](./README.md) - Project overview and features.
+- [structure.md](./structure.md) - Full hierarchy and file list of the documentation.
+
+## Documentation Categories
+
+All documentation is located in the `docs/` directory.
+
+- [Account](./docs/account/) - Account management, auth tokens, and user settings.
+- [AI](./docs/ai/) - AI features, agent monitoring, MCP integrations.
+- [API](./docs/api/) - REST API reference, authentication, pagination, and rate limits.
+- [CLI](./docs/cli/) - Sentry CLI installation, configuration, and commands.
+- [Concepts](./docs/concepts/) - Core concepts: data management, event grouping, search, OTLP, migrations.
+- [Contributing](./docs/contributing/) - How to contribute to the Sentry docs.
+- [Guides](./docs/guides/) - Integration guides and tutorials.
+- [Organization](./docs/organization/) - Organization settings, SSO, membership, and 50+ integrations (GitHub, Slack, Jira, PagerDuty, etc.).
+- [Platforms](./docs/platforms/) - SDK documentation for 20+ platforms:
+  - [Python](./docs/platforms/python/) - Python SDK (Django, Flask, FastAPI, Celery, etc.)
+  - [JavaScript](./docs/platforms/javascript/) - JavaScript SDK (Node.js, React, Vue, Angular, Next.js, etc.)
+  - [Go](./docs/platforms/go/) - Go SDK
+  - [Java](./docs/platforms/java/) - Java SDK (Spring Boot, Android)
+  - [.NET](./docs/platforms/dotnet/) - .NET SDK (ASP.NET, MAUI, WPF)
+  - [Ruby](./docs/platforms/ruby/) - Ruby SDK (Rails, Sidekiq)
+  - [PHP](./docs/platforms/php/) - PHP SDK (Laravel, Symfony)
+  - [React Native](./docs/platforms/react-native/) - React Native SDK
+  - [Apple](./docs/platforms/apple/) - iOS, macOS, tvOS, watchOS
+  - [Android](./docs/platforms/android/) - Android SDK
+  - [Dart](./docs/platforms/dart/) - Dart/Flutter SDK
+  - [Kotlin](./docs/platforms/kotlin/) - Kotlin Multiplatform SDK
+  - [Rust](./docs/platforms/rust/) - Rust SDK
+  - [Elixir](./docs/platforms/elixir/) - Elixir SDK
+  - [Unity](./docs/platforms/unity/) - Unity SDK
+  - [Unreal](./docs/platforms/unreal/) - Unreal Engine SDK
+  - And more: Native, Godot, PowerShell
+- [Pricing](./docs/pricing/) - Plans, quotas, spike protection, and spend allocation.
+- [Product](./docs/product/) - Sentry product features:
+  - [Alerts](./docs/product/alerts/) - Alert rules, notifications, and muting.
+  - [Issues](./docs/product/issues/) - Issue tracking, triage, grouping, fingerprints.
+  - [Dashboards](./docs/product/dashboards/) - Custom dashboards and widgets.
+  - [Explore](./docs/product/explore/) - Discover queries, profiling, session replay, logs.
+  - [Insights](./docs/product/insights/) - Backend, frontend, and mobile performance insights.
+  - [Releases](./docs/product/releases/) - Release health, commit tracking, deploys.
+  - [Crons](./docs/product/crons/) - Cron job monitoring.
+  - [Relay](./docs/product/relay/) - Sentry Relay configuration and modes.
+  - [Uptime](./docs/product/uptime-monitoring/) - Uptime monitoring.
+  - And more: User Feedback, Codecov, Stats, Projects.
+- [Security & Privacy](./docs/security-legal-pii/) - Data scrubbing, PII handling, security policies, SOC2, SSL.
+
+## File Naming Conventions
+
+Files and folders follow the original Sentry documentation structure with these transformations:
+- **`index.mdx`** → renamed to `{parent_folder}.md` (e.g., `issues/index.mdx` → `issues/issues.md`)
+- **Other `.mdx` files** → `.md` extension
+- **Directory hierarchy** preserved from the original Sentry docs
+
+Note: Each section folder typically contains an intro file with the same name as the folder (e.g., `/issues/issues.md`).
+
+## Developer Guide for LLMs
+
+When using this documentation to write code, debug issues, or plan integrations, follow these protocols:
+
+### 1. Planning & Exploration
+- **Start with Intros**: Before implementing a feature, read the section's intro file (e.g., `docs/platforms/python/python.md`) to understand setup and prerequisites.
+- **Understand Core Concepts**: Review `docs/concepts/` for critical behavior like data management, event grouping, and search.
+- **Check the API**: Review `docs/api/` for authentication, rate limits, and available endpoints.
+
+### 2. Implementation & Coding
+- **SDK Setup**: Each platform folder has setup instructions with code examples. Start with the platform intro file.
+- **Configuration**: Look for `configuration/` subdirectories in each platform for SDK options, sampling, transport, etc.
+- **Integrations**: Check `integrations/` subdirectories for framework-specific setup (Django, Flask, Express, Spring, etc.).
+- **Tracing & Performance**: Each platform has `tracing/` docs with instrumentation guides.
+
+### 3. Debugging & Troubleshooting
+- **Issue Types**: Consult `docs/product/issues/issue-details/` to understand error vs. performance issues.
+- **Data Scrubbing**: If sensitive data leaks, check `docs/security-legal-pii/scrubbing/` for server-side and client-side scrubbing.
+- **Troubleshooting**: Most platform folders contain a `troubleshooting/` subdirectory with platform-specific solutions.
+- **Session Replay**: For frontend debugging, check `docs/product/explore/session-replay/`.
+
+### 4. Search Protocol
+- If you are unsure where a topic lives, use global search (e.g., `grep -r "session replay" docs/`).
+- If a concept is mentioned but not detailed, check `structure.md` to see where relevant files might be located.
+
+Note: these docs are the definitive source. They are up to date as of 2026-04-01, transformed from the official sentry-docs repository.
