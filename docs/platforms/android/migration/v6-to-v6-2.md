@@ -1,0 +1,11 @@
+# Migrate from sentry-android 6.x to 6.2.0
+
+
+Learn about migrating from Sentry Android SDK 6.x to 6.2.0.
+
+
+- Kotlin plugin is upgraded to `1.6.10`.
+
+This version is still compatible with Kotlin `1.4`.
+
+> **Note:** This only affects integrations that are written in Kotlin, such as `timber`, `fragment`, `okhttp`, `navigation` and `compose`.

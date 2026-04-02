@@ -1,0 +1,21 @@
+# CaptureConsole
+
+
+Captures all Console API calls via `captureException` or `captureMessage`.
+
+
+_Import name: `Sentry.captureConsoleIntegration`_
+
+This integration captures all Console API calls and redirects them to Sentry using the SDK's captureMessage or captureException call, depending on the log level. It then re-triggers to preserve default native behavior:
+
+<!-- Platform-specific content: configuration/capture-console -->
+
+
+## Options
+
+### `levels`
+
+_Type: `string[]`_
+
+Array of methods that should be captured.
+Defaults to `['log', 'info', 'warn', 'error', 'debug', 'assert']`

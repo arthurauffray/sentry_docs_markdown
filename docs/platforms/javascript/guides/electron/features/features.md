@@ -1,0 +1,7 @@
+# Electron Features
+
+
+Learn how Sentry's Electron SDK exposes features for first class integration with Electron.
+
+
+The Sentry Electron SDK offers Electron-specific features for first class integration with the framework.

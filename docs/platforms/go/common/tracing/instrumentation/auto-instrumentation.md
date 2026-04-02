@@ -1,0 +1,36 @@
+# Automatic Instrumentation
+
+
+Learn what gets captured automatically when using Sentry's HTTP framework middleware.
+
+
+If you're using one of Sentry's HTTP framework middlewares, transactions are created automatically for all incoming HTTP requests when tracing is enabled. No additional code is needed beyond the middleware setup.
+
+## What Gets Captured
+
+<!-- Platform-specific content: tracing/automatic-instrumentation/http-frameworks -->
+
+
+## Supported Frameworks
+
+Sentry provides middleware for the following Go HTTP frameworks:
+
+| Framework | Package | Guide |
+|-----------|---------|-------|
+| Gin | `sentry-go/gin` | [Gin guide](/platforms/go/guides/gin/) |
+| Echo | `sentry-go/echo` | [Echo guide](/platforms/go/guides/echo/) |
+| Fiber | `sentry-go/fiber` | [Fiber guide](/platforms/go/guides/fiber/) |
+| net/http | `sentry-go/http` | [net/http guide](/platforms/go/guides/http/) |
+| Iris | `sentry-go/iris` | [Iris guide](/platforms/go/guides/iris/) |
+| FastHTTP | `sentry-go/fasthttp` | [FastHTTP guide](/platforms/go/guides/fasthttp/) |
+| Negroni | `sentry-go/negroni` | [Negroni guide](/platforms/go/guides/negroni/) |
+
+Each middleware is installed and configured as part of the framework setup. See the individual guide pages for installation instructions.
+
+## HTTP Client Spans
+
+For outbound HTTP requests, use the `sentryhttpclient` package to automatically create spans for client requests. See the [HTTP Requests](/tracing/instrumentation/custom-instrumentation/requests-module/) documentation for details.
+
+## Adding Custom Spans
+
+Once the middleware creates a transaction, you can add child spans within your handlers to track specific operations. See [Custom Instrumentation](/tracing/instrumentation/custom-instrumentation/) for details.

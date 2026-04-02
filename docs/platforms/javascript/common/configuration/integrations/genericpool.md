@@ -1,0 +1,23 @@
+# Generic Pool
+
+
+Adds instrumentation for Generic Pool. (default)
+
+
+> **Note:** This integration only works in the Node.js and Bun runtimes. Requires SDK version `8.29.0` or higher.
+
+_Import name: `Sentry.genericPoolIntegration`_
+
+This integration is enabled by default when performance monitoring is enabled. If you'd like to modify your default integrations, read [this](./../#modifying-default-integrations).
+
+The `genericPoolIntegration` adds instrumentation for the `generic-pool` library to capture spans using [`@opentelemetry/instrumentation-generic-pool`](https://www.npmjs.com/package/@opentelemetry/instrumentation-generic-pool).
+
+```JavaScript
+Sentry.init({
+  integrations: [Sentry.genericPoolIntegration()],
+});
+```
+
+## Supported Versions
+
+- `generic-pool`: `>=2.0.0 <4`

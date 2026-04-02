@@ -1,0 +1,17 @@
+# Continue
+
+
+Learn about Sentry's Continue integration, which helps users automatically triage and solve Sentry issues with cloud agents
+
+
+The Continue integration helps developers triage and solve event-triggered issues in their code and throughout the SDLC. With this integration, you can easily kick off cloud agents to solve existing Sentry issues and triage incoming Sentry issues automatically.
+
+This integration is maintained and supported by Continue. or more details, questions, or support feel free to contact support@continue.dev.
+
+## Install and Configure
+
+> **Note:** Sentry owner, manager, or admin permissions are required to install this integration.
+
+1. Navigate to **Settings > Integrations > Continue**
+
+2. Follow the full [Continue installation instructions](https://docs.continue.dev/).

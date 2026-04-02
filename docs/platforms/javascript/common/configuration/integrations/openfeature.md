@@ -1,0 +1,21 @@
+# OpenFeature
+
+
+Learn how to use Sentry with OpenFeature.
+
+
+> **Note:** This integration only works inside a browser environment. It is only available from a package-based install (e.g. `npm` or `yarn`).
+
+The [OpenFeature](https://openfeature.dev/) integration tracks feature flag evaluations produced by the OpenFeature SDK. This SDK is supported by a broad range of feature flagging providers. For the full list, visit [OpenFeature's ecosystem page](https://openfeature.dev/ecosystem/?instant_search%5BrefinementList%5D%5Btype%5D%5B0%5D=Provider&instant_search%5BrefinementList%5D%5BallTechnologies%5D%5B0%5D=JavaScript).
+
+The flag evaluations are held in memory and are sent to Sentry on error and transaction events. **At the moment, we only support boolean flag evaluations.** This integration is available in
+Sentry SDK **versions 8.43.0 or higher.**
+
+_Import name: `Sentry.openFeatureIntegration` and `Sentry.OpenFeatureIntegrationHook`_
+
+<!-- Platform-specific content: /configuration/openfeature -->
+
+
+Visit the Sentry website and confirm that your error event has recorded the feature flag "test-flag" and its value "false".
+
+<!-- Platform-specific content: feature-flags/next-steps -->

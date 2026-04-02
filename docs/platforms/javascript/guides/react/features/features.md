@@ -1,0 +1,7 @@
+# React Features
+
+
+Learn how Sentry's React SDK exposes custom components for first class integration with the React framework.
+
+
+The Sentry React SDK offers React-specific features for first class integration with the framework.

@@ -1,0 +1,23 @@
+# MySQL
+
+
+Adds instrumentation for MySQL. (default)
+
+
+> **Note:** This integration only works in the Node.js and Bun runtimes.
+
+_Import name: `Sentry.mysqlIntegration`_
+
+This integration is enabled by default when performance monitoring is enabled. If you'd like to modify your default integrations, read [this](./../#modifying-default-integrations).
+
+The `mysqlIntegration` adds instrumentation for the `mysql` library to capture spans using [`@opentelemetry/instrumentation-mysql`](https://www.npmjs.com/package/@opentelemetry/instrumentation-mysql).
+
+```JavaScript
+Sentry.init({
+  integrations: [Sentry.mysqlIntegration()],
+});
+```
+
+## Supported Versions
+
+- `mysql`: `2.x`

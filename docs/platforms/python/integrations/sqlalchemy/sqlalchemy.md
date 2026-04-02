@@ -1,0 +1,55 @@
+# SQLAlchemy
+
+
+Learn about importing the SQLAlchemy integration and how it captures queries from SQLAlchemy as breadcrumbs.
+
+
+The SQLAlchemy integration captures queries from [SQLAlchemy](https://www.sqlalchemy.org/) as breadcrumbs and spans.
+
+## Install
+
+Install `sentry-sdk` from PyPI:
+
+```bash
+pip install sentry-sdk
+```
+```bash
+uv add sentry-sdk
+```
+
+## Configure
+
+The SQLAlchemy integration is enabled automatically if you have the `sqlalchemy` package installed.
+
+<!-- Platform-specific content: getting-started-config -->
+
+
+## Verify
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.sql import text
+
+def main():
+    sentry_sdk.init(...)  # same as above
+
+    engine = create_engine(DATABASE_URL, echo=True)
+    statement = text("SELECT 'Hello World'")
+
+    with engine.connect() as conn:
+        with sentry_sdk.start_transaction(name="testing_sentry"):
+            result = conn.execute(statement)
+
+main()
+```
+
+This will create a transaction called `testing_sentry` in the Performance section of [sentry.io](https://sentry.io) and will create a span for the `SELECT` statement.
+
+It takes a couple of moments for the data to appear in [sentry.io](https://sentry.io).
+
+## Supported Versions
+
+- SQLAlchemy: 1.2+
+- Python: 3.6+
+
+> **Note:** The versions above apply for the current major version of the Python SDK. If you're looking to use Sentry with older Python or framework versions, consider using an older major version of the SDK.

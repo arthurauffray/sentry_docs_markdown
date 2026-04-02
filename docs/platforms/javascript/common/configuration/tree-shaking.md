@@ -1,0 +1,262 @@
+# Tree Shaking
+
+
+Learn how to reduce Sentry bundle size by tree shaking unused code.
+
+
+The Sentry SDK supports [tree shaking](https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking) in various ways.
+To fully utilize the tree shaking capabilities of modern bundlers like webpack or Rollup, some additional configurations must be applied.
+If you want to minimize the bundle size of the Sentry SDK, we recommend reading through this page and applying the tree shaking configurations as shown.
+
+## Tree Shaking Optional Code
+
+The Sentry SDK ships with code that is not strictly required for it to collect your errors. This includes code to debug your Sentry configuration or code to enable tracing, for example. While debug code can be very useful in development environments, it's not typically necessary to include it in your production bundles where it takes up valuable space. The JavaScript SDK includes special flags in its CommonJS and ESM distributions, which can be used to facilitate tree shaking (removal) of this kind of code during the build process.
+
+> **Note:** Anything that you don't import and use will <i>automatically</i> be tree
+>   shaken away when using any modern bundler like Webpack, Rollup, Vite, or
+>   similar. This means that optional integrations like Replay, BrowserTracing,
+>   BrowserProfiling, and any unused utility methods won't be included in your
+>   bundle unless you import and use them yourself. The rest of this page relates
+>   to ways to tree shake internal SDK code, which isn't strictly required unless
+>   you use certain features.
+
+
+### Tree Shaking With Sentry Bundler Plugins
+
+_This configuration is available starting with v2.9.0 of the bundler plugins._
+
+If you're using one of our bundler plugins, you can use the `bundleSizeOptimizations` configuration option to tree shake optional code:
+
+
+```javascript
+// For example, the @sentry/webpack-plugin passed to the webpack config
+sentryPlugin({
+  // other config
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+    // Only relevant if you added `browserTracingIntegration`
+    excludePerformanceMonitoring: true,
+    // Only relevant if you added `replayIntegration`
+    excludeReplayIframe: true,
+    excludeReplayShadowDom: true,
+    excludeReplayWorker: true,
+  },
+});
+```
+
+
+```javascript
+// For example, the @sentry/webpack-plugin passed to the webpack config
+sentryPlugin({
+  // other config
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+    excludePerformanceMonitoring: true,
+  },
+});
+```
+
+
+For more details, see the documentation for the specific bundler plugin you're using:
+
+- [Sentry Webpack Plugin](https://www.npmjs.com/package/@sentry/webpack-plugin)
+- [Sentry Vite Plugin](https://www.npmjs.com/package/@sentry/vite-plugin)
+- [Sentry Esbuild Plugin](https://www.npmjs.com/package/@sentry/esbuild-plugin)
+- [Sentry Rollup Plugin](https://www.npmjs.com/package/@sentry/rollup-plugin)
+
+
+### Manual Tree Shaking
+
+If you want to tree shake optional code, remove the code from your build output by replacing various flags in the Sentry SDK. Note that if you already configured tree shaking via the Sentry Bundler Plugins, you do not need to do this manually - the plugins will take care of it for you.
+
+**The following flags are available:**
+
+`__SENTRY_DEBUG__`
+
+Replacing this flag with `false` will tree shake any SDK code that's related to debug logging.
+
+`__SENTRY_TRACING__`
+
+Replacing this flag with `false` will tree shake any SDK code that's related to tracing.
+
+> **Note:** `__SENTRY_TRACING__` must not be replaced with `false` when you're using any
+>   tracing-related SDK features (for example, `Sentry.startSpan()`). This flag is
+>   intended to be used in combination with packages like `@sentry/next` or
+>   `@sentry/sveltekit`, which automatically include the tracing functionality.
+
+
+  This has no effect if you did not add `browserTracingIntegration`.
+
+
+`__RRWEB_EXCLUDE_IFRAME__`
+
+Replacing this flag with `true` will tree shake any SDK code related to capturing iframe content with Session Replay. It's only relevant when using [Session Replay](/session-replay). Enable this flag if you don't want to record any iframes. This has no effect if you did not add `replayIntegration`.
+
+`__RRWEB_EXCLUDE_SHADOW_DOM__`
+
+Replacing this flag with `true` will tree shake any SDK code related to capturing shadow dom elements with Session Replay. It's only relevant when using [Session Replay](/session-replay). Enable this flag if you don't want to record any shadow dom elements. This has no effect if you didn't add `replayIntegration`.
+
+`__SENTRY_EXCLUDE_REPLAY_WORKER__`
+
+Replacing this flag with `true` will tree shake any SDK code that's related to the included compression web worker for Session Replay. It's only relevant when using [Session Replay](/session-replay). Enable this flag if you want to host a compression worker yourself. See [Using a Custom Compression Worker](/session-replay/configuration/#using-a-custom-compression-worker) for details. **We don't recommend enabling this flag unless you provide a custom worker URL.** This has no effect if you did not add `replayIntegration`.
+
+
+### Tree Shaking With Webpack
+
+To tree shake Sentry debug code in your webpack bundles, we recommend using webpack's [DefinePlugin](https://webpack.js.org/plugins/define-plugin/):
+
+
+```javascript
+const webpack = require("webpack");
+
+module.exports = {
+// ... other options
+plugins: [
+new webpack.DefinePlugin({
+__SENTRY_DEBUG__: false,
+__SENTRY_TRACING__: false,
+__RRWEB_EXCLUDE_IFRAME__: true,
+__RRWEB_EXCLUDE_SHADOW_DOM__: true,
+__SENTRY_EXCLUDE_REPLAY_WORKER__: true,
+}),
+// ... other plugins
+],
+};
+
+````
+
+
+```javascript
+const webpack = require("webpack");
+
+module.exports = {
+  // ... other options
+  plugins: [
+    new webpack.DefinePlugin({
+      __SENTRY_DEBUG__: false,
+      __SENTRY_TRACING__: false,
+    }),
+    // ... other plugins
+  ],
+};
+````
+
+
+### Tree Shaking With Rollup
+
+If you're using `rollup.js`, we recommend using [Rollup's `replace` plugin](https://github.com/rollup/plugins/tree/master/packages/replace):
+
+
+```javascript
+
+
+export default {
+  // ... other options
+  treeshake: "smallest", // recommended for best tree shaking results
+  plugins: [
+    replace({
+      __SENTRY_DEBUG__: false,
+      __SENTRY_TRACING__: false,
+      __RRWEB_EXCLUDE_IFRAME__: true,
+      __RRWEB_EXCLUDE_SHADOW_DOM__: true,
+      __SENTRY_EXCLUDE_REPLAY_WORKER__: true,
+    }),
+    // ... other plugins (best placed after)
+  ],
+};
+```
+
+
+```javascript
+
+
+export default {
+  // ... other options
+  treeshake: "smallest", // recommended for best tree shaking results
+  plugins: [
+    replace({
+      __SENTRY_DEBUG__: false,
+      __SENTRY_TRACING__: false,
+    }),
+    // ... other plugins (best placed after)
+  ],
+};
+```
+
+
+## Tree Shaking Default Integrations
+
+By default, the Sentry SDK sets up a list of [default integrations](../integrations) that extend your
+SDK functionality. You can also add [additional](../integrations) or [custom](../integrations/custom)
+integrations to your SDK configuration.
+If you don't want to include default integrations in your config, you can [disable](../options/#integration-configuration)
+them and add your custom array of integrations.
+However, if you also want to tree shake the unused default integrations, you can do so by creating a `Client` yourself.
+By doing this, you essentially bypass `Sentry.init` which normally creates a `Client` for you.
+
+The following example shows how to create and bind a `Client` which enables tree shaking of unused default integrations:
+
+```javascript
+
+const client = new BrowserClient({
+  // all options you normally pass to Sentry.init
+  dsn: "your DSN",
+  // ...
+  transport: makeFetchTransport,
+  stackParser: defaultStackParser,
+  // Only the integrations listed here will be used
+  integrations: [
+    breadcrumbsIntegration(),
+    globalHandlersIntegration(),
+    linkedErrorsIntegration(),
+    dedupeIntegration(),
+  ],
+});
+
+getCurrentScope().setClient(client);
+client.init();
+```
+
+> **Note:** In contrast to `Sentry.init`, the `Client` constructor expects options of type `ClientOptions` instead of `Options`.
+> This means that the `ClientOptions.integrations` property is the final array of all integrations that will be used.
+
+
+## Tree Shaking Default Integrations
+
+By default, the Sentry SDK sets up a list of [default integrations](../integrations) that extend your
+SDK functionality. You can also add [additional](../integrations) or [custom](../integrations/custom)
+integrations to your SDK configuration.
+If you don't want to include default integrations in your config, you can use `Sentry.initWithoutDefaultIntegrations()` and pass the integrations you want manually:
+
+```javascript
+const Sentry = require("@sentry/node");
+
+// This will not add _any_ integrations by default!
+Sentry.initWithoutDefaultIntegrations({
+  dsn: "YOUR_DSN_HERE",
+  integrations: [
+    Sentry.httpIntegration(),
+    Sentry.consoleIntegration(),
+    Sentry.dedupeIntegration(),
+    Sentry.inboundFiltersIntegration(),
+  ],
+});
+```
+
+## Setting up Sentry without Performance Integrations
+
+If you want to use Sentry only for error monitoring, and do not care about any performance monitoring features, you can use the following initialization method to ensure that any performance-specific integrations are not included in your bundle and can be tree-shaken away by a bundler:
+
+```javascript
+const Sentry = require("@sentry/node");
+
+// This will not add _any_ integrations by default!
+Sentry.initWithoutDefaultIntegrations({
+  dsn: "YOUR_DSN_HERE",
+  integrations: [
+    // Adds all default integrations
+    // except the ones that are only relevant for performance
+    ...Sentry.getDefaultIntegrationsWithoutPerformance(),
+  ],
+});
+```

@@ -1,0 +1,32 @@
+# Boto3
+
+
+Learn about the Boto3 integration and how it adds support for the Boto3 and botocore libraries.
+
+
+The Boto3 integration instruments requests made to Amazon Web Services done with [Boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html) (or the low level [botocore](https://github.com/boto/botocore) library that Boto3 uses under the hood). It creates a span for every request.
+
+## Install
+
+Install `sentry-sdk` from PyPI:
+
+```bash
+pip install "sentry-sdk"
+```
+```bash
+uv add "sentry-sdk"
+```
+
+## Configure
+
+If you have the `boto3` package in your dependencies, the Boto3 integration will be enabled automatically when you initialize the Sentry SDK.
+
+<!-- Platform-specific content: getting-started-config -->
+
+
+## Supported Versions
+
+- botocore: 1.12+
+- Python: 3.6+
+
+> **Note:** The versions above apply for the current major version of the Python SDK. If you're looking to use Sentry with older Python or framework versions, consider using an older major version of the SDK.

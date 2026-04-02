@@ -1,0 +1,17 @@
+# Keyflow
+
+
+Learn about Sentry's Keyflow integration, which helps users seamlessly connect KeyFlow with Sentry to automate issues management.
+
+
+The Keyflow integration connects Sentry with KeyFlow to automate project and issue management workflows. Developers can list projects, view issues, edit and create issues, and manage teams directly from KeyFlow, enabling faster triaging of errors and improved monitoring of application health. 
+
+This integration is maintained and supported by Keyflow. or more details, questions, or support feel free to contact founders@keyflow.space.
+
+## Install and Configure
+
+> **Note:** Sentry owner, manager, or admin permissions are required to install this integration.
+
+1. Navigate to **Settings > Integrations > Keyflow**
+
+2. Follow the full [Keyflow installation instructions](https://docs.keyflow.space/introduction).

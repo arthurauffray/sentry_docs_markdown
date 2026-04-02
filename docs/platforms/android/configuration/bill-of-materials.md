@@ -1,0 +1,15 @@
+# Using a BOM
+
+
+Learn more about using a bill of materials with multiple Sentry dependencies.
+
+
+When you are using multiple Sentry dependencies, you can avoid specifying the version of each dependency with a _BOM_ or _Bill Of Materials_.
+
+Using Gradle 5.0 or higher, you can add the following to the `dependencies` section in your `build.gradle`:
+
+```groovy
+implementation platform('io.sentry:sentry-bom:{{@inject packages.version('sentry.java.bom', '5.1.0') }}') //import bom
+implementation('io.sentry:sentry-android') //no version specified
+implementation('io.sentry:sentry-android-fragment') //no version specified
+```

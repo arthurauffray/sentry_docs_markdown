@@ -1,0 +1,76 @@
+# Scrubbing Sensitive Data
+
+
+Learn about filtering or scrubbing sensitive data within the SDK, so that data is not sent with the event. You can also configure server-side scrubbing to ensure the data is not stored.
+
+
+As with any third-party service it's important to understand what data is being sent to Sentry, and where relevant ensure sensitive data either never reaches the Sentry servers, or at the very least it doesn’t get stored.
+
+These are some great examples for data scrubbing that every company should think about:
+
+- PII (Personally Identifiable Information) such as a user's name or email address, which post-GDPR should be on every company's mind.
+- Authentication credentials, like your AWS password or key.
+- Confidential IP (Intellectual Property), such as your favorite color, or your upcoming plans for world domination.
+
+We offer the following options depending on your legal and operational needs:
+
+- filtering or scrubbing sensitive data within the SDK, so that data is _not sent to_ Sentry. Configuration changes require a redeployment of your application.
+- [configuring server-side scrubbing](/security-legal-pii/scrubbing/server-side-scrubbing/) to ensure Sentry does _not store_ data. Configuration changes are done in the Sentry UI and apply immediately for new events.
+- [running a local Relay](/product/relay/) on your own server between the SDK and Sentry, so that data is _not sent to_ Sentry while configuration can still be applied without deploying.
+
+> **Note:** Ensure that your team is aware of your company's policy around what can and cannot be sent to Sentry. We recommend determining this policy early in your implementation and communicating it as well as enforcing it via code review.
+
+## Personally Identifiable Information (PII)
+
+The SDK purposefully does not send PII to stay on the safe side. This behavior is controlled by an option called [`send_default_pii`](../../configuration/options/#send_default_pii).
+
+Turning this option on is required for certain features in Sentry to work, but also means you will need to be even more careful about what data is being sent to Sentry (using the options below).
+
+If you _do not_ wish to use the default PII behavior, you can also choose to identify users in a more controlled manner, using our [user identity context](../../enriching-events/identify-user/).
+
+## Scrubbing Data
+
+### `before-send` & `before-send-transaction`
+
+The SDK provides a `before-send` hook, which is invoked before an error or message event is sent and can be used to modify event data to remove sensitive information. We recommend using `before-send` in the SDK to **scrub any data before it is sent**, to ensure that sensitive data never leaves the local environment.
+
+<!-- Platform-specific content: configuration/before-send/ -->
+
+
+Sensitive data may appear in the following areas:
+
+- Breadcrumbs → The SDK can create breadcrumbs out of log events/records when using the `tracing` and `log` integrations. **Do not log PII** if using this feature and including log statements as breadcrumbs in the event.
+- User context → Automated behavior is controlled via `send-default-pii`.
+- HTTP context → Query strings may be picked up in some frameworks as part of the HTTP request context.
+- Transaction Names → In certain situations, transaction names might contain sensitive data. For example, a browser's pageload transaction might have a raw URL like `/users/1234/details` as its name (where `1234` is a user id, which may be considered PII). In most cases, our SDKs can parameterize URLs and routes successfully, that is, turn `/users/1234/details` into `/users/:userid/details`. However, depending on the framework, your routing configuration, race conditions, and a few other factors, the SDKs might not be able to completely parameterize all of your URLs.
+- HTTP Spans → Most SDKs will include the HTTP query string and fragment as a data attribute, which means the HTTP span may need to be scrubbed.
+
+For more details and data filtering instructions, see [Filtering Events](/configuration/filtering/).
+
+### Examples
+
+**Contextual information**
+
+Instead of sending confidential information in plaintext, consider hashing it:
+
+<!-- Platform-specific content: sensitive-data/set-tag -->
+
+
+This will allow you to correlate it within internal systems if needed, but keep it confidential from Sentry.
+
+**User details**
+
+Your organization may determine that emails are not considered confidential, but if they are, consider instead sending your internal identifier:
+
+<!-- Platform-specific content: sensitive-data/set-user -->
+
+
+Doing this will ensure you still benefit from user-impact related features.
+
+**Logging integrations**
+
+As a best practice you should always avoid logging confidential information. If you have legacy systems you need to work around, consider the following:
+
+- Anonymize the confidential information within the log statements (for example, swap out email addresses -> for internal identifiers)
+- Use `before-breadcrumb` to filter it out from breadcrumbs before it is attached
+- Disable the integration that's creating breadcrumbs out of the logs

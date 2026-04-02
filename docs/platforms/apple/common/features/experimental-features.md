@@ -1,0 +1,89 @@
+# Experimental Features
+
+
+Learn about the experimental features available for Sentry's Apple SDK.
+
+
+> **Note:** Experimental features are still a work-in-progress and may have bugs. We
+>   recognize the irony.
+
+Experimental features are features that are still being developed and tested. They may have bugs, incomplete functionality, or may change in future releases. Use them at your own risk and provide feedback to help us improve them.
+
+For stable features, see the [Features](/features) page.
+
+## Profiling Features
+
+Profiling features are only available on iOS and macOS.
+
+### App Launch Profiling
+
+Enable [App Launch Profiling](/profiling/#enable-launch-profiling) to get detailed profiles for your app launches.
+
+### Continuous Profiling
+
+Enable [Continuous Profiling](/profiling/#continuous-profiling) to get full coverage of your app's execution.
+
+## Crash & Error Handling
+
+### Persisting Traces When Crashing
+
+Enable the [`enablePersistingTracesWhenCrashing`](/configuration/options/#enablePersistingTracesWhenCrashing) option to link ongoing transactions to a crash event when your app crashes.
+
+### Unhandled C++ Exceptions V2
+
+Enable the `enableUnhandledCPPExceptionsV2` option to capture fatal C++ exceptions using a more reliable mechanism that hooks into all `__cxa_throw` calls.
+
+```swift
+options.experimental.enableUnhandledCPPExceptionsV2 = true
+```
+
+```objc
+options.experimental.enableUnhandledCPPExceptionsV2 = YES;
+```
+
+This provides more comprehensive and consistent exception handling across your app's runtime, regardless of the number of C++ modules or how they're linked, and helps in obtaining accurate stack traces.
+
+**Note:** The mechanism of hooking into `__cxa_throw` could cause issues with symbolication on iOS due to caching of symbol references.
+
+### Session Replay in Unreliable Environments
+
+Enable the `enableSessionReplayInUnreliableEnvironment` option to force enabling of session replay in unreliable environments.
+
+```swift
+options.experimental.enableSessionReplayInUnreliableEnvironment = true
+```
+
+```objc
+options.experimental.enableSessionReplayInUnreliableEnvironment = YES;
+```
+
+Due to internal changes with the release of Liquid Glass on iOS 26.0, the masking of text and images cannot be reliably guaranteed. Therefore the SDK uses a defensive programming approach to disable the session replay integration by default, unless the environment is detected as reliable.
+
+Indicators for reliable environments include:
+- Running on an older version of iOS that doesn't have Liquid Glass (iOS 18 or earlier)
+- `UIDesignRequiresCompatibility` is explicitly set to `YES` in Info.plist
+- The app was built with Xcode < 26.0 (DTXcode < 2600)
+
+**Important:** This flag allows you to re-enable the session replay integration on iOS 26.0 and later, but please be aware that text and images may not be masked as expected.
+
+Learn more in the [Session Replay](/session-replay/) documentation.
+
+## Metrics
+
+Use [Metrics](/metrics/) to send counters, gauges, and distributions from your application to Sentry. Once in Sentry, these metrics can be viewed alongside related errors, traces, and logs, and searched using their individual attributes.
+
+The metrics feature is enabled by default, but metrics are not collected automatically. You must manually call the `SentrySDK.metrics` API to record metrics (e.g., `SentrySDK.metrics.count(key: "my_counter", value: 1)`). To disable the feature entirely:
+
+```swift
+options.experimental.enableMetrics = false
+```
+
+```objc
+options.experimental.enableMetrics = NO;
+```
+
+Learn more in the [Metrics documentation](/metrics/).
+
+## Providing Feedback
+
+Let us know if you have feedback through [GitHub issues](https://github.com/getsentry/sentry-cocoa/issues). Your feedback helps us improve these experimental features and move them toward stable releases.

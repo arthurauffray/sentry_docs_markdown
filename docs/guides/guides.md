@@ -1,0 +1,9 @@
+# Guides
+
+
+Practical guidance on what to instrument, what to query, and how to get value from Sentry after setup.
+
+
+You've set up Sentry. Now what?
+
+These guides help you move from "Sentry is configured" to "Sentry is helping me find and fix problems." Each covers what to instrument, what queries to run, and what alerts to create.

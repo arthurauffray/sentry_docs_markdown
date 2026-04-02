@@ -1,0 +1,23 @@
+# MySQL2
+
+
+Adds instrumentation for MySQL2. (default)
+
+
+> **Note:** This integration only works in the Node.js and Bun runtimes.
+
+_Import name: `Sentry.mysql2Integration`_
+
+This integration is enabled by default when performance monitoring is enabled. If you'd like to modify your default integrations, read [this](./../#modifying-default-integrations).
+
+The `mysql2Integration` adds instrumentation for the `mysql2` library to capture spans using [`@opentelemetry/instrumentation-mysql2`](https://www.npmjs.com/package/@opentelemetry/instrumentation-mysql2).
+
+```JavaScript
+Sentry.init({
+  integrations: [Sentry.mysql2Integration()],
+});
+```
+
+## Supported Versions
+
+- `mysql2`: `>= 1.4.2, < 4.0`

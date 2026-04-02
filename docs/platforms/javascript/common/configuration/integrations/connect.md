@@ -1,0 +1,25 @@
+# Connect
+
+
+Adds performance instrumentation for Connect. (default)
+
+
+For more information on setting up Sentry Connect support, see the [Connect Sentry documentation](/platforms/javascript/guides/connect/).
+
+> **Note:** This integration only works in the Node.js and Bun runtimes.
+
+_Import name: `Sentry.connectIntegration`_
+
+This integration is enabled by default when performance monitoring is enabled. If you'd like to modify your default integrations, read [this](./../#modifying-default-integrations).
+
+The `connectIntegration` adds instrumentation for the Hapi framework to capture spans using [`@opentelemetry/instrumentation-connect`](https://www.npmjs.com/package/@opentelemetry/instrumentation-connect).
+
+```JavaScript
+Sentry.init({
+  integrations: [Sentry.connectIntegration()],
+});
+```
+
+## Supported Versions
+
+- `connect`: `^3.0.0`

@@ -1,0 +1,27 @@
+# Native Initialization
+
+
+Learn how to manually initialize the native SDKs.
+
+
+By default, the Flutter SDK initializes the native SDK underneath the `init` method called on the Flutter layer. As a result, the SDK currently has a limitation of not capturing native crashes that occur prior to the `init` method being called on the Flutter layer. You can initialize the native SDKs yourself to overcome this limitation or if you want to provide custom options above what the Flutter SDK currently provides.
+
+To do this, set [autoInitializeNativeSdk](/platforms/dart/guides/flutter/configuration/options/#autoInitializeNativeSdk) to `false` in the init options:
+
+```dart
+await SentryFlutter.init((options) {
+  options.autoInitializeNativeSdk = false;
+}, appRunner: () => runApp(SentryWidget(child: const MyApp())));
+```
+
+This will prevent the Flutter SDK from initializing the native SDKs automatically.
+
+Next, initialize the native SDKs as specified in the guides below.
+
+- [Android](/platforms/android/manual-setup/#configuration-via-sentryoptions)
+- [iOS](/platforms/apple/guides/ios/manual-setup/)
+- [Browser](/platforms/javascript/#configure)
+
+> **Note:** For Web you will need to install the JavaScript SDK by injecting the loader script manually into your HTML's `<head>` tag.
+>
+> The Android and iOS SDKs are already packaged with the Flutter SDK.

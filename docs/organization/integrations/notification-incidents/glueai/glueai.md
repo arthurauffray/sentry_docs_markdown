@@ -1,0 +1,17 @@
+# Glue.ai
+
+
+Learn about Sentry's Glue.ai integration
+
+
+The Glue.ai integration allows users to get notified about metrics alerts via Glue so that they can discuss and triage efficiently.
+
+This integration is maintained and supported by Glue.ai. For more details, questions, or support feel free to contact support@glue.ai.
+
+## Install and Configure
+
+> **Note:** Sentry Owner, Manager, or Admin permissions are required to install this integration.
+
+1. Navigate to **Settings > Integrations > Glue.ai**
+
+2. Follow the full [Glue.ai installation instructions](https://docs.glue.ai/integrations/sentry-coming-soon).

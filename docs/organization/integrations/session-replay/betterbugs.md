@@ -1,0 +1,16 @@
+# Betterbugs
+
+
+Learn about Sentry's BetterBugs integration.
+
+
+BetterBugs + Sentry integration connects your Sentry infrastructure to your BetterBugs account. You get Sentry event logs (both frontend and backend) auto-attached to every bug report.
+This integration is maintained and supported by the company that created it.
+
+## Install and Configure
+
+> **Note:** Sentry owner or manager permissions are required to install this integration.
+
+1. Navigate to Settings > Integrations > BetterBugs
+
+2. Follow the full BetterBugs [installation instructions here](https://docs.betterbugs.io/product-features/integrations/sentry).

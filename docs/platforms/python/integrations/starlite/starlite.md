@@ -1,0 +1,59 @@
+# Starlite
+
+
+Learn about using Sentry with Starlite.
+
+
+The Starlite integration adds support for the [Starlite framework](https://docs.litestar.dev/1/).
+
+## Install
+
+Install `sentry-sdk` from PyPI:
+
+```bash
+pip install sentry-sdk uvicorn
+```
+```bash
+uv add sentry-sdk uvicorn
+```
+
+## Configure
+
+If you have the `starlite` package in your dependencies, the Starlite integration will be enabled automatically when you initialize the Sentry SDK.
+
+<!-- Platform-specific content: getting-started-config -->
+
+
+## Verify
+
+```python
+from starlite import Starlite, get
+
+sentry_sdk.init(...)  # same as above
+
+@get("/hello")
+async def hello_world() -> str:
+    1 / 0
+    return "Hello!"
+
+app = Starlite(route_handlers=[hello_world])
+```
+
+Save the file above as `app.py` and start the development server with:
+
+```bash
+uvicorn app:app
+```
+
+When you point your browser to [http://localhost:8000/hello](http://localhost:8000/hello) a transaction will be created in the Performance section of [sentry.io](https://sentry.io). Additionally, the `ZeroDivisionError` we've snuck into our `hello_world` handler will be sent to [sentry.io](https://sentry.io) and will be connected to the transaction.
+
+It takes a couple of moments for the data to appear in [sentry.io](https://sentry.io).
+
+## Supported Versions
+
+> **Note:** Starlite was [renamed to Litestar](https://litestar.dev/about/organization.html#litestar-and-starlite)
+> with the release of version 2.0. We support different integrations for each one. This guide applies to Starlite.
+> See [Litestar integration](/platforms/python/integrations/litestar) for the guide that applies to Litestar.
+
+- Starlite: 1.48.0 - 1.51.14
+- Python: 3.8+

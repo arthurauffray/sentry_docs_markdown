@@ -1,0 +1,63 @@
+# Unleash
+
+
+Learn how to use Sentry with Unleash.
+
+
+The [Unleash](https://www.getunleash.io/) integration tracks feature flag evaluations produced by the Unleash SDK. These evaluations are held in memory and are sent to Sentry on error and transaction events. **At the moment, we only support boolean flag evaluations from Unleash's is_enabled method.**
+
+## Install
+
+Install `sentry-sdk` from PyPI:
+
+```bash
+pip install sentry-sdk
+```
+```bash
+uv add sentry-sdk
+```
+
+## Configure
+
+Add `UnleashIntegration` to your `integrations` list:
+
+```python
+import sentry_sdk
+from sentry_sdk.integrations.unleash import UnleashIntegration
+
+sentry_sdk.init(
+    dsn="YOUR_DSN_HERE",
+    # Add data like request headers and IP for users, if applicable;
+    # see https://docs.sentry.io/platforms/python/data-management/data-collected/ for more info
+    send_default_pii=True,
+    integrations=[UnleashIntegration()],
+)
+```
+
+For more information on how to use Unleash, read Unleash's [Python reference](https://docs.getunleash.io/reference/sdks/python) and [quickstart guide](https://docs.getunleash.io/quickstart).
+
+## Verify
+
+Test the integration by evaluating a feature flag using your Unleash SDK before capturing an exception.
+
+```python
+import sentry_sdk
+from UnleashClient import UnleashClient
+
+unleash = UnleashClient(...)  # See Unleash quickstart.
+unleash.initialize_client()
+
+test_flag_enabled = unleash.is_enabled("test-flag")
+sentry_sdk.capture_exception(Exception("Something went wrong!"))
+```
+
+Visit the [Sentry website](https://sentry.io/issues/) and confirm that your error
+event has recorded the feature flag "test-flag", and its value is equal to `test_flag_enabled`.
+
+## Supported Versions
+
+- UnleashClient >= 6.0.1
+- sentry-sdk >= 2.20.0
+- python >= 3.8
+
+<!-- Platform-specific content: feature-flags/next-steps -->

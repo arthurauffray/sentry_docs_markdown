@@ -1,0 +1,45 @@
+# Instrument HTTP Requests
+
+
+Learn how to manually instrument your code to use Sentry's Requests module.
+
+
+As a prerequisite to setting up [Requests](/product/insights/requests/), you'll need to first [set up tracing](/tracing/). Once this is done, the JavaScript SDK will automatically instrument outgoing HTTP requests. If that doesn't fit your use case, follow this guide to manually instrument your requests.
+
+For detailed information about which data can be set, see the [Requests Module developer specifications](https://develop.sentry.dev/sdk/performance/modules/requests/).
+
+## Wrap HTTP Requests in a Span
+
+> **Note:** Refer to [HTTP Span Data Conventions](https://develop.sentry.dev/sdk/performance/span-data-conventions/#http) for a full list of the span data attributes.
+
+Here is an example of an instrumented function that makes HTTP requests:
+
+```javascript
+async function makeRequest(method, url) {
+  return await Sentry.startSpan(
+    { op: "http.client", name: `${method} ${url}` },
+    async (span) => {
+      const parsedURL = new URL(url, location.origin);
+
+      span.setAttribute("http.request.method", method);
+
+      span.setAttribute("server.address", parsedURL.hostname);
+      span.setAttribute("server.port", parsedURL.port || undefined);
+
+      const response = await fetch(url, {
+        method,
+      });
+
+      span.setAttribute("http.response.status_code", response.status);
+      span.setAttribute(
+        "http.response_content_length",
+        Number(response.headers.get("content-length"))
+      );
+
+      // A good place to set other span attributes
+
+      return response;
+    }
+  );
+}
+```

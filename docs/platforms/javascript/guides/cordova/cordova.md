@@ -1,0 +1,101 @@
+# Cordova
+
+
+Learn how to manually set up Sentry in your Cordova app and capture your first errors.
+
+
+> **Deprecation Notice:** Cordova is being superseded by modern alternatives like [Capacitor](https://ionic.io/resources/articles/capacitor-vs-cordova-modern-hybrid-app-development). This SDK is no longer maintained by Sentry. If you are starting a new project or planning a [migration](https://capacitorjs.com/docs/cordova/migration-strategy), consider using [Sentry Capacitor](/platforms/javascript/guides/capacitor/), [Sentry React Native](/platforms/react-native/), or [Sentry Flutter](/platforms/flutter/) instead.
+
+> **Note:** The Cordova SDK uses a native extension for iOS and Android, but will fall
+>   back to a pure JavaScript version (`@sentry/browser`) if needed.
+
+**Features**
+
+- Automatic Native crash [error tracking](/product/issues/) using both [iOS](/platforms/apple/guides/ios/) and [Android](/platforms/android/) supports
+  - [Release health](/product/releases/health/) to track crash-free users and sessions
+- Offline storage of events
+  - Android: Offline caching when a device is offline; we send a report once the application is restarted
+  - iOS: Offline caching when a device is unable to connect; we send a report once we receive another event
+- Events [enriched](/platforms/javascript/guides/cordova/enriching-events/context/) with device data
+- [Breadcrumbs](/platforms/javascript/guides/cordova/enriching-events/breadcrumbs/) created for location changes, outgoing HTTP requests with XHR and Fetch, console logs, and HTML touch events
+- On-device symbolication for JavaScript (in `Debug` mode)
+- [Ionic support](/platforms/javascript/guides/cordova/ionic/)
+- Under the hood, the SDK relies on our [JavaScript SDK](/platforms/javascript/), which makes all functions available for JavaScript also available in this SDK ,including:
+  - [Tracing](/platforms/javascript/guides/cordova/performance/instrumentation/custom-instrumentation) to create transactions
+
+
+<!-- Platform-specific content: getting-started-prerequisites -->
+
+
+## Step 1: Install
+
+### Install the Sentry SDK
+
+Run this `cordova` command to add the Sentry SDK to your application:
+
+```bash
+cordova plugin add sentry-cordova
+```
+
+This command starts the Sentry Wizard, which will patch your project (you need to do this only once).
+The wizard helps configure your project by:
+
+- Linking your Sentry account and project
+- Adding a build step to Xcode to upload debug symbols for iOS crashes
+- Configuring [source map uploads](/sourcemaps) so you can see your original JavaScript code in Sentry instead of minified production code
+
+## Step 2: Configure
+
+### Initialize the Sentry SDK
+
+Initialize Sentry as early as possible in your application. For this, `init` the SDK in the `deviceready` event:
+
+```javascript
+onDeviceReady: function() {
+  var Sentry = cordova.require("sentry-cordova.Sentry");
+  Sentry.init({
+    dsn: 'YOUR_DSN_HERE',
+
+    // Adds request headers and IP for users, for more info visit:
+    // https://docs.sentry.io/platforms/javascript/guides/cordova/configuration/options/#sendDefaultPii
+    sendDefaultPii: true,
+  });
+}
+```
+
+### Allow the Sentry Domain
+
+Make sure your app can talk to Sentry by adding this to your `config.xml`:
+
+```xml
+
+```
+
+## Step 3: Verify Your Setup
+
+Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
+
+This snippet includes an intentional error, so you can test that everything is working as soon as you set it up.
+
+<!-- Platform-specific content: getting-started-verify -->
+
+
+### View Captured Data in Sentry
+
+To view and resolve the recorded error, log in to [sentry.io](https://sentry.io) and select your project. Clicking the error's title opens a page where you can view detailed information and mark it as resolved.
+
+## Next Steps
+
+At this point, you should have integrated Sentry into your Cordova application and should already be sending data to your Sentry project.
+
+Now's a good time to customize your setup and look into more advanced topics. Our next recommended steps for you are:
+
+- Explore [practical guides](/guides/) on what to monitor, log, track, and investigate after setup
+- Continue to [customize your configuration](/configuration)
+- Learn how to [upload debug symbols](/upload-debug) to make sure your native stack traces are readable
+- Check our [Ionic support guide](/platforms/javascript/guides/cordova/ionic/)
+- Learn how to [manually capture errors](/usage)
+
+
+- If you are experiencing errors and want to remove unused architectures from your binary when submitting the build to iTunes Connect, you can use the scripts provided in [Troubleshooting](/platforms/javascript/guides/cordova/troubleshooting/).
+- [Get support](https://sentry.zendesk.com/hc/en-us/)

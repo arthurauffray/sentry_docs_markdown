@@ -1,0 +1,18 @@
+# Phoebe
+
+
+Learn about Sentry's Phoebe integration, which helps users troubleshoot faster with Phoebe by enabling access to Sentry alert context
+
+
+The Phoebe integration enables Sentry alerts to be shared with Phoebe’s system for supplementary processing and internal developer workflows. By accessing alert payloads, Phoebe can help teams better 
+coordinate responses and build custom internal tooling on top of their existing Sentry setup.
+
+This integration is maintained and supported by Phoebe. or more details, questions, or support feel free to contact support@phoebe.ai.
+
+## Install and Configure
+
+> **Note:** Sentry owner, manager, or admin permissions are required to install this integration.
+
+1. Navigate to **Settings > Integrations > Phoebe**
+
+2. Follow the full [Phoebe installation instructions](https://docs.phoebe.ai/observability).

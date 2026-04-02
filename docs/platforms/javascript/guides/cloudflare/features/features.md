@@ -1,0 +1,7 @@
+# Cloudflare Features
+
+
+Learn how Sentry's Cloudflare SDK exposes features for first class integration with Cloudflare.
+
+
+The Sentry Cloudflare SDK offers Cloudflare-specific features for first class integration with Cloudflare products and the Cloudflare workers runtime.

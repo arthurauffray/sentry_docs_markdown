@@ -1,0 +1,7 @@
+# NestJS Features
+
+
+Learn how Sentry's NestJS SDK exposes features for first class integration with NestJS.
+
+
+The Sentry NestJS SDK offers NestJS-specific features for first class integration with the framework.

@@ -1,0 +1,16 @@
+# Telegram
+
+
+Learn about Sentry's Telegram integration, which allows users to configure Alerts to receive notifications directly in Telegram messenger chats and groups.
+
+
+Stay updated with real-time error notifications from your Sentry organization via Telegram — right on your phone or desktop. 
+Telegram Alerts Bot is maintained and supported by the company that created it. For more details, questions, or support, feel free to contact sentrytelegramapp@gmail.com.
+
+## Install and Configure
+
+> **Note:** Sentry owner, manager, or admin permissions are required to install this integration.
+
+1. Navigate to **Settings > Integrations > Telegram Alerts Bot**
+
+2. Follow the full [Telegram installation instructions](https://telegra.ph/Telegram-Alerts-Bot-FAQ-01-27).

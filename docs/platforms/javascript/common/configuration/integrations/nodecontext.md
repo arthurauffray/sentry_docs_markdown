@@ -1,0 +1,51 @@
+# Context
+
+
+Capture context about the environment and the device that the client is running on, and add it to events. (default)
+
+
+> **Note:** This integration only works in the Node.js runtime.
+
+_Import name: `Sentry.nodeContextIntegration`_
+
+This integration is enabled by default. If you'd like to modify your default integrations, read [this](./../#modifying-default-integrations).
+
+The `nodeContextIntegration` captures context about the environment and the device that the SDK is running on, and attaches this information to events.
+
+```JavaScript
+Sentry.init({
+  integrations: [Sentry.nodeContextIntegration()],
+});
+```
+
+## Options
+
+### `app`
+
+_Type: `boolean`_
+
+If set to false, no app context will be captured.
+
+### `os`
+
+_Type: `boolean`_
+
+If set to false, no OS context will be captured.
+
+### `device`
+
+_Type: `boolean | { cpu?: boolean; memory?: boolean; }`_
+
+If set to false, no device context will be captured.
+
+### `culture`
+
+_Type: `boolean`_
+
+If set to false, no culture context will be captured.
+
+### `cloudResource`
+
+_Type: `boolean`_
+
+If set to false, no cloud resource context will be captured.

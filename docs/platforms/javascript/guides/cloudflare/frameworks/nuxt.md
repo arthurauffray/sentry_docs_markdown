@@ -1,0 +1,7 @@
+# Nuxt on Cloudflare
+
+
+Learn how to instrument your Nuxt app on Cloudflare Workers and Pages and capture your first errors with Sentry.
+
+
+This guide will show you how to set up the SDK with Nitro's `cloudflare_module` (or their deprecated `cloudflare-pages`) deployment preset.

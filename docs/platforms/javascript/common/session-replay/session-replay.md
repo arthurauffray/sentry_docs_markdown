@@ -1,0 +1,238 @@
+# Set Up Session Replay
+
+
+Learn how to enable Session Replay in your app if it is not already set up.
+
+
+> **Note:** If you have any questions, feedback or would like to report a bug, please open a [GitHub issue](https://github.com/getsentry/sentry/issues/new?assignees=&labels=&template=bug.yml) with a link to a relevant replay or, if possible, a publicly accessible URL to the page you're attempting to record a replay of.
+
+
+[Session Replay](/product/explore/session-replay/) helps you get to the root cause of an error or latency issue faster by providing you with a video-like reproduction of what was happening in the user's browser before, during, and after the issue. You can rewind and replay your application's DOM state and see key user interactions, like mouse clicks, scrolls, network requests, and console entries, in a single combined UI inspired by your browser's DevTools.
+
+By default, our Session Replay SDK masks all DOM text content, images, and user input, giving you heightened confidence that no sensitive data will leave the browser. To learn more, see [Session Replay Privacy](/session-replay/privacy).
+
+
+  > **Warning:** Angular's{" "}
+>     <a
+>       target="_blank"
+>       rel="noopener noreferrer"
+>       href="https://angular.dev/api/core/ChangeDetectionStrategy#Default"
+>     >
+>       default "Change Detection" strategy
+>     </a>{" "}
+>     monkeypatches browser globals and can break or cause performance regressions
+>     in your application when using Session Replay. To avoid this, we recommend
+>     you use the `OnPush` strategy when using Angular.
+
+
+## Prerequisites
+
+<!-- Platform-specific content: session-replay/pre-requisites -->
+
+
+## Install
+
+<!-- Platform-specific content: session-replay/install -->
+
+
+## Set Up
+
+To set up the integration, add the following to your Sentry initialization. There are several options you can pass to the integration constructor. See the [configuration documentation](/platforms/javascript/session-replay/configuration/) for more details.
+
+
+> **Note:** Session Replay only runs in the browser, so you only need to configure it in `instrumentation-client.ts`. The server (`sentry.server.config.ts`) and edge (`sentry.edge.config.ts`) entry points run in Node.js and Edge runtimes where Replay is not available.
+
+
+### Canvas Recording
+
+> **Warning:** There is currently no PII scrubbing in canvas recordings!
+
+
+#### Enable Canvas Recording
+
+Add `replayCanvasIntegration()` to record HTML canvas elements. This is opt-in and tree-shaken from your bundle if not used.
+
+
+<!-- Platform-specific content: session-replay/setup-canvas -->
+
+
+#### 3D and WebGL Canvases
+
+For 3D/WebGL canvases, the integration needs `preserveDrawingBuffer` to export images, which can affect performance. To avoid this, enable manual snapshotting and call `snapshot()` inside your paint loop.
+
+Call `snapshot()` in the same execution loop as draw commands to avoid capturing empty buffers.
+
+
+```javascript
+// Step 1: Enable manual snapshotting
+Sentry.replayCanvasIntegration({
+  enableManualSnapshot: true,
+});
+
+// Step 2: Call snapshot in your paint loop
+function paint() {
+  const canvasRef = document.querySelector("#my-canvas");
+  Sentry.getClient()
+    ?.getIntegrationByName("ReplayCanvas")
+    ?.snapshot(canvasRef);
+}
+```
+
+
+#### WebGPU Canvases
+
+WebGPU canvas textures expire after the current task completes. Use `skipRequestAnimationFrame: true` to capture immediately after rendering.
+
+
+```javascript
+// Step 1: Enable manual snapshotting
+Sentry.replayCanvasIntegration({
+  enableManualSnapshot: true,
+});
+
+// Step 2: Snapshot immediately after rendering
+function paint() {
+  const canvasRef = document.querySelector("#my-canvas");
+  const canvasIntegration = Sentry.getClient()
+    ?.getIntegrationByName("ReplayCanvas");
+
+  // ... your WebGPU rendering commands ...
+
+  // Capture immediately - required for WebGPU
+  canvasIntegration?.snapshot(canvasRef, {
+    skipRequestAnimationFrame: true,
+  });
+}
+```
+
+
+### Content Security Policy (CSP)
+
+
+#### Configure CSP for Replay
+
+Session Replay uses a WebWorker for compression off the main UI thread. Add these CSP entries to allow workers to load.
+
+
+Safari versions ≤ 15.4 also need `child-src`.
+
+
+```text
+worker-src 'self' blob:
+child-src 'self' blob:
+```
+
+
+If you're unable to update your CSP policy to allow inline web workers, you can also [use a custom compression worker](./configuration#using-a-custom-compression-worker) instead.
+
+
+  ### React Component Names If you want to capture react component names in
+  Sentry, you'll need to configure [React component name
+  capturing](/platforms/javascript/guides/react/features/component-names). This
+  will allow you to identify elements by the component name instead of the
+  selector. The component names are searchable and will be surfaced in
+  breadcrumbs, rage clicks, and dead clicks.
+
+
+## User Session
+
+A user session starts when the Session Replay SDK is first loaded and initialized.
+The session will capture any pageloads, refreshes, or navigations as long as the SDK is re-initialized on the same domain, and in the same browser tab, each time. Sessions continue capturing data until 5 minutes pass without any user interactions **or** until a maximum of 60 minutes have elapsed. Closing the browser tab will end the session immediately, according to the rules for [SessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage).
+
+> **Note:** An _interaction_ refers to either a mouse click or a browser navigation event.
+
+### Replay Captures on Errors Only
+
+If you prefer not to record an entire session, you can elect to capture a replay only if an error occurs. In this case, the integration will buffer up to one minute worth of events prior to the error being thrown. It will continue to record the session, following the rules above regarding session life and activity. Read the [sampling](#sampling) section for configuration options.
+
+## Sampling
+
+Sampling controls how much traffic results in a Session Replay.
+
+
+#### Configure Sample Rates
+
+- `replays-session-sample-rate` - Percentage of sessions to record fully
+- `replays-on-error-sample-rate` - Percentage of sessions to record when an error occurs (buffers 1 minute before the error)
+
+**Tip:** Keep `replaysOnErrorSampleRate` at `1.0` - error sessions provide the most debugging value.
+
+#### Recommended Production Sample Rates
+
+<div className="table-fit-content">
+
+| Traffic Volume             | Session Rate | Error Rate |
+| -------------------------- | ------------ | ---------- |
+| **High** (100k+/day)       | `0.01` (1%)  | `1.0`      |
+| **Medium** (10k-100k/day)  | `0.1` (10%)  | `1.0`      |
+| **Low** (under 10k/day)    | `0.25` (25%) | `1.0`      |
+
+</div>
+
+
+```javascript
+Sentry.init({
+  dsn: "YOUR_DSN_HERE",
+
+  // Capture 10% of all sessions
+  replaysSessionSampleRate: 0.1,
+
+  // Capture 100% of sessions with errors
+  replaysOnErrorSampleRate: 1.0,
+
+  integrations: [Sentry.replayIntegration()],
+});
+```
+
+
+### How Sampling Works
+
+Sampling begins as soon as a session starts. When someone visits your application, sampling decisions happen in this order:
+
+1. **`replays-session-sample-rate` is checked first**
+   - If sampled: Full session recording starts and is sent to Sentry in real-time
+   - If not sampled: Recording is buffered in memory only (last 60 seconds kept)
+
+2. **If an error occurs** (and session wasn't selected for full recording):
+   - `replays-on-error-sample-rate` is checked
+   - If sampled: Buffered 60 seconds + rest of session is sent to Sentry
+   - If not sampled: Buffer is discarded, nothing sent
+
+**When data leaves your browser:**
+
+| Scenario | Data Sent to Sentry |
+|----------|---------------------|
+| Selected for session sampling | Immediately (real-time chunks) |
+| Not selected, no error occurs | Never (buffer discarded) |
+| Not selected, error occurs & sampled | After error (60s before + everything after) |
+
+Read more about [understanding sessions](/session-replay/understanding-sessions/).
+
+## Error Linking
+
+Errors that happen on the page while a replay is running will be linked to the replay, making it possible to jump between related issues and replays. However, it's **possible** that in some cases the error count reported on the **Replays Details** page won't match the actual errors that have been captured. That's because errors can be lost, and while this is uncommon, there are a few reasons why it could happen:
+
+- The replay was rate-limited and couldn't be accepted.
+- The replay was deleted by a member of your org.
+- There were network errors and the replay wasn't saved.
+
+## Trace Linking
+
+When [tracing](/product/explore/traces/) is enabled, traces are visible in the Replay timeline. This lets you see performance data in the context of what the user was doing — you can watch a user click a button, then see the corresponding network request and how long it took.
+
+From the Replay Details page, click on any trace span in the timeline to jump directly to the trace view. From there, you can drill into individual spans, see database queries, API calls, and identify performance bottlenecks that affected the user's experience.
+
+This connection works both ways: when viewing a trace, you can jump to the associated replay to see exactly what the user experienced during that operation.
+
+## Verify
+
+While you're testing, we recommend that you set `replays-session-sample-rate` to `1.0`. This ensures that every user session will be sent to Sentry.
+
+Once testing is complete, **we recommend lowering this value in production**. We still recommend keeping `replays-on-error-sample-rate` set to `1.0`.
+
+## Related Features
+
+- [Tracing](/tracing/) — Traces are visible in the Replay timeline, showing you performance data in context.
+- [Logs](/logs/) — Logs emitted during a replay session are automatically linked for easy navigation.
+
+## Replay Next Steps

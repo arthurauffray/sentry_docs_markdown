@@ -1,0 +1,69 @@
+# Features
+
+
+Learn about Sentry's Apple SDK features for watchOS.
+
+
+Sentry's Apple SDK for watchOS enables basic reporting of errors and exceptions with limited symbolication support and no crash or app hang detection. All features listed below are **enabled by default** unless otherwise noted.
+
+> **Warning:** watchOS has significant limitations compared to other Apple platforms. Crash detection, app hang detection, and many performance monitoring features are not available due to platform restrictions.
+
+For a complete list of all available features, see the [main Features page](/features). This page highlights watchOS-specific features and limitations.
+
+## watchOS Limitations
+
+watchOS has significant limitations due to platform restrictions:
+
+- Crash detection not available (no crash handling)
+- App hang detection not available
+- Watchdog terminations not available
+- Session Replay not available
+- User Feedback UI not available
+- Screenshot capture not available
+- View Hierarchy capture not available
+- Profiling not available
+- MetricKit integration not available
+- Logs capturing not available
+- Most performance monitoring features not available
+- Limited symbolication support
+
+## Available Features on watchOS
+
+Despite the limitations, watchOS still supports several useful features:
+
+### Error Reporting
+
+- Manual error reporting using [SentrySDK.capture(error:)](/usage) or `SentrySDK.capture(message:)`
+- Handled exceptions can be captured and reported
+
+### Event Enrichment
+
+- Events [enriched](/enriching-events/context) with device data and environment information
+- [Attachments](/enriching-events/attachments) enrich your event by storing additional files, such as config or log files
+- [Source Context](/data-management/debug-files/source-context) shows snippets of code around the location of stack frames (when available)
+
+### Session & User Tracking
+
+- Session tracking for release health metrics (limited functionality)
+- [Release health](/product/releases/health) tracking (limited by lack of crash detection)
+
+### Data Management
+
+- Offline caching when a device is unable to connect; we send a report once we receive another event
+- Event persistence: events persist to disk and are sent when connectivity is available
+
+### Other Features
+
+- Swift Async/Await support for automatically stitching together stack traces of Swift concurrency code (when applicable)
+- [User Feedback](/user-feedback) via programmatic API (no UI available)
+
+## Best Practices for watchOS
+
+Given the limitations on watchOS:
+
+1. **Use Manual Error Reporting** - Since crash detection is not available, use [SentrySDK.capture(error:)](/usage) to manually report important errors
+2. **Add Context** - Use [scopes](/enriching-events/scopes) to add context and [tags](/enriching-events/tags) to help debug issues
+3. **Test Thoroughly** - Since symbolication is limited, ensure your error messages and context are descriptive
+4. **Consider Companion App** - For critical error tracking, consider implementing error reporting in your companion [iOS app](/platforms/apple/guides/ios)
+
+For configuration options and detailed documentation, see the [Configuration](/configuration) section.

@@ -1,0 +1,110 @@
+# Record User Information
+
+
+Learn about how you can record or customize the capture of user information.
+
+
+> **Note:** Recording user information is available only in the Spring MVC integration.
+
+Record user information from an HTTP request or by registering a Spring bean for custom user information capture.
+
+## Recording User Information From HTTP Request
+
+To record the user's IP address and `Principal#name` as the username, set the personal information flag to `true`.
+
+```properties
+sentry.send-default-pii=true
+```
+
+```yaml
+sentry:
+  send-default-pii: true
+```
+
+## Recording Custom User Information
+
+To record custom user information, you can register a bean that implements `SentryUserProvider` interface.
+
+```java
+
+
+@Component
+class CustomSentryUserProvider implements SentryUserProvider {
+  public User provideUser() {
+    User user = new User();
+    // ... set user information
+    return user
+  }
+}
+```
+
+```java
+
+
+@Component
+class CustomSentryUserProvider implements SentryUserProvider {
+  public User provideUser() {
+    User user = new User();
+    // ... set user information
+    return user
+  }
+}
+```
+
+```java
+
+
+@Component
+class CustomSentryUserProvider implements SentryUserProvider {
+  public User provideUser() {
+    User user = new User();
+    // ... set user information
+    return user
+  }
+}
+```
+
+```kotlin
+import org.springframework.stereotype.Component
+import io.sentry.protocol.User
+import io.sentry.spring.SentryUserProvider
+
+@Component
+class CustomSentryUserProvider : SentryUserProvider {
+  override fun provideUser(): User? {
+    val user = User()
+    // ... set user information
+    return user
+  }
+}
+```
+
+```kotlin
+import org.springframework.stereotype.Component
+import io.sentry.protocol.User
+import io.sentry.spring.jakarta.SentryUserProvider
+
+@Component
+class CustomSentryUserProvider : SentryUserProvider {
+  override fun provideUser(): User? {
+    val user = User()
+    // ... set user information
+    return user
+  }
+}
+```
+
+```kotlin
+import org.springframework.stereotype.Component
+import io.sentry.protocol.User
+import io.sentry.spring7.SentryUserProvider
+
+@Component
+class CustomSentryUserProvider : SentryUserProvider {
+  override fun provideUser(): User? {
+    val user = User()
+    // ... set user information
+    return user
+  }
+}
+```
