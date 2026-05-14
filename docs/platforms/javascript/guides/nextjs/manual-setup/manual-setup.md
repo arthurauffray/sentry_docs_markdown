@@ -262,13 +262,13 @@ Prevent ad blockers from blocking Sentry events by routing them through your Nex
 
 > **Note:** This increases server load. Consider the trade-off for your application.
 
-**Using Next.js middleware with tunneling**
+**Using Next.js proxy (middleware) with tunneling**
 
-If you're using Next.js middleware (`middleware.ts`) that intercepts requests, exclude the tunnel route:
+If you're using Next.js proxy/middleware that intercepts requests, exclude the tunnel route. The file is called `proxy.ts` in Next.js 16+ and `middleware.ts` in Next.js 15:
 
 ```typescript
 export const config = {
-  matcher: ["/((?!monitoring|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!sentry-tunnel|_next/static|_next/image|favicon.ico).*)"],
 };
 ```
 
@@ -276,7 +276,7 @@ export const config = {
 ```typescript
 export default withSentryConfig(nextConfig, {
   // Use a fixed route (recommended)
-  tunnelRoute: "/monitoring",
+  tunnelRoute: "/sentry-tunnel",
 });
 ```
 
@@ -425,9 +425,9 @@ You've successfully integrated Sentry into your Next.js application! Here's what
 - [Logs Integrations](/platforms/javascript/guides/nextjs/logs/#integrations) - Connect popular logging libraries like Pino, Winston, and Bunyan
 - [Distributed Tracing](/platforms/javascript/guides/nextjs/tracing/distributed-tracing/) - Trace requests across services and microservices
 - [AI Agent Monitoring](/platforms/javascript/guides/nextjs/ai-agent-monitoring/) - Monitor AI agents built with Vercel AI SDK, LangChain, and more
-- [Connect GitHub + Seer](/organization/integrations/source-code-mgmt/github/#installing-github) - Enable AI-powered [root cause analysis](/product/ai-in-sentry/seer/) by connecting your GitHub repository
+- [Connect GitHub + Seer](/integrations/source-code-mgmt/github/#installing-github) - Enable AI-powered [root cause analysis](/product/ai-in-sentry/seer/) by connecting your GitHub repository
 - [Configuration Options](/platforms/javascript/guides/nextjs/configuration/) - Explore extended SDK configuration options
 
 
 - Try the [installation wizard](/platforms/javascript/guides/nextjs/) for automatic setup
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

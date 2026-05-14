@@ -33,7 +33,7 @@ Let us know if you have feedback by filing a [GitHub issue](https://github.com/g
 - [Release health](/product/releases/health), tracking crash-free users and sessions.
 - [Attachments](/enriching-events/attachments) that can enrich your event by storing additional files, such as config or log files.
 - [User Feedback](/user-feedback), providing the ability to collect user information when an event occurs.
-- [Tracing](/product/insights/overview) that can track:
+- [Tracing](/product/dashboards/sentry-dashboards/) that can track:
     - Android activity transactions.
     - User interaction transactions such as: view click, scroll, swipe, and so on.
     - [Navigation transactions](/configuration/integrations/navigation).

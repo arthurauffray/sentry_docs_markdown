@@ -13,6 +13,8 @@ Upload Android builds to Sentry for Size Analysis.
 
 **Accepted Formats**: AAB (preferred) | APK
 
+> **Note:** APK uploads do not support ProGuard/R8 mapping file correlation. If your build uses ProGuard or R8, Size Analysis will report a missing ProGuard mapping and will not show a deobfuscated Dex breakdown. Upload an AAB instead to get the full Dex analysis with deobfuscated class names.
+
 **Upload Mechanisms**: [Gradle](#uploading-with-gradle) | [Sentry CLI](#uploading-with-the-sentry-cli) | [Fastlane Plugin](#uploading-with-fastlane)
 
 ### Uploading With Gradle
@@ -192,6 +194,14 @@ For apps without product flavors, the build variant is just the build type (for 
 
 If your app flavors are comparable you may want to change the `build_configuration` to be set to the build type alone.
 
+
+## Troubleshooting
+
+### Missing ProGuard Mapping
+
+If Size Analysis reports "Missing ProGuard mapping" even though your ProGuard/R8 mapping files uploaded successfully, you are likely uploading an APK. APK uploads do not support ProGuard/R8 mapping correlation for Size Analysis, so the Dex breakdown cannot be deobfuscated.
+
+To fix this, switch your build to produce an AAB and upload that instead. AAB is the recommended format for Size Analysis and supports full Dex analysis with deobfuscated class names.
 
 ## What's Next?
 

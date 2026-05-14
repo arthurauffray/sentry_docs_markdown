@@ -1,10 +1,10 @@
-# MCP Dashboard
+# MCP Dashboards
 
 
-Learn how to use Sentry's MCP Dashboard.
+Learn how to use Sentry's MCP Dashboards.
 
 
-Once you've [configured the Sentry SDK](/ai/monitoring/mcp/getting-started/) for your MCP project, you'll start receiving data in the Sentry [MCP Insights](https://sentry.io/orgredirect/organizations/:orgslug/insights/ai/mcp/) dashboard.
+Once you've [configured the Sentry SDK](/ai/monitoring/mcp/getting-started/) for your MCP project, you'll start receiving data in the [MCP Dashboards](https://sentry.io/orgredirect/organizations/:orgslug/dashboards/?filter=onlyPrebuilt&query=mcp&sort=mostPopular).
 
 The main dashboard provides a comprehensive view of all your MCP server activities, performance metrics, and recent tool executions.
 

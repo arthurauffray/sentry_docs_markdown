@@ -35,7 +35,7 @@ The reverse is also true: a single trace can contain spans from different conver
 
 ## Conversations List
 
-The [Conversations](https://sentry.io/orgredirect/organizations/:orgslug/insights/conversations/) page shows the most recent conversations that match your filters.
+The [Conversations](https://sentry.io/orgredirect/organizations/:orgslug/explore/conversations/) page shows the most recent conversations that match your filters.
 
 <!-- Image: Conversations List -->
 

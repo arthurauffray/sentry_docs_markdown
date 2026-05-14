@@ -4,10 +4,7 @@
 Metrics allow you to send, view and query counters, gauges and distributions from your Unity game to track application health and drill down into related traces, logs, and errors.
 
 
-With Sentry Metrics, you can send counters, gauges, and distributions from your Unity game to Sentry. Once in Sentry, these metrics can be viewed alongside relevant errors, and searched using their individual attributes.
-
-> **Note:** This feature is currently in open beta. Features in beta are still in progress
->   and may have bugs.
+With Sentry's [Application Metrics](/product/explore/metrics/), you can send counters, gauges, and distributions from your Unity game to Sentry. Once in Sentry, these metrics can be viewed alongside relevant errors, and searched using their individual attributes.
 
 ## Requirements
 

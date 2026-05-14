@@ -29,6 +29,8 @@ Or add it manually to your client's MCP configuration:
 
 When you first connect, you'll be prompted to log in with your Sentry organization and grant access. During authentication, you select which tool groups to expose — this keeps the context window focused on the tools you actually need.
 
+The Cloud transport requires your client to support OAuth and Streamable HTTP. All clients listed under [Client Instructions](#client-instructions) support this natively — if yours doesn't, use the [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) bridge or the [Stdio Transport](#stdio-transport) instead.
+
 <!-- Image: Available Sentry MCP Tools -->
 
 See [Client Instructions](#client-instructions) for setup steps specific to your editor or IDE.
@@ -268,7 +270,7 @@ Open the MCP menu with `/mcp` → `Add MCP Server from Registry` → search for 
 
 **Setup Instructions**
 
-In the [v0.app](https://v0.app) UI: `Prompt Tools` → `Add MCP` → select Sentry.
+In the [v0.app](https://v0.app) UI: `Account Settings` → `Integrations` → under **MCP Connections** click `Add MCP` → search for Sentry.
 
 
 ### OpenCode
@@ -310,14 +312,15 @@ The [Sentry MCP page](https://mcp.sentry.dev) has a web interface where you can 
 
 **OAuth Authentication Problems**
 
-- Ensure your client supports OAuth
+- Ensure your client supports OAuth and Streamable HTTP — if it doesn't, use the [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) bridge or the [Stdio Transport](#stdio-transport)
 - Check that you have the right permissions in your Sentry organization
+- Verify the URL is exactly `https://mcp.sentry.dev/mcp`
 - Try reauthenticating (see below)
 
 **Reauthenticating in Claude Code**
 
 1. Type `/mcp` in the Claude Code prompt
-2. Select the **Sentry** server
+2. Select the **sentry** server
 3. Choose **"Clear authentication"** or **"Authenticate"** to re-trigger OAuth
 
 **Reauthenticating in OpenCode**
@@ -328,7 +331,7 @@ The [Sentry MCP page](https://mcp.sentry.dev) has a web interface where you can 
 
 **Reauthenticating in Factory Droid**
 
-1. Type `/mcp` → select **Sentry** → **"Reauthenticate"**
+1. Type `/mcp` → select **sentry** → **"Reauthenticate"**
 
 **Connection Issues**
 

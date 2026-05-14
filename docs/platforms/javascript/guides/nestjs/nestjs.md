@@ -7,16 +7,7 @@ Learn how to set up Sentry in your Nest.js app and capture your first errors.
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
-
-### Install the Sentry SDK
-
-Run the command for your preferred package manager to add the Sentry SDK to your application:
-
-<!-- Platform-specific content: getting-started-install -->
-
-
-## Step 2: Configure
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -24,16 +15,31 @@ Choose the features you want to configure, and this guide will show you how:
 **Want to learn more about these features?**
 
 
+### Install the Sentry SDK
+
+
+Run the command for your preferred package manager to add the Sentry SDK to your application:
+
+
+<!-- Platform-specific content: getting-started-install -->
+
+
+## Configure
+
 ### Initialize the Sentry SDK
 
+
 To import and initialize Sentry, create a file named `instrument.ts` in the root directory of your project and add the following code:
+
 
 <!-- Platform-specific content: getting-started-config -->
 
 
 ### Apply Instrumentation to Your App
 
+
 Make sure to import the `instrument.ts` file before any other modules:
+
 
 ```typescript {1-2}
 // Import this first!
@@ -49,7 +55,9 @@ async function bootstrap() {
 bootstrap();
 ```
 
+
 Afterward, add the `SentryModule` as a root module to your main module:
+
 
 ```typescript {2, 8}
 
@@ -65,25 +73,22 @@ Afterward, add the `SentryModule` as a root module to your main module:
 export class AppModule {}
 ```
 
-## Step 3: Capture Nest.js Errors
+
+### Add Readable Stack Traces With Source Maps (Optional)
+
+<!-- Platform-specific content: getting-started-sourcemaps-short-version -->
+
+
+## Capture Nest.js Errors
 
 <!-- Platform-specific content: getting-started-capture-errors -->
 
 
-## Step 4: Isolate Async Context for Background Jobs (Optional)
+## Isolate Async Context for Background Jobs (Optional)
 
 If your NestJS app uses background jobs (such as `@Cron()`, `@Interval()`, `@OnEvent()`, or BullMQ), breadcrumbs from those jobs can leak into unrelated HTTP request error events. Wrap your background job handlers with `Sentry.withIsolationScope()` to isolate them. See [Isolate Background Job Scopes](/features/async-context) for details and code examples.
 
-## Step 5: Add Readable Stack Traces With Source Maps (Optional)
-
-The stack traces in your Sentry errors probably won't look like your actual code. To fix this, upload your source maps to Sentry.
-The easiest way to do this is by using the Sentry Wizard:
-
-```bash
-npx @sentry/wizard@latest -i sourcemaps
-```
-
-## Step 6: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
@@ -114,4 +119,4 @@ Our next recommended steps for you are:
 
 - Check out alternative [installation methods](/install)
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

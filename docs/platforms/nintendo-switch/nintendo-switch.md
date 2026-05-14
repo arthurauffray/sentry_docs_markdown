@@ -17,7 +17,14 @@ To get access to the SDK, please reach out via the [Nintendo Developer Authoriza
 Support for Switch 2 as well as the original Switch is available.
 
 
-You can also use Sentry's [Unity](/platforms/unity/game-consoles/) and [Unreal Engine SDKs](/platforms/unreal/game-consoles/) with Nintendo Switch.
+## Using with Game Engines
+
+If you're using Unity or Unreal Engine, use the engine-specific SDK instead of integrating the console SDK directly. The game engine SDKs wrap the console SDK and provide engine-specific features:
+
+- [Sentry SDK for Unity on consoles](/platforms/unity/game-consoles/) - captures C# exceptions and syncs context with native crashes
+- [Sentry SDK for Unreal Engine on consoles](/platforms/unreal/game-consoles/) - provides C++ and Blueprint APIs on top of the console SDK
+
+For custom engines or native C++ games, request access to integrate the console SDK directly as described above.
 
 ----
 

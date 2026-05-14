@@ -21,7 +21,7 @@ This integration is enabled by default, so you get automatic performance monitor
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -31,7 +31,9 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add the Sentry SDK to your Firebase Functions project:
+
 
 ```bash
 npm install @sentry/node --save
@@ -45,9 +47,25 @@ yarn add @sentry/node
 pnpm add @sentry/node
 ```
 
-## Step 2: Configure
 
-Create an initialization file (for example, `instrument.js`) that imports and initializes Sentry. This file must be imported at the very top of your functions entry point, before any other imports.
+```bash
+npm install @sentry/node @sentry/profiling-node --save
+```
+
+```bash
+yarn add @sentry/node @sentry/profiling-node
+```
+
+```bash
+pnpm add @sentry/node @sentry/profiling-node
+```
+
+
+## Configure
+
+
+Create an initialization file (for example, `instrument.js`) that imports and initializes Sentry.
+
 
 ```javascript
 const Sentry = require("@sentry/node");
@@ -80,7 +98,13 @@ Sentry.init({
 });
 ```
 
+
 Import the initialization file at the very top of your functions entry point (for example, `index.js`), before any other imports:
+
+> **Note:** It's important that you import the initialization file **before** any other `require`
+>   calls, including Firebase imports. This ensures Sentry can properly instrument
+>   all modules.
+
 
 ```javascript
 require("./instrument"); // Require Sentry initialization first
@@ -103,22 +127,21 @@ exports.onUserCreated = onDocumentCreated("users/{userId}", async (event) => {
 });
 ```
 
-> **Note:** The key is to import the initialization file **before** any other `require`
->   calls, including Firebase imports. This ensures Sentry can properly instrument
->   all modules.
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
+
 Add a test function that throws an error to verify Sentry is capturing errors:
+
 
 ```javascript
 require("./instrument"); // Import Sentry initialization first
@@ -129,7 +152,9 @@ exports.testSentry = onRequest(async (request, response) => {
 });
 ```
 
+
 Deploy your functions and trigger the test endpoint:
+
 
 ```bash
 firebase deploy --only functions
@@ -139,7 +164,9 @@ curl https://<region>-<project-id>.cloudfunctions.net/testSentry
 
 ### Tracing
 
+
 Firebase Functions are automatically instrumented for tracing. You can also create custom spans:
+
 
 ```javascript
 require("./instrument");
@@ -159,7 +186,9 @@ exports.tracedFunction = onRequest(async (request, response) => {
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -197,4 +226,4 @@ Now's a good time to customize your setup and look into more advanced topics:
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

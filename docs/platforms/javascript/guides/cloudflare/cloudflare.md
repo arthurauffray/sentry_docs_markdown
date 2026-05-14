@@ -7,20 +7,21 @@ Learn how to manually set up Sentry for Cloudflare Workers and Cloudflare Pages 
 Use this guide for general instructions on using the Sentry SDK with Cloudflare. If you're using any of the listed frameworks, follow their specific setup instructions:
 
 - **[Astro](/platforms/javascript/guides/cloudflare/frameworks/astro/)**
-- **[Hono](/platforms/javascript/guides/cloudflare/frameworks/hono/)**
+- **[Hono](/platforms/javascript/guides/hono/)** (with @sentry/hono)
 - **[Hydrogen](/platforms/javascript/guides/cloudflare/frameworks/hydrogen-react-router/)**
 - **[Next.js](/platforms/javascript/guides/cloudflare/frameworks/nextjs/)**
 - **[Nuxt](/platforms/javascript/guides/cloudflare/frameworks/nuxt/)**
 - **[Remix](/platforms/javascript/guides/cloudflare/frameworks/remix/)**
 - **[SvelteKit](/platforms/javascript/guides/cloudflare/frameworks/sveltekit/)**
+- **[TanStack Start](/platforms/javascript/guides/cloudflare/frameworks/tanstack-start/)**
 
-> **Note:** The Cloudflare Workers runtime has some platform-specific limitations that
+> **Cloudflare Workers limitations:** The Cloudflare Workers runtime has some platform-specific limitations that
 >   affect tracing. See [Known Limitations](#known-limitations) for details.
 
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -30,24 +31,25 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add the Sentry SDK to your application:
+
 
 <!-- Platform-specific content: getting-started-install -->
 
 
-## Step 2: Configure
+## Configure
 
 The main Sentry configuration should happen as early as possible in your app's lifecycle.
 
 ### Wrangler Configuration
-
-<!-- Platform-specific content: getting-started-config -->
 
 
 ### Setup for Cloudflare Workers
 
 
 ### Setup for Cloudflare Pages
+
 
 To use the Sentry SDK, add the `sentryPagesPlugin` as [middleware to your Cloudflare Pages application](https://developers.cloudflare.com/pages/functions/middleware/).
 
@@ -81,9 +83,12 @@ export const onRequest = [
 ];
 ```
 
+
 **Don**
 
+
 If you don't have access to the `onRequest` middleware API, you can use the `wrapRequestHandler` API instead. For example:
+
 
 ```javascript
 // hooks.server.js
@@ -102,12 +107,12 @@ export const handle = ({ event, resolve }) => {
 ```
 
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
@@ -117,7 +122,9 @@ First, let's make sure Sentry is correctly capturing errors and creating issues 
 
 #### Cloudflare Workers
 
+
 Add the following code snippet to your main worker file to create a `/debug-sentry` route that triggers an error when called:
+
 
 ```javascript
 export default {
@@ -134,9 +141,12 @@ export default {
 };
 ```
 
+
 #### Cloudflare Pages
 
+
 Create a new route that throws an error when called by adding the following code snippet to a file in your `functions` directory, such as `functions/debug-sentry.js`:
+
 
 ```javascript
 export async function onRequest(context) {
@@ -194,7 +204,9 @@ export async function onRequest(context) {
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -227,6 +239,42 @@ Server-side spans will display `0ms` for their durations. In the Cloudflare Work
 
 This is expected behavior in the Cloudflare Workers environment and affects all frameworks deployed to Cloudflare Workers, including Next.js, Astro, Remix, and others.
 
+### Missing Spans in `waitUntil()`
+
+
+If you're using Cloudflare's [`waitUntil()`](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/#contextwaituntil) to run background tasks, spans created inside `waitUntil()` may not appear in Sentry because the request's root span has already finished before the background work starts.
+
+To capture spans inside `waitUntil()`, wrap your deferred work with `startSpan` and set `forceTransaction: true`. This creates a separate transaction for the background work.
+
+The `forceTransaction: true` option is required because it creates a separate transaction for the `waitUntil()` work. Without it, spans created after the request ends might get lost.
+
+
+```javascript
+
+export default {
+  async fetch(request, env, ctx) {
+    // Main request handling
+    const response = processRequest(request);
+
+    // Background work with proper tracing
+    ctx.waitUntil(
+      Sentry.startSpan(
+        { name: "background.task", op: "task", forceTransaction: true },
+        () => updateCacheAndDatabase()
+      )
+    );
+
+    return response;
+  },
+};
+
+async function updateCacheAndDatabase() {
+  // Database operations
+  // Any spans created here will be captured
+}
+```
+
+
 ## Next Steps
 
 At this point, you should have integrated Sentry and should already be sending data to your Sentry project.
@@ -242,4 +290,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 - Check out setup instructions for popular [frameworks on Cloudflare](/platforms/javascript/guides/cloudflare/frameworks/)
 - Find various support topics in [troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

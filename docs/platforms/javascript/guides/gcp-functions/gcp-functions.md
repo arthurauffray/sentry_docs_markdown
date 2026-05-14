@@ -14,7 +14,7 @@ Learn how to manually set up Sentry in your Google Cloud Functions and capture y
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -24,30 +24,36 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add the Sentry SDK to your application:
+
 
 <!-- Platform-specific content: getting-started-install -->
 
 
-## Step 2: Configure
+## Configure
+
 
 Make sure to initialize Sentry at the top of your function code and wrap each function with the appropriate helper. Select the tab that matches the kind of function you're using (HTTP, Background, or CloudEvent):
+
 
 <!-- Platform-specific content: getting-started-config -->
 
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-First, let's verify that Sentry captures errors and creates issues in your Sentry project. Add an intentional error in your function:
+
+Let's verify that Sentry captures errors and creates issues in your Sentry project. Add an intentional error in your function:
+
 
 ```javascript
 exports.helloHttp = Sentry.wrapHttpFunction((req, res) => {
@@ -71,7 +77,10 @@ exports.helloEvents = Sentry.wrapCloudEventFunction((context, callback) => {
 
 
 ### Tracing
+
+
 To test tracing, wrap your code in a span:
+
 
 ```javascript
 exports.helloHttp = Sentry.wrapHttpFunction(async (req, res) => {
@@ -116,7 +125,9 @@ exports.helloEvent = Sentry.wrapCloudEventFunction(async (context) => {
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -154,4 +165,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

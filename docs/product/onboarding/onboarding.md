@@ -4,7 +4,7 @@
 An easy onboarding guide for Sentry.
 
 
-By the end of this guide, you'll be able to create and configure projects in Sentry to gain detailed insights into issues, including the exact lines of code affected, the environment in which they occurred, and the releases they originated from. Additionally, we'll walk you through Sentry's most essential integrations and SSO/SCIM configuration. If you get stuck anywhere, please [Ask Sentry AI](https://sentry.zendesk.com/hc/en-us?askAI=true) or join our [Discord](https://discord.gg/sentry) community.
+By the end of this guide, you'll be able to create and configure projects in Sentry to gain detailed insights into issues, including the exact lines of code affected, the environment in which they occurred, and the releases they originated from. Additionally, we'll walk you through Sentry's most essential integrations and SSO/SCIM configuration. If you get stuck anywhere, please [check our Help Center](https://www.sentry.help/en/) or join our [Discord](https://discord.gg/sentry) community.
 
 ## Step 1: Initial Project Creation and Configuration
 By the end of this step, you'll have enabled a few features, mapped data into Sentry, and added important metadata like environments and releases to help you filter.
@@ -35,15 +35,15 @@ To manage user authentication and provisioning, you can configure Single Sign-On
 [Source Code Management](): Integrating your SCM with Sentry is critical for efficient issue resolution. It links code changes to errors, helping you identify and resolve issues quickly. WIth commit tracking and Suspect Commits, users can pinpoint problematic changes and trace them to the relevant stack trace.
 
 > **Note:** SCM (GitHub) integration highlights include:
->  - [Stack trace linking](/organization/integrations/source-code-mgmt/github/#stack-trace-linking)
->  - [Highlight suspect commits within an issue detail](/organization/integrations/source-code-mgmt/github/#suspect-commits-and-suggested-assignees)
->  - [Automatically link code owners](/organization/integrations/source-code-mgmt/github/#code-owners)
+>  - [Stack trace linking](/integrations/source-code-mgmt/github/#stack-trace-linking)
+>  - [Highlight suspect commits within an issue detail](/integrations/source-code-mgmt/github/#suspect-commits-and-suggested-assignees)
+>  - [Automatically link code owners](/integrations/source-code-mgmt/github/#code-owners)
 >
 >  
 
-[Messaging/Notifications](/organization/integrations/notification-incidents/): A messaging integration will allow you to configure alerts based on issue severity, resolving or ignoring issues directly from Slack, and links back to Sentry for deeper investigation. This keeps teams proactive by instantly alerting them about critical issues.
+[Messaging/Notifications](/integrations/notification-incidents/): A messaging integration will allow you to configure alerts based on issue severity, resolving or ignoring issues directly from Slack, and links back to Sentry for deeper investigation. This keeps teams proactive by instantly alerting them about critical issues.
 
-[Issue Tracking](/organization/integrations/#issue-tracking): Helps teams track and manage Sentry issues within their ticketing system. You will be able to trigger the automatic creations of issues from Sentry events, sync status updates between tools, and link Sentry issues to existing tickets for streamlined resolution.
+[Issue Tracking](/integrations/#issue-tracking): Helps teams track and manage Sentry issues within their ticketing system. You will be able to trigger the automatic creations of issues from Sentry events, sync status updates between tools, and link Sentry issues to existing tickets for streamlined resolution.
 
 
     - Linking Sentry to JIRA keeps issue statuses synced, automatically marking Sentry issues as resolved when appropriate. This ensures that reappearing issues get flagged regressions.
@@ -54,4 +54,4 @@ To manage user authentication and provisioning, you can configure Single Sign-On
 
     <!-- Image: Auto Resolve Settings Screenshot -->
 
-By making it to the end, you have a great head start on getting the most out of Sentry. For further customization, explore the official Sentry Documentation or [ask Sentry AI](https://sentry.zendesk.com/hc/en-us?askAI=tru).
+By making it to the end, you have a great head start on getting the most out of Sentry. For further customization, explore the official Sentry Documentation or [check our Help Center](https://www.sentry.help/en/).

@@ -1,0 +1,31 @@
+# Cursor Agent
+
+
+The Cursor Agent integration allows you to launch Cursor Cloud Agents directly from Seer to help debug, fix issues, and create pull requests for you.
+
+
+You can trigger Cursor Cloud Agents from your [Seer Autofix](/product/ai-in-sentry/seer/autofix/) tab. The Cloud Agents will be provided with Seer's Autofix output alongside the issue context to help the Cloud Agent understand the issue and generate a solution.
+
+## Install and Configure
+
+> **Note:** Sentry Owner, Manager, or Admin permissions are required to install this integration.
+
+1. In Sentry, navigate to **Settings > Integrations > [Cursor Agent](https://sentry.io/orgredirect/organizations/:orgslug/settings/integrations/cursor)**
+
+2. Click **Install**.
+
+3. Provide your Cursor API key. You can find this in [Cursor Account Settings](https://cursor.com/dashboard?tab=integrations) under **Integrations > User API Keys**.
+
+## Using the Integration
+
+Once installed, you can trigger Cursor Cloud Agents from the Seer Root Cause Analysis card on any issue. Click the dropdown next to **Find Solution** to launch a Cursor Cloud Agent.
+
+<!-- Image: Launching Cursor Agent from Seer =500x -->
+
+### Triggering via Automation
+
+You can trigger Cursor Cloud Agents automatically via Seer Automation.
+
+Go to your [Seer settings](https://sentry.io/orgredirect/organizations/:orgslug/settings/seer/), select your project, and configure Cursor Cloud Agent as the coding agent in the "Coding Agent" section.
+
+<!-- Image: Use Cursor Agent for Seer handoff =900x -->

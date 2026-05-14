@@ -42,7 +42,9 @@ Set up Azure Active Directory single sign-on (SSO) on Sentry.
 
    <!-- Image: SAML Configuration -->
 
-1. In Section (3), labeled "SAML Signing Certificate", copy the "App Federation Metadata URL".
+1. In Section (2), labeled "Attributes & Claims", click Edit. On the new page, click "Unique User Identifier (Name ID)" and change the "Name Identifier Format" to Unspecified. Save the changes.
+
+1. In Section (3), labeled "SAML Certificates", copy the "App Federation Metadata URL".
 
    <!-- Image: SAML Signing Certificate -->
 

@@ -9,7 +9,7 @@ Learn about using Sentry for Pydantic AI.
 This integration connects Sentry with the [Pydantic AI](https://ai.pydantic.dev/) library.
 The integration has been confirmed to work with Pydantic AI version 1.0.0+.
 
-Once you've installed this integration, you can use [Sentry AI Agents Insights](https://sentry.io/orgredirect/organizations/:orgslug/insights/ai/agents/), a Sentry dashboard that helps you understand what's going on with your AI agents.
+Once you've installed this integration, you can use the [AI Agents Dashboards](https://sentry.io/orgredirect/organizations/:orgslug/dashboards/?filter=onlyPrebuilt&query=agents&sort=mostPopular) to understand what's going on with your AI agents.
 
 Sentry AI Agents monitoring will automatically collect information about agents, tools, prompts, tokens, and models.
 
@@ -64,7 +64,7 @@ sentry_sdk.init(
 
 ## Verify
 
-Verify that the integration works by running an AI agent. The resulting data should show up in your AI Agents Insights dashboard. In this example, we're creating a customer support agent that analyzes customer inquiries and can optionally look up order information using a tool.
+Verify that the integration works by running an AI agent. The resulting data should show up in your AI Agents dashboard. In this example, we're creating a customer support agent that analyzes customer inquiries and can optionally look up order information using a tool.
 
 ```python
 import asyncio

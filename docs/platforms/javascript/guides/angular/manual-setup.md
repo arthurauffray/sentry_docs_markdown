@@ -17,9 +17,14 @@ You need:
 - Your application up and running
 - Angular version `14.0.0` or above
 
-## Step 1: Install
 
-### Install the Sentry SDK
+## Install
+
+
+Run the command for your preferred package manager to add the Sentry SDK to your application.
+
+If you're updating your Sentry SDK to the latest version, check out our [migration guide](https://github.com/getsentry/sentry-javascript/blob/master/MIGRATION.md) to learn more about breaking changes.
+
 
 ```bash
 npm install @sentry/angular --save
@@ -32,6 +37,7 @@ yarn add @sentry/angular
 ```bash
 pnpm add @sentry/angular
 ```
+
 
 **Which SDK version should you use with your Angular version?**
 
@@ -56,9 +62,7 @@ Functionality-wise, it's identical to `@sentry/angular` and you can simply repla
 Since version 8, `@sentry/angular-ivy` was [removed and merged](/migration/v7-to-v8/#supported-versions) with `@sentry/angular` which is now Ivy-compatible by default.
 
 
-If you're updating your Sentry SDK to the latest version, check out our [migration guide](https://github.com/getsentry/sentry-javascript/blob/master/MIGRATION.md) to learn more about breaking changes.
-
-## Step 2: Configure
+## Configure
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -66,10 +70,11 @@ Choose the features you want to configure, and this guide will show you how:
 **Want to learn more about these features?**
 
 
-The main configuration should happen as early as possible in your app's lifecycle. Typically that means in your `main.ts` file.
-In addition, you'll need to register some providers to fully instrument your application.
-
 ### Initialize the SDK
+
+
+The main configuration should happen as early as possible in your app's lifecycle. Typically that means in your `main.ts` file.
+
 
 ```typescript {filename: main.ts} {5-48}
 
@@ -195,9 +200,14 @@ platformBrowserDynamic()
   .catch((err) => console.error(err));
 ```
 
+
 ### Register Sentry Providers
 
+
 The Sentry Angular SDK exports a couple of Angular providers that are necessary to fully instrument your application. We recommend registering them in your `app.config.ts` or main `app.module.ts`:
+
+> **Warning:** If your Angular app is configured for SSR, make sure that the Sentry providers are not accidentally passed to the SSR config (`app.config.server.ts`). The Sentry Angular SDK can only be used in the browser.
+
 
 ```typescript {filename: app.config.ts} {9, 14-25}
 
@@ -274,8 +284,6 @@ export const appConfig: ApplicationConfig = {
 export class AppModule {}
 ```
 
-> **Note:** If your Angular app is configured for SSR, make sure that the Sentry providers are not accidentally passed to the SSR config (`app.config.server.ts`). The Sentry Angular SDK can only be used in the browser.
-
 
 **Alternative TraceService setup**
 
@@ -291,25 +299,31 @@ export class AppModule {
 ```
 
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-Alternatively, take a look at our [Uploading Source Maps](/sourcemaps) docs
-
-## Step 4: Avoid Ad Blockers With Tunneling (Optional)
+### Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 5: Verify
+## Verify
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your components (e.g. `app.component.ts`), which will trigger an error that Sentry will capture when you click it:
+
+To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your components (e.g. `app.component.ts`), which will trigger an error that Sentry will capture when you click it.
+
+
+  Open the page in a browser and click the button to trigger a frontend error.
+
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```javascript {5, 9-11}
 @Component({
@@ -327,15 +341,13 @@ class AppComponent {
 ```
 
 
-  Open the page in a browser and click the button to trigger a frontend error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
 
-To test your tracing configuration, update the previous code snippet to start a trace to measure the time it takes to execute your code:
+
+To test your tracing configuration, update the previous code snippet to start a trace to measure the time it takes to execute your code.
+
+Open the page in a browser and click the button to trigger a frontend error and performance trace.
+
 
 ```javascript {10-11, 13-14}
 @Component({
@@ -356,12 +368,12 @@ class AppComponent {
 }
 ```
 
-Open the page in a browser and click the button to trigger a frontend error and performance trace.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -392,6 +404,7 @@ At this point, you should have integrated Sentry into your Angular application a
 
 Now's a good time to customize your setup and look into more advanced topics. Our next recommended steps for you are:
 
+- Explore [practical guides](/guides/) on what to monitor, log, track, and investigate after setup
 - Extend Sentry to your backend using one of our [SDKs](/)
 - Continue to [customize your configuration](/configuration)
 - Make use of [Angular-specific features](/features)
@@ -400,4 +413,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 - If you encountered issues with setting up Sentry manually, [try our installation wizard](/platforms/javascript/guides/angular/)
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

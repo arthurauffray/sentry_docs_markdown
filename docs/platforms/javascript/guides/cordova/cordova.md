@@ -4,7 +4,9 @@
 Learn how to manually set up Sentry in your Cordova app and capture your first errors.
 
 
-> **Deprecation Notice:** Cordova is being superseded by modern alternatives like [Capacitor](https://ionic.io/resources/articles/capacitor-vs-cordova-modern-hybrid-app-development). This SDK is no longer maintained by Sentry. If you are starting a new project or planning a [migration](https://capacitorjs.com/docs/cordova/migration-strategy), consider using [Sentry Capacitor](/platforms/javascript/guides/capacitor/), [Sentry React Native](/platforms/react-native/), or [Sentry Flutter](/platforms/flutter/) instead.
+> **Deprecation Notice:** Cordova is being superseded by modern alternatives like [Capacitor](https://ionic.io/resources/articles/capacitor-vs-cordova-modern-hybrid-app-development).
+> This SDK is no longer maintained by Sentry. If you are starting a new project or planning a [migration](https://capacitorjs.com/docs/cordova/migration-strategy), consider
+> using [Sentry Capacitor](/platforms/javascript/guides/capacitor/), [Sentry React Native](/platforms/react-native/), or [Sentry Flutter](/platforms/flutter/) instead.
 
 > **Note:** The Cordova SDK uses a native extension for iOS and Android, but will fall
 >   back to a pure JavaScript version (`@sentry/browser`) if needed.
@@ -27,15 +29,12 @@ Learn how to manually set up Sentry in your Cordova app and capture your first e
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 ### Install the Sentry SDK
 
-Run this `cordova` command to add the Sentry SDK to your application:
 
-```bash
-cordova plugin add sentry-cordova
-```
+Run this `cordova` command to add the Sentry SDK to your application:
 
 This command starts the Sentry Wizard, which will patch your project (you need to do this only once).
 The wizard helps configure your project by:
@@ -44,11 +43,19 @@ The wizard helps configure your project by:
 - Adding a build step to Xcode to upload debug symbols for iOS crashes
 - Configuring [source map uploads](/sourcemaps) so you can see your original JavaScript code in Sentry instead of minified production code
 
-## Step 2: Configure
+
+```bash
+cordova plugin add sentry-cordova
+```
+
+
+## Configure
 
 ### Initialize the Sentry SDK
 
+
 Initialize Sentry as early as possible in your application. For this, `init` the SDK in the `deviceready` event:
+
 
 ```javascript
 onDeviceReady: function() {
@@ -63,19 +70,25 @@ onDeviceReady: function() {
 }
 ```
 
+
 ### Allow the Sentry Domain
 
+
 Make sure your app can talk to Sentry by adding this to your `config.xml`:
+
 
 ```xml
 
 ```
 
-## Step 3: Verify Your Setup
+
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
+
 This snippet includes an intentional error, so you can test that everything is working as soon as you set it up.
+
 
 <!-- Platform-specific content: getting-started-verify -->
 
@@ -98,4 +111,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - If you are experiencing errors and want to remove unused architectures from your binary when submitting the build to iTunes Connect, you can use the scripts provided in [Troubleshooting](/platforms/javascript/guides/cordova/troubleshooting/).
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

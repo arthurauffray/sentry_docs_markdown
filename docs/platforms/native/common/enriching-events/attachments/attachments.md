@@ -23,7 +23,7 @@ To receive symbolicated stack traces, you have to upload debug information to Se
 >
 > Usually, native crash reports range from a few kilobytes to a few megabytes. This leaves sufficient space to add custom attachments. In case your application generates particularly large crash reports, consider to limit or avoid adding additional attachments in the SDK.
 
-Attachments persist for 30 days; if your total storage included in your quota is exceeded, attachments will not be stored. You can delete attachments or their containing events at any time. Deleting an attachment does not affect your quota - Sentry counts an attachment toward your quota as soon as it is stored.
+Attachments are retained for 30 or 90 days, based on [your plan's data retention period](/security-legal-pii/security/data-retention-periods/#default-data-retention-by-plan); if your total storage included in your quota is exceeded, attachments will not be stored. You can delete attachments or their containing events at any time. Deleting an attachment does not affect your quota - Sentry counts an attachment toward your quota as soon as it is stored.
 
 Learn more about how attachments impact your [quota](/pricing/quotas/).
 
@@ -40,8 +40,8 @@ By default, access is granted to all members when storage is enabled. If a membe
 
 [Minidumps](/platforms/native/guides/minidumps/#what-is-a-minidump) may contain sensitive information about the target system, such as environment variables, local pathnames, or in-memory representations of input fields, including passwords. By default, Sentry only uses minidump files to create events and immediately drops them. All sensitive information is stripped from the resulting events.
 
-All attachments types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
-are stored for 30 days when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
+All attachment types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
+are retained for 30 or 90 days, based on [your plan's data retention period](/security-legal-pii/security/data-retention-periods/#default-data-retention-by-plan) when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
 
 
 > **Note:** ☝ This feature is supported on Windows, Linux, and Android.

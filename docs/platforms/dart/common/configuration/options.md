@@ -160,3 +160,15 @@ If one of the entries in the list matches the URL of an outgoing request, trace 
 String entries do not have to be full matches, meaning the URL of a request is matched when it _contains_ a string provided through the option.
 
 If `tracePropagationTargets` is not provided, trace data is attached to every outgoing request from the instrumented client.
+
+
+If set to `true`, the SDK will only continue a trace when the organization ID in the incoming `baggage` header matches the organization ID of the current Sentry client.
+
+The client's organization ID is extracted from the DSN or can be explicitly set with the `orgId` option.
+
+If the organization IDs don't match, the SDK will start a new trace instead of continuing the incoming one. This is useful to prevent traces of unknown third-party services from being continued in your application.
+
+
+The organization ID for your Sentry project.
+
+The SDK will try to extract the organization ID from the DSN. If it can't be found, or if you need to override it, you can explicitly provide the ID with this option. The organization ID is used for trace propagation and features like `strictTraceContinuation`.

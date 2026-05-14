@@ -37,7 +37,7 @@ iOS supports comprehensive error detection:
 iOS supports all [performance monitoring](/tracing/instrumentation) features:
 
 - [App start tracking](/tracing/instrumentation/automatic-instrumentation/#prewarmed-app-start-tracing) for cold and warm app start times
-- [Frame rate tracking](/product/insights/mobile/mobile-vitals) for UI rendering performance and slow/frozen frame identification
+- [Frame rate tracking](/product/dashboards/sentry-dashboards/mobile/mobile-vitals) for UI rendering performance and slow/frozen frame identification
 - [User interaction tracking](/tracing/instrumentation/automatic-instrumentation/#user-interaction-tracing) that automatically creates transactions for UI interactions
 - [Network request monitoring](/tracing/instrumentation/automatic-instrumentation/#network-tracking) for HTTP request performance
 - [File I/O performance tracking](/tracing/instrumentation/automatic-instrumentation/#file-io-tracing) for file operations
@@ -49,7 +49,7 @@ iOS supports all [performance monitoring](/tracing/instrumentation) features:
 
 - Available on iOS 16+
 - Requires SDK version 8.31.1 or later
-- Requires enabling the `enableSessionReplay` option
+- Enabled by setting `options.sessionReplay.sessionSampleRate` and/or `options.sessionReplay.onErrorSampleRate` to a value greater than `0`
 
 > **Warning:** Session Replay is automatically disabled on iOS 26.0+ when built with Xcode 26.0+ to prevent potential PII leaks due to Apple's Liquid Glass rendering changes. See the [Session Replay troubleshooting guide](/session-replay/troubleshooting) for details.
 

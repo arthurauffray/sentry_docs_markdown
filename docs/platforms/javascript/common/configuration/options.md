@@ -10,21 +10,31 @@ Learn more about how the SDK can be configured via options. These are being pass
 ## Core Options
 
 
-  The DSN tells the SDK where to send the events. If this is not set, the SDK will not send any events.
-  Learn more about [DSN utilization](/product/sentry-basics/dsn-explainer/#dsn-utilization).
+  
+    **Note:** Electron `main` process only.
+  
+
+The DSN tells the SDK where to send the events. If this is not set, the SDK will not send any events.
+Learn more about [DSN utilization](/product/sentry-basics/dsn-explainer/#dsn-utilization).
+
 <!-- Platform-specific content: configuration/dsn -->
 
 
 The organization ID for your Sentry project.
 
 The SDK will try to extract the organization ID from the DSN. If it cannot be found, or if you need to override it,
-you can provide the ID with this option. The organization ID is used for trace propagation and features like `strictTraceContinuation`.
+you can provide the ID with this option. The organization ID is used for trace propagation.
 
-The organization ID is used for features like [strict trace continuation](/configuration/options#strictTraceContinuation).
+
+It is also used for features like [strict trace continuation](/configuration/options#strictTraceContinuation).
 
 
 Turns debug mode on or off. If debug is enabled SDK will attempt to print out useful debugging information about what the SDK is doing.
 
+
+  
+    **Note:** Electron `main` process only.
+  
 
 Sets the release. Release names are strings, but some formats are detected by Sentry and might be rendered differently. Learn more about how to send release data so Sentry can tell you about regressions between releases and identify the potential source in [the releases documentation](/product/releases/) or the sandbox.
 
@@ -41,6 +51,10 @@ Sets the release. Release names are strings, but some formats are detected by Se
   release in the format `appName@version`.
 
 
+  
+    **Note:** Electron `main` process only.
+  
+
 Sets the environment. Defaults to `development` or `production` depending on whether the application is packaged.
 
 Environments tell you where an error occurred, whether that's in your production system, your staging server, or elsewhere.
@@ -53,10 +67,20 @@ Environments are case-sensitive. The environment name can't contain newlines, sp
 Sets the URL that will be used to transport captured events. This can be used to work around ad-blockers or to have more granular control over events sent to Sentry. Adding your DSN is still required when using this option so necessary attributes can be set on the generated Sentry data. This option **requires the implementation** of a custom server endpoint. Learn more and find examples in [Dealing with Ad-Blockers](/platforms/javascript/troubleshooting/#dealing-with-ad-blockers).
 
 
+Controls whether the SDK proxies envelopes through the Sentry Lambda extension at `http://localhost:9000/envelope`. The extension keeps running across Lambda's freeze/thaw boundary, so events queued just before a freeze still get delivered.
+
+Defaults to `true` when the SDK detects it's running inside the [Sentry Lambda Layer](/platforms/javascript/guides/aws-lambda/install/layer/). Has no effect outside the layer — set [`tunnel`](#tunnel) explicitly instead, for example, when [installing the extension into a container image](/platforms/javascript/guides/aws-lambda/install/container-image/).
+
+Set to `false` to opt out, for example, when using a custom `tunnel` or when running behind an HTTP proxy that intercepts `localhost`.
+
+
 Set this option to `true` to send default PII data to Sentry. Among other things, enabling this will enable automatic IP address collection on events.
 
 
 This variable controls the total amount of breadcrumbs that should be captured. You should be aware that Sentry has a [maximum payload size](https://develop.sentry.dev/sdk/data-model/envelopes/#size-limits) and any events exceeding that payload size will be dropped.
+
+
+  Enabled per Electron process.
 
 
 When enabled, stack traces are automatically attached to all messages logged. Stack traces are always attached to exceptions; however, when this option is set, stack traces are also sent with messages. This option, for instance, means that stack traces appear next to all messages captured with `Sentry.captureMessage()`.
@@ -69,8 +93,14 @@ This option can be used to supply a server name. When provided, the name of the 
 Most SDKs will attempt to auto-discover this value.
 
 
+**Note:** Electron `main` process only.
+
 When not set to `false`, the SDK tracks sessions linked to the lifetime of the Electron main process.
 
+
+  
+    **Note:** Electron `main` process only.
+  
 
 Data to be set to the initial scope. Initial scope can be defined either as an object or a callback function, as shown below.
 
@@ -130,19 +160,31 @@ See [integration docs](/configuration/integrations/#modifying-default-integratio
 
  Breadcrumb | null'>
 
+
+  Controls breadcrumb capture in the Electron process where callback is set.
+
+
 This function is called with a breadcrumb object before the breadcrumb is added to the scope. When nothing is returned from the function, the breadcrumb is dropped. To pass the breadcrumb through, return the first argument, which contains the breadcrumb object.
 The callback gets a second argument (called a "hint") which contains the original object from which the breadcrumb was created to further customize what the breadcrumb should look like.
 
 
  Transport">
 
-The JavaScript SDK uses a transport to send events to Sentry. On modern browsers, most transports use the browsers' fetch API to send events. Transports will drop an event if it fails to send due to a lack of connection.
+
+  The JavaScript SDK uses a transport to send events to Sentry. On modern
+  browsers, most transports use the browsers' fetch API to send events.
+  Transports will drop an event if it fails to send due to a lack of connection.
 
 
   In the browser, a `fetch`-based transport is used by default.
 
 
   On the server, a `https`-based transport is used by default.
+
+
+  In the Electron `main` process, the default transport handles queuing events
+  when the users device is offline. In Electron `renderer` processes, the
+  default transport forwards events to the main process.
 
 
 Options used to configure the transport. This is an object with the following possible optional keys:
@@ -169,8 +211,8 @@ Options used to configure the transport. This is an object with the following po
 
 The Electron SDK provides built-in offline support that queues events when the app is offline and automatically sends them once the connection is restored. These options let you configure the following behavior:
 
-- `maxAgeDays`: The maximum number of envelopes to keep in the queue.
-- `maxQueueSize`: The maximum number of days to keep an envelope in the queue.
+- `maxAgeDays`: The maximum number of days to keep an envelope in the queue.
+- `maxQueueSize`: The maximum number of envelopes to keep in the queue.
 - `flushAtStartup`: Whether the offline store should flush shortly after application startup. Defaults to `false`.
 - `shouldSend`: Called before the SDK attempts to send an envelope to Sentry. If this function returns false, `shouldStore` will be called to determine if the envelope should be stored. Defaults to `() => true`.
 - `shouldStore`: Called before an event is stored. Return `false` to drop the envelope rather than store it. Defaults to `() => true`.
@@ -191,6 +233,8 @@ Or
 
 This means the SDK detected that the library hasn't been wrapped for automatic performance instrumentation. This may result in some spans not being reported correctly. If this is not affecting you (for example because the warning is a false positive or you do not care about these specific spans), you can disable this warning by setting this option to `true`.
 
+
+**Note:** Electron `main` process only.
 
 Inter-process communication mode to receive event and scope updates from renderer processes.
 
@@ -231,11 +275,21 @@ If the callback is not set, or it returns `undefined`, the default naming scheme
 Configures the sample rate for error events, in the range of `0.0` to `1.0`. The default is `1.0`, which means that 100% of error events will be sent. If set to `0.1`, only 10% of error events will be sent. Events are picked randomly.
 
 
+  In the Electron `main` process `sampleRate` applies to events captured all
+  processes. In Electron `renderer` processes, the `sampleRate` only applies to
+  that process.
+
+
  Event | null'>
 
 This function is called with an SDK-specific message or error event object, and can return a modified event object, or `null` to skip reporting the event. This can be used, for instance, for manual PII stripping before sending.
 
 By the time `beforeSend` is executed, all scope data has already been applied to the event. Further modification of the scope won't have any effect.
+
+
+  In the Electron `main` process `beforeSend` is called for events captured in
+  all processes. In Electron `renderer` processes, `beforeSend` only applies to
+  that process.
 
 
 Controls whether fetch error messages are enhanced by appending the request’s hostname. When enabled, generic fetch errors like "Failed to fetch" will be enhanced to include the hostname (e.g., "Failed to fetch (example.com)") to provide better context in Sentry.
@@ -250,6 +304,11 @@ Available options:
 ' defaultValue='[]'>
 
 A list of strings or regex patterns that match error messages that shouldn't be sent to Sentry. Messages that match these strings or regular expressions will be filtered out before they're sent to Sentry. When using strings, partial matches will be filtered out, so if you need to filter by exact match, use regex patterns instead. By default, all errors are sent.
+
+
+  In the Electron `main` process `ignoreErrors` applies to events captured in
+  all processes. In Electron `renderer` processes, `ignoreErrors` applies only
+  to that process.
 
 
 ' defaultValue='[]' categorySupported={['browser']}>
@@ -296,6 +355,10 @@ For example, the Sentry Nuxt SDK does not attach an error handler as it's captur
 
 
 ## Tracing Options
+
+
+  **Note:** For Electron, tracing options apply to the process where these
+  options are set.
 
 
 A number between `0` and `1`, controlling the percentage chance a given transaction will be sent to Sentry. (`0` represents 0% while `1` represents 100%.) Applies equally to all transactions created in the app. Either this or `tracesSampler` must be defined to enable tracing.
@@ -412,7 +475,16 @@ Use the [`tracePropagationTargets` option](#tracepropagationtargets) to control 
 See [Dealing with CORS Issues](/tracing/distributed-tracing/dealing-with-cors-issues/) for more information.
 
 
+When set to `true`, `gen_ai` spans are sent as standalone envelope items instead of being bundled in the transaction payload. This prevents AI spans with large inputs and outputs from being dropped due to transaction payload size limits.
+
+Enable this option if you are using [AI Agent Monitoring](/ai-agent-monitoring/) or the [Conversations](/ai/monitoring/conversations/) feature.
+
+
 ## Logs Options
+
+
+  **Note:** For Electron, log options apply to the process where these options
+  are set.
 
 
 Set this option to `true` to enable log capturing in Sentry. Only when this is enabled will the `logger` APIs actually send logs to Sentry.

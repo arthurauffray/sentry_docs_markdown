@@ -11,7 +11,11 @@ To start sending AI agent data to Sentry, make sure you've created a Sentry proj
 - [Python](/platforms/python/tracing/instrumentation/custom-instrumentation/ai-agents-module)
 - [Node.js](/platforms/javascript/guides/node/ai-agent-monitoring/)
 - [Browser (JavaScript)](/platforms/javascript/ai-agent-monitoring-browser/)
+- [React](/platforms/javascript/guides/react/ai-agent-monitoring-browser/)
+- [React Native](/platforms/react-native/ai-agent-monitoring/)
+- [Next.js](/platforms/javascript/guides/nextjs/ai-agent-monitoring/)
 - [.NET](/platforms/dotnet/tracing/instrumentation/ai-agents-module/)
+- [Ruby](/platforms/ruby/tracing/instrumentation/custom-instrumentation/ai-agents-module/)
 
 After setting up, [name your agents](/ai/monitoring/agents/naming/) so they appear as identifiable entries in the AI Agents dashboard.
 

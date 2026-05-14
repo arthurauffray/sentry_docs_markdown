@@ -217,7 +217,6 @@ When set to `true`, disables the telemetry buffer layer for prioritizing events 
 
 By default, TLS uses the host's root CA set. If you don't have `ca-certificates` (which should be your go-to way of fixing the issue of the missing certificates) and want to use `gocertifi` instead, you can provide pre-loaded cert files as one of the options to the `sentry.Init` call:
 
-
 ```go
 sentryClientOptions := sentry.ClientOptions{
 	Dsn: "YOUR_DSN_HERE",
@@ -247,7 +246,7 @@ sentry.Init(sentry.ClientOptions{
 	Integrations: func(integrations []sentry.Integration) []sentry.Integration {
 		var filteredIntegrations []sentry.Integration
 		for _, integration := range integrations {
-			if integration.Name() == "ContextifyFrames" {
+			if integration.Name() == "GlobalTags" {
 				continue
 			}
 			filteredIntegrations = append(filteredIntegrations, integration)

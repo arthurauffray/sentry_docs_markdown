@@ -6,7 +6,7 @@ Learn how to trace cache operations using the Sentry JCache (JSR-107) integratio
 
 Sentry's [JCache (JSR-107)](https://www.jcp.org/en/jsr/detail?id=107) integration automatically creates spans for cache operations like `get`, `put`, `remove`, and `clear`. It works with any JCache provider (Caffeine, Ehcache, Hazelcast, etc.).
 
-Cache spans appear in Sentry's [Caches dashboard](https://sentry.io/orgredirect/organizations/:orgslug/insights/backend/caches/).
+Cache spans appear in Sentry's [Caches dashboard](https://sentry.io/orgredirect/organizations/:orgslug/dashboards/).
 
 ## Install
 
@@ -100,7 +100,7 @@ Bulk operations (`getAll`, `putAll`, `removeAll`) create a single span with all 
 
 ## Verify
 
-To verify, trigger a cache operation within an active transaction and check the [Caches dashboard](https://sentry.io/orgredirect/organizations/:orgslug/insights/backend/caches/) or the trace view in Sentry.
+To verify, trigger a cache operation within an active transaction and check the [Caches dashboard](https://sentry.io/orgredirect/organizations/:orgslug/dashboards/) or the trace view in Sentry.
 
 ```java
 

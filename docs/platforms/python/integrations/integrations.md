@@ -92,6 +92,7 @@ The Sentry SDK uses integrations to hook into the functionality of popular libra
 | ------------------------------------------------------------------------------------------------------------------------------ | :--------------: |
 |  |        ✓         |
 |                   |        ✓         |
+|           |                  |
 | Python standard HTTP client (in the [Default Integrations](default-integrations/#stdlib))                                      |        ✓         |
 | `Requests` HTTP instrumentation is done via the [Default Integrations](default-integrations/#stdlib).                          |        ✓         |
 

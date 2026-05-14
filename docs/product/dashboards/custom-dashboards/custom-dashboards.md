@@ -6,6 +6,7 @@ Learn how to edit or create custom dashboards to suit your organization's needs.
 
 Custom dashboards are shared across your organization, and users can view each other’s custom dashboards on the [Dashboards home page](https://sentry.io/orgredirect/organizations/:orgslug/dashboards/). Note that any changes you make and **save** become global, and will appear for users across the entire organization.
 
+
 ## Manage Dashboards
 
 On the Dashboards home page, you can:
@@ -26,6 +27,17 @@ Clicking **Create Dashboard** takes you to a new dashboard where you can immedia
 - Rearrange existing widgets
 - Resize existing widgets
 - Create a custom widget
+
+### AI Generated Dashboards
+
+> **Note:** This feature is currently in open beta. Please reach out on
+>   [GitHub](https://github.com/getsentry/sentry/discussions/112040) if you have
+>   feedback or questions. Features in beta are still in-progress and may have
+>   bugs. We recognize the irony.
+
+Use natural language to generate a dashboard. Click **Create Dashboard** and then select **Generate Dashboard**. Enter a description of the dashboard you want to create. Sentry will use the description to generate a dashboard.
+
+Continue to refine the dashboard in a conversation with Seer. Once you're satisfied, click **Add Dashboard** to save it. You can manually edit the dashboard once it's been saved. 
 
 ### Duplicate Dashboards
 

@@ -146,7 +146,7 @@ https://sentry.io/api/0/uptime-ips/
 
 This endpoint returns a newline-separated list of all current Uptime Monitoring IP addresses (for all regions) that can be programmatically processed in your allowlist configurations.
 
-> **Note:** Uptime Monitoring IP addresses may change over time. If you need to programmatically verify whether a visitor is a Sentry bot, we recommend checking the [user agent](/product/uptime-monitoring/troubleshooting/#user-agent) instead.
+> **Note:** Uptime Monitoring IP addresses may change over time. If you need to programmatically verify whether a visitor is a Sentry bot, we recommend checking the [user agent](/product/monitors-and-alerts/monitors/uptime-monitoring/troubleshooting/#user-agent) instead.
 
 ### Information for Hosting Providers
 

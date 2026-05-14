@@ -16,6 +16,7 @@ Integrations can automatically add error instrumentation, performance instrument
 | [`Dio`](/platforms/dart/guides/flutter/integrations/dio) |                  |     ✓      |      ✓      |           ✓            |
 | [`Drift`](/platforms/dart/guides/flutter/integrations/drift-instrumentation) |                  |            |      ✓      |                        |
 | [`File`](/platforms/dart/guides/flutter/integrations/file) |                  |     ✓      |             |                        |
+| [`GraphQL`](/platforms/dart/guides/flutter/integrations/graphql) |                  |     ✓      |      ✓      |           ✓            |
 | [`Hive`](/platforms/dart/guides/flutter/integrations/hive-instrumentation) |                  |            |      ✓      |                        |
 | [`Http`](/platforms/dart/guides/flutter/integrations/http-integration) |                  |     ✓      |      ✓      |           ✓            |
 | [`Isar`](/platforms/dart/guides/flutter/integrations/isar-instrumentation) |                  |            |      ✓      |                        |

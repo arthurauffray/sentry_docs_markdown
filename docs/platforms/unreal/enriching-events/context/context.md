@@ -31,7 +31,7 @@ The same result can be achieved by calling corresponding function in blueprint:
 
 <!-- Image: Set context -->
 
-Alternatively, this configuration can be provided to the crash reporter [during initialization](/platforms/unreal/configuration/setup-crashreporter/#configure-attributes).
+Alternatively, this configuration can be provided to the crash reporter [during initialization](/platforms/unreal/configuration/crash-reporter/crash-reporter-client/#configure-the-crash-reporter-attributes).
 
 > **Note:** Sentry's SDK automatically attaches certain context values such as `Engine version`, `Configuration`, and `Target Type`, to name a few, to all events.
 

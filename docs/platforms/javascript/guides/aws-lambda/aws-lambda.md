@@ -4,7 +4,7 @@
 AWS Lambda is a serverless compute service offered as part of Amazon Web Services. Learn how to set it up with Sentry.
 
 
-> **Note:** Looking for instructions on how to add Sentry without modifying your code? [Check out these docs instead](/organization/integrations/cloud-monitoring/aws-lambda/).
+> **Note:** Looking for instructions on how to add Sentry without modifying your code? [Check out these docs instead](/integrations/cloud-monitoring/aws-lambda/).
 
 On this page you'll get an overview how to install, configure and use Sentry in your AWS Lambda functions. Once set up, our SDK will automatically report error and performance data from your Lambda Functions. Issues in Sentry will automatically include cloudwatch data, function details and execution time measurements.
 

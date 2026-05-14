@@ -53,7 +53,7 @@ Here are some examples of valid comparison operator searches:
 
 ### Using `OR` and `AND`
 
-> **Note:** `OR` and `AND` search conditions are only available for [Discover](/product/explore/discover-queries/), [Insights Overview](/product/insights/overview/), and [Metric Alerts](/product/alerts-notifications/metric-alerts/).
+> **Note:** `OR` and `AND` search conditions are only available for [Discover](/product/explore/discover-queries/), [Sentry Dashboards](/product/dashboards/sentry-dashboards/), and [Monitors](/product/monitors-and-alerts/monitors/).
 
 Use `OR` and `AND` between tokens, and use parentheses `()` to group conditions. `AND` can also be used between non-aggregates and aggregates. However, `OR` cannot.
 
@@ -136,7 +136,7 @@ Page filters allow you to narrow down the results shown on a page by selecting s
 ### Dashboard Page Filters
 Dashboard page filters allow you to narrow down the widget results to certain projects, environments, date ranges, and releases. You can also add custom filters to your dashboard by pressing the _plus_ button. Each filter begins with selecting a dataset, and then adding a filter condition.
 
-### Insights Page Filters
+### Sentry Dashboards Page Filters
 
 <!-- Image: Project selector -->
 

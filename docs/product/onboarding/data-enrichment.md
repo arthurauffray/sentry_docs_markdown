@@ -4,7 +4,7 @@
 Instrument the data you send to Sentry for easier grouping and filtering.
 
 
-By now, you should have events flowing into your project(s). If you don't, start [here](/product/onboarding/).This guide will cover essential topics such as data enrichment, filtering unwanted events, and issue grouping. If you get stuck anywhere, please [Ask Sentry AI](https://sentry.zendesk.com/hc/en-us?askAI=true) or join our [Discord](https://discord.gg/sentry) community.
+By now, you should have events flowing into your project(s). If you don't, start [here](/product/onboarding/).This guide will cover essential topics such as data enrichment, filtering unwanted events, and issue grouping. If you get stuck anywhere, please [check our Help Center](https://www.sentry.help/en/) or join our [Discord](https://discord.gg/sentry) community.
 
 ## Step 1: Enriching Your Event Data
 

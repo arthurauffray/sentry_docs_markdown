@@ -30,4 +30,4 @@ Every API request response includes the following headers:
 
 The rate limiter looks at the caller's identity instead of the bearer token or cookie. As such, the rate limit cannot be bypassed by generating multiple tokens.
 
-> **Note:** Polling the API for updates is likely to quickly trigger rate limiting. We recommend using our [webhooks](/organization/integrations/integration-platform/webhooks/), if possible.
+> **Note:** Polling the API for updates is likely to quickly trigger rate limiting. We recommend using our [webhooks](/integrations/integration-platform/webhooks/), if possible.

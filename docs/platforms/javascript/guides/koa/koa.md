@@ -1,7 +1,7 @@
 # Koa
 
 
-This guide explains how to set up Sentry in your Koa application.
+Learn how to manually set up Sentry in your Koa app and capture your first errors.
 
 
 <!-- Platform-specific content: getting-started-node -->

@@ -21,7 +21,9 @@ Sentry integration and full feature support.
 
 For Cloudflare Pages, you need to manually set up the `@sentry/cloudflare` SDK using the Pages middleware.
 
+
 1. Install both SDKs:
+
 
 ```bash
 npm install @sentry/astro @sentry/cloudflare
@@ -35,7 +37,9 @@ yarn add @sentry/astro @sentry/cloudflare
 pnpm add @sentry/astro @sentry/cloudflare
 ```
 
+
 2. Add the Sentry Astro integration to your `astro.config.mjs`:
+
 
 ```javascript
 
@@ -45,6 +49,7 @@ export default defineConfig({
   integrations: [sentry()],
 });
 ```
+
 
 3. Create a `_middleware.js` file in your [`functions` directory](https://developers.cloudflare.com/pages/functions/) (Cloudflare Pages [middleware](https://developers.cloudflare.com/pages/functions/middleware/)). Create the directory in the root of your project if it doesn't already exist, then create the file and import and initialize the Sentry Cloudflare SDK:
 
@@ -62,10 +67,11 @@ export const onRequest = [
 ];
 ```
 
+
 4. Make sure to [configure Cloudflare for Sentry](/platforms/javascript/guides/cloudflare/#wrangler-configuration).
 
 
-## Step 1: Install
+## Install
 
 
 **Want to learn more about these features?**

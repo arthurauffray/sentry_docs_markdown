@@ -26,7 +26,7 @@ The "Project" table in the "Usage Stats" tab of the Stats page breaks down you
 
 > **Note:** Quotas can only be updated by a Billing or Owner-level member of your Sentry organization.
 
-Once your replay volume is approaching or has exceeded its quota, teammates with the "Owner" organization permission level will start receiving [notification](/product/alerts/notifications/#quota-notifications) emails. They'll then be able to choose to [increase](#increasing-quotas) or [decrease](#decreasing-quotas) your quota.
+Once your replay volume is approaching or has exceeded its quota, teammates with the "Owner" organization permission level will start receiving [notification](/product/notifications/#quota-notifications) emails. They'll then be able to choose to [increase](#increasing-quotas) or [decrease](#decreasing-quotas) your quota.
 
 
 ### Increasing Quotas

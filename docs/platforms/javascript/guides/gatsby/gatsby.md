@@ -7,11 +7,15 @@ Learn how to set up Sentry in your Gatsby application, capture your first errors
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 ### Install the Sentry SDK
 
-Run the command for your preferred package manager to add the Sentry SDK to your application:
+
+Run the command for your preferred package manager to add the Sentry SDK to your application.
+
+> **Note:** `@sentry/gatsby` is a wrapper around the `@sentry/react` package, with additional Gatsby-specific functionality. This means that you can import all methods available in the `@sentry/react` package from `@sentry/gatsby`.
+
 
 ```bash
 npm install @sentry/gatsby --save
@@ -25,11 +29,12 @@ yarn add @sentry/gatsby
 pnpm add @sentry/gatsby
 ```
 
-> **Note:** `@sentry/gatsby` is a wrapper around the `@sentry/react` package, with additional Gatsby-specific functionality. This means that you can import all methods available in the `@sentry/react` package from `@sentry/gatsby`.
 
 ### Register the Sentry SDK
 
+
 Register `@sentry/gatsby` in your Gatsby configuration file (typically `gatsby-config.(js|ts)`).
+
 
 ```javascript{filename:gatsby-config.(js|ts)}
 module.exports = {
@@ -55,7 +60,8 @@ const config: GatsbyConfig = {
 export default config;
 ```
 
-## Step 2: Configure
+
+## Configure
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -65,7 +71,9 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Initialize the Sentry SDK
 
+
 Initialize Sentry as early as possible in your application. For this, create a new file `sentry.config.(js|ts)` in your project root and add the following:
+
 
 ```javascript
 
@@ -116,23 +124,33 @@ Sentry.init({
 });
 ```
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Avoid Ad Blockers With Tunneling (Optional)
+### Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 6: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your pages:
+
+To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your pages.
+
+
+  Then, open the page in a browser and click the button to trigger a frontend
+  error.
+
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```javascript
 <button
@@ -146,14 +164,13 @@ To verify that Sentry captures errors and creates issues in your Sentry project,
 ```
 
 
-  Open the page in a browser and click the button to trigger a frontend error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
-To test your tracing configuration, update the previous code snippet and wrap the error in a custom span:
+
+
+To test your tracing configuration, update the previous code snippet and wrap the error in a custom span.
+
+Then, open the page in a browser and click the button to trigger a frontend error and trace.
+
 
 ```javascript
 <button
@@ -168,12 +185,12 @@ To test your tracing configuration, update the previous code snippet and wrap th
 </button>
 ```
 
-Open the page in a browser and click the button to trigger a frontend error and trace.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -211,4 +228,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

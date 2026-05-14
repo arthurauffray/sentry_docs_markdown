@@ -56,7 +56,7 @@ The same result can be achieved by calling corresponding function in blueprint:
 
 <!-- Image: Set user -->
 
-Alternatively, this configuration can be provided to the crash reporter [during initialization](/platforms/unreal/configuration/setup-crashreporter/#configure-attributes).
+Alternatively, this configuration can be provided to the crash reporter [during initialization](/platforms/unreal/configuration/crash-reporter/crash-reporter-client/#configure-the-crash-reporter-attributes).
 
 You can also clear the currently set user:
 
@@ -70,4 +70,4 @@ Or in blueprint:
 
 <!-- Image: Unset user -->
 
-In configurations with a crash reporter, create a new `__sentry` config object without the `user` field. Then, call `FGenericCrashContext::SetGameData` from the [initialization function](/platforms/unreal/configuration/setup-crashreporter/#configure-attributes) with the new JSON data. You have to provide all other fields again, as the call overrides the previously registered data.
+In configurations with a crash reporter, create a new `__sentry` config object without the `user` field. Then, call `FGenericCrashContext::SetGameData` from the [initialization function](/platforms/unreal/configuration/crash-reporter/crash-reporter-client/#configure-the-crash-reporter-attributes) with the new JSON data. You have to provide all other fields again, as the call overrides the previously registered data.

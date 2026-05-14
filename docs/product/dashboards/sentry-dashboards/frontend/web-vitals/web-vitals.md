@@ -9,8 +9,6 @@ Web vitals are a set of key metrics that measure how users actually experience y
 For your instrumented web apps, Sentry gathers Web Vitals from real user traffic across [supported browsers](web-vitals-concepts/#browser-support). These metrics are used to calculate a [Performance Score](#performance-score) for your web application. Using these metrics, we surface the pages that have the most [opportunity](#opportunity) to improve your app's overall performance.
 
 
-<!-- Image: Web Vitals dashboard =800x -->
-
 ## Web Vitals Dashboard
 
 The **Web Vitals** dashboard, found in [Dashboards](https://sentry.io/orgredirect/organizations/:orgslug/dashboards/), gives you an overview of your page load and interaction performance for the selected project(s). It's a starting point for investigating poor Web Vitals affecting your web app and drilling down to better understand which pages are affecting your web performance the most.

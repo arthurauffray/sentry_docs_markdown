@@ -38,11 +38,11 @@ While Spike Protection notifications are turned off by default, you can turn the
 
 - By adding the email “Notification Actions”. This will notify users with Owner, Manager, and Billing roles who are connected with that project via email.
 
-<!-- Image: spike-protection-notification-email -->
+<!-- Image: spike-protection-notification-email =800x -->
 
 - By adding Slack or Pagerduty “Notification Actions” (if you have these integrations installed). This will notify users who are connected with the project via Slack or Pagerduty.
 
-<!-- Image: spike-protection-notification-slack-pagerduty -->
+<!-- Image: spike-protection-notification-slack-pagerduty =800x -->
 
 ## Managing a Spike
 
@@ -50,7 +50,7 @@ We recommend taking the following steps to manage your spikes:
 
 - Check to see which issues are [consuming your quota](https://sentry.io/orgredirect/organizations/:orgslug/stats/).
 - Set [rate limits](/pricing/quotas/manage-event-stream-guide/#rate-limiting) on the DSN keys for the projects related to the spike.
-- Set up [metric alerts](/product/alerts/alert-types/#metric-alerts) for the number of events in a project.
+- Set up [Monitors](/product/monitors-and-alerts/monitors/) for the number of events in a project.
 - If a specific release version has caused the spike, add the version identifier to the project's [inbound filters](/pricing/quotas/manage-event-stream-guide/#inbound-data-filters) to avoid accepting events from that release.
 - Set up a [pay-as-you-go budget](/pricing/#pricing-how-it-works) to make sure you have time to adjust your volume in the event of a future spike.
 
@@ -60,7 +60,7 @@ To ensure accuracy, your time window on the **Stats** page must be between a min
 
 To see spikes that are less than an hour long, visit Sentry's Audit Log by going to the **Settings** page and selecting "Audit Log" under the "ORGANIZATION" section. You'll be able to see spikes by filtering for spike-protection.activated, spike-protection.deactivated, spike-protection.disabled, or spike-protection.enabled in the "Select Action" dropdown.
 
-<!-- Image: Spike limit threshold -->
+<!-- Image: Spike limit threshold =800x -->
 
 ## How the Spike Protection Algorithm Works
 
@@ -81,10 +81,10 @@ Accepted events and dropped events are processed separately. An exponential deca
 ### Example
 
 In this example, the project usually ingests 100-200 events per hour. There's been a spike that's reached 50,000 events, as shown in the graph below:
-<!-- Image: Spike zoomed out -->
+<!-- Image: Spike zoomed out =800x -->
 
 In the following graph, we can see a zoomed in perspective of the 12-hour period of the spike, along with a line indicating the spike limit as it's being recalculated over the course of the spike:
-<!-- Image: Spike zoomed in plotted with spike limits -->
+<!-- Image: Spike zoomed in plotted with spike limits =800x -->
 
 Throughout the spike, the recalulating limit has the following effect:
 
@@ -102,7 +102,7 @@ For this particular example:
 
 Here's an example of spike limit projections for a week, taking into account seasonality:
 
-<!-- Image: Spike limit projections with seasonality -->
+<!-- Image: Spike limit projections with seasonality =800x -->
 
 These regular differences in event ingestion don't cause a spike to occur.
 
@@ -110,6 +110,6 @@ These regular differences in event ingestion don't cause a spike to occur.
 
 There may be instances where a project routinely accepts a high volume of events in a very short period of time by design — for example projects that orchestrate cron/Airflow jobs or task runners. The screenshot below shows an example of this kind of behavior:
 
-<!-- Image: A "bursty" project with intentional spikes. -->
+<!-- Image: A "bursty" project with intentional spikes. =800x -->
 
 If this is expected behavior for a given project in your organization, you may want to consider turning off spike protection in the project settings to ensure necessary events aren't dropped.

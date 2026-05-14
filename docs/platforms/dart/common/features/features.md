@@ -16,7 +16,7 @@ Sentry's Dart SDK enables automatic reporting of errors and exceptions, and iden
   your event by storing additional files, such as config or log files.
 - [User Feedback](/user-feedback/) provides the
   ability to collect user information when an event occurs.
-- [Tracing](/product/insights/overview) creates transactions for:
+- [Tracing](/product/dashboards/sentry-dashboards/) creates transactions for:
   - [HTTP requests](/integrations/http-integration/#performance-monitoring-for-http-requests).
   - [Dio HTTP library](/integrations/dio/#performance-monitoring-for-http-requests).
   - [File I/O Integration](/integrations/file).

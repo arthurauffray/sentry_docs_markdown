@@ -10,7 +10,7 @@ This integration connects Sentry with the [OpenAI Python SDK](https://openai.git
 The integration has been confirmed to work with OpenAI Agents version 0.0.19.
 
 
-Once you've installed this SDK, you can use [Sentry AI Agents Insights](https://sentry.io/orgredirect/organizations/:orgslug/insights/ai/agents/), a Sentry dashboard that helps you understand what's going on with your AI agents.
+Once you've installed this SDK, you can use the [AI Agents Dashboards](https://sentry.io/orgredirect/organizations/:orgslug/dashboards/?filter=onlyPrebuilt&query=agents&sort=mostPopular) to understand what's going on with your AI agents.
 
 Sentry AI Agents monitoring will automatically collect information about agents, tools, prompts, tokens, and models.
 
@@ -35,7 +35,7 @@ If you have the `agents` package in your dependencies, the OpenAI Agents integra
 
 ## Verify
 
-Verify that the integration works by running an AI agent. The resulting data should show up in your AI Agents Insights dashboard.
+Verify that the integration works by running an AI agent. The resulting data should show up in your AI Agents dashboard.
 
 ```python
 import asyncio

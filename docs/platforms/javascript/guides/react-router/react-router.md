@@ -21,6 +21,12 @@ To install Sentry using the installation wizard, run the command on the right wi
 
 The wizard guides you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
 
+
+```bash
+npx @sentry/wizard@latest -i reactRouter
+```
+
+
 This guide assumes that you enable all features and allow the wizard to create an example page and route. You can add or remove features at any time, but setting them up now will save you the effort of configuring them manually later.
 
 **What does the installation wizard change inside your application?**
@@ -33,11 +39,6 @@ This guide assumes that you enable all features and allow the wizard to create a
 - Configures source map upload in `vite.config.ts` and `react-router.config.ts`
 - Creates `.env.sentry-build-plugin` with an auth token to upload source maps (this file is automatically added to `.gitignore`)
 - Creates example page and API route to help verify your Sentry setup
-
-
-```bash
-npx @sentry/wizard@latest -i reactRouter
-```
 
 
 ## Configure
@@ -181,6 +182,9 @@ If you haven't tested your Sentry configuration yet, let's do it now. You can co
 1. Open the example page `/sentry-example-page` in your browser. For most React Router applications, this will be at localhost.
 2. Observe the example page with a button that triggers test errors.
 
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
+
 Clicking the button triggers an error that Sentry captures for you. The example also demonstrates how to test performance tracing.
 
 > **Tip:** Don't forget to explore the example files' code in your project to understand what's happening after your button click.
@@ -188,8 +192,6 @@ Clicking the button triggers an error that Sentry captures for you. The example 
 ### View Captured Data in Sentry
 
 Now, head over to your project on [Sentry.io](https://sentry.io) to view the collected data (it takes a couple of moments for the data to appear).
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
 
 
 **Need help locating the captured errors in your Sentry project?**
@@ -210,4 +212,4 @@ Our next recommended steps for you are:
 
 - If you encountered issues with our installation wizard, try [setting up Sentry manually](/platforms/javascript/guides/react-router/manual-setup/)
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

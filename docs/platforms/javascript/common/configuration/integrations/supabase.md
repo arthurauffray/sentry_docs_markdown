@@ -15,14 +15,15 @@ You need to have both the Sentry SDK and the Supabase library installed. For Sup
 
 ## Configuration
 
-This is the preferred method for most use cases. and follows Sentry's standard integration pattern.
+This is the preferred method for most use cases and follows Sentry's standard integration pattern.
 
 ```javascript
+
 
 const supabaseClient = createClient('YOUR_SUPABASE_URL', 'YOUR_SUPABASE_KEY');
 
 Sentry.init({
-  dsn: 'YOUR_DSN',
+  dsn: "YOUR_DSN_HERE",
   integrations: [
     Sentry.supabaseIntegration({ supabaseClient })
   ],
@@ -58,7 +59,7 @@ Admin operations are also instrumented:
 
 ### Database Operation Spans
 
-These spans are used to populate Sentry's [Query Insights](/product/insights/backend/queries/) feature, which provides performance metrics and analysis for your database operations. With Query Insights, you can identify slow queries, track query frequency, and optimize your database interactions.
+These spans are used to populate Sentry's [pre-built Query Dashboards](/product/dashboards/sentry-dashboards/backend/queries/) feature, which provides performance metrics and analysis for your database operations. With Query Dashboards, you can identify slow queries, track query frequency, and optimize your database interactions.
 
 - `db.table`: The table being queried
 - `db.schema`: The database schema

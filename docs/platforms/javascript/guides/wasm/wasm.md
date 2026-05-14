@@ -12,7 +12,7 @@ Learn how to manually set up Sentry in your JavaScript application with WebAssem
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -22,7 +22,9 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add the Sentry SDK to your application:
+
 
 ```bash
 npm install @sentry/browser @sentry/wasm --save
@@ -36,9 +38,12 @@ yarn add @sentry/browser @sentry/wasm
 pnpm add @sentry/browser @sentry/wasm
 ```
 
-## Step 2: Configure
+
+## Configure
+
 
 To use the SDK, initialize it in your application's entry point before loading your WebAssembly modules. Sentry's Wasm integration enhances the Browser SDK and allows it to provide more detailed debug information for WebAssembly modules, including Debug IDs, Debug Files, Code IDs, Code Files and memory addresses.
+
 
 ```javascript
 
@@ -76,15 +81,18 @@ Sentry.init({
 });
 ```
 
-## Step 3: Verify Your Setup
+
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data from your WebAssembly modules to your Sentry project.
 
 ### Issues
 
+
 To verify that Sentry captures errors from WebAssembly modules and creates issues in your Sentry project, add a function to your WebAssembly module that you can then call to cause an error (for example, division by zero).
 
 Here's what this could look like in Rust:
+
 
 ```rust
 #[no_mangle]
@@ -94,7 +102,11 @@ pub extern "C" fn divide(a: i32, b: i32) -> i32 {
 }
 ```
 
+
 Then add a button to one of your app pages that, when pressed, calls the WebAssembly function to throw an error. Here's a simple HTML button:
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```html
 <button type="button" onclick="testWasmError()">
@@ -102,7 +114,13 @@ Then add a button to one of your app pages that, when pressed, calls the WebAsse
 </button>
 ```
 
+
 Here's the JavaScript that calls the WebAssembly function. Make sure that you adjust it for your JavaScript framework. Note that, depending on how you compile modules, you can either call the function directly or access it through the WebAssembly API.
+
+
+  Open your app in the browser and click the button you just created to trigger
+  an error in your WebAssembly module.
+
 
 ```javascript
 function testWasmError() {
@@ -121,16 +139,11 @@ function testWasmError() {
 ```
 
 
-  Open your app in the browser and click the button you just created to trigger
-  an error in your WebAssembly module.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
 
+
 To test your tracing configuration, add a function to your WebAssembly module that does some calculations. Here's what it could look like in Rust:
+
 
 ```rust
 #[no_mangle]
@@ -144,7 +157,9 @@ pub extern "C" fn compute_intensive_function(iterations: i32) -> i32 {
 }
 ```
 
+
 Next, add a new button to your app:
+
 
 ```html
 <button type="button" onclick="testWasmTracing()">
@@ -152,7 +167,9 @@ Next, add a new button to your app:
 </button>
 ```
 
+
 Finally, create the JavaScript function that wraps your WebAssembly function calls in a Sentry span to measure the execution time. Again, make sure to adapt the code to fit your setup:
+
 
 ```javascript
 function testWasmTracing() {
@@ -176,7 +193,9 @@ function testWasmTracing() {
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -214,4 +233,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

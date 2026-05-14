@@ -13,9 +13,7 @@ Learn more about how the SDK can be configured via options. These are being pass
 Options that can be read from an environment variable (`SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`) are read automatically.
 
 
-The DSN tells the SDK where to send the events. If this value is not provided, the SDK will try to read it from the `SENTRY_DSN` environment variable. If that variable also does not exist, the SDK will just not send any events.
-
-In runtimes without a process environment (such as the browser) that fallback does not apply.
+The DSN tells the SDK where to send the events. If this value is not provided, the SDK will try to read it from the `SENTRY_DSN` environment variable on macOS. On iOS, tvOS, watchOS, and visionOS, the environment variable fallback does not apply. If neither is set, the SDK will not send any events.
 
 Learn more about [DSN utilization](/product/sentry-basics/dsn-explainer/#dsn-utilization).
 
@@ -43,7 +41,7 @@ Sets the release. Some SDKs will try to automatically configure a release out of
 Sets the distribution of the application. Distributions are used to disambiguate build or deployment variants of the same release of an application. For example, the dist can be the build number of an Xcode build or the version code of an Android build. The dist has a max length of 64 characters.
 
 
-Sets the environment. This string is freeform and not set by default. A release can be associated with more than one environment to separate them in the UI (think `staging` vs `prod` or similar).
+Sets the environment. This string is freeform and defaults to `production`. A release can be associated with more than one environment to separate them in the UI (think `staging` vs `prod` or similar).
 
 By default the SDK will try to read this value from the `SENTRY_ENVIRONMENT` environment variable (except for the browser SDK where this is not applicable).
 
@@ -62,7 +60,12 @@ When enabled, stack traces are automatically attached to all messages logged. St
 Grouping in Sentry is different for events with stack traces and without. As a result, you will get new groups as you enable or disable this flag for certain events.
 
 
-_(New in [sentry-cocoa version 8.27.0](https://github.com/getsentry/sentry-cocoa/blob/main/CHANGELOG.md#8270))_
+When enabled, all threads are attached with full stack traces to all captured events. This requires briefly suspending all threads to collect their stack traces. When disabled (the default), only the current thread gets a stack trace.
+
+This option also requires `attachStacktrace` to be enabled for it to have any effect.
+
+You can also override this option on a per-call basis by passing the `attachAllThreads` parameter to `SentrySDK.capture(event:)`, `SentrySDK.capture(error:)`, `SentrySDK.capture(exception:)`, or `SentrySDK.capture(message:)`.
+
 
 When enabled, the SDK reports SIGTERM signals to Sentry.
 
@@ -80,7 +83,7 @@ This option registers the `NSApplicationCrashOnExceptions` UserDefault, so your 
 
 **Warning:** Don't use this in combination with `SentryCrashExceptionApplication`. Having both enabled can lead to duplicated reports.
 
-This option is available as of SDK version 8.40.0. Learn more in the [capturing uncaught exceptions](/usage/#capturing-uncaught-exceptions) documentation.
+Learn more in the [capturing uncaught exceptions](/usage/#capturing-uncaught-exceptions) documentation.
 
 
 Controls the flush duration when calling `SentrySDK.close()`. This determines how long the SDK will wait for pending events to be sent before shutting down.
@@ -101,12 +104,26 @@ The interval, measured in milliseconds, to end a session after the app goes to t
 Learn more about session tracking in the [releases documentation](/configuration/releases/#sessions).
 
 
-A list of string prefixes of module names that belong to the app.
+A list of string prefixes of framework names that belong to the app. By default, this contains `CFBundleExecutable` to mark the app's main executable as "in-app".
 
-Sentry differentiates stack frames that are directly related to your application ("in application") from stack frames that come from other packages such as the standard library, frameworks, or other dependencies. The application package is automatically marked as `inApp`. The difference is visible in [sentry.io](https://sentry.io), where only the "in application" frames are displayed by default.
+Sentry differentiates stack frames that are directly related to your application ("in application") from stack frames that come from other packages such as the standard library, frameworks, or other dependencies. The difference is visible in [sentry.io](https://sentry.io), where only the "in application" frames are displayed by default.
 
+This property is read-only. Use the `add(inAppInclude:)` method to append additional framework name prefixes:
 
-**Removed in version 9.0.0** - This option had no effect and was removed.
+```swift
+SentrySDK.start { options in
+    options.dsn = "YOUR_DSN_HERE"
+    options.add(inAppInclude: "MyFramework")
+}
+```
+
+```objc
+[SentrySDK startWithConfigureOptions:^(SentryOptions *options) {
+    options.dsn = @"YOUR_DSN_HERE";
+    [options addInAppInclude:@"MyFramework"];
+}];
+```
+
 
 A list of string prefixes of module names that do not belong to the app, but rather to third-party packages. Modules considered not part of the app will be hidden from stack traces by default.
 
@@ -140,8 +157,6 @@ SentrySDK.start { options in
 }];
 ```
 
-_(New in [sentry-cocoa version 8.7.0](https://github.com/getsentry/sentry-cocoa/blob/main/CHANGELOG.md#870))_
-
 
 Takes a screenshot of the application when an error happens and includes it as an attachment.
 Learn more about enriching events with screenshots in our [Screenshots documentation](/enriching-events/screenshots/).
@@ -151,7 +166,7 @@ Renders a JSON representation of the entire view hierarchy of the application wh
 Learn more about enriching events with the view hierarchy in our [View Hierarchy documentation](/enriching-events/viewhierarchy/).
 
 
-The idle time, measured in ms, to wait until a [user interaction transaction](/tracing/instrumentation/automatic-instrumentation/#user-interaction-tracing) will be automatically finished. The transaction will use the end timestamp of the last finished span as the endtime for the transaction.
+The idle time, measured in seconds, to wait until a [user interaction transaction](/tracing/instrumentation/automatic-instrumentation/#user-interaction-tracing) will be automatically finished. The transaction will use the end timestamp of the last finished span as the end time for the transaction.
 
 
 When enabled, the SDK tracks performance for the UIViewController subclasses.
@@ -162,6 +177,21 @@ This feature is not available in `DebugWithoutUIKit` and `ReleaseWithoutUIKit` c
 When enabled, the SDK reports non-fully-blocking app hangs. Non-fully-blocking app hangs occur when the app appears stuck to the user but can still render a few frames. Fully-blocking app hangs are when the main thread is stuck completely and the app can't render a single frame.
 
 Learn more in the [App Hangs](/configuration/app-hangs/) documentation.
+
+
+A closure that configures the User Feedback widget. The closure receives a `SentryUserFeedbackConfiguration` object that you can use to customize the feedback form's appearance and behavior.
+
+```swift
+options.configureUserFeedback = { config in
+    config.animations = false
+    config.configureForm = { form in
+        form.useSentryUser = true
+        form.showBranding = false
+    }
+}
+```
+
+Learn more in the [User Feedback documentation](/user-feedback/).
 
 
 Set this boolean to `false` to disable sending of client reports. Client reports are a protocol feature that let clients send status reports about themselves to Sentry. They are currently mainly used to emit outcomes for events that were never sent.
@@ -312,7 +342,7 @@ import Sentry
 SentrySDK.start { options in
     options.dsn = "YOUR_DSN_HERE"
     options.attachScreenshot = true
-    options.beforeCaptureScreenshot = {
+    options.beforeCaptureScreenshot = { _ in
         // Prevent screenshots in certain views
         return !isSensitiveView()
     }
@@ -325,7 +355,7 @@ SentrySDK.start { options in
 [SentrySDK startWithConfigureOptions:^(SentryOptions *options) {
     options.dsn = @"YOUR_DSN_HERE";
     options.attachScreenshot = YES;
-    options.beforeCaptureScreenshot = ^BOOL {
+    options.beforeCaptureScreenshot = ^BOOL(SentryEvent * _Nonnull event) {
         // Prevent screenshots in certain views
         return !isSensitiveView();
     };
@@ -341,7 +371,7 @@ import Sentry
 SentrySDK.start { options in
     options.dsn = "YOUR_DSN_HERE"
     options.attachViewHierarchy = true
-    options.beforeCaptureViewHierarchy = {
+    options.beforeCaptureViewHierarchy = { _ in
         // Prevent view hierarchy capture in certain views
         return !isSensitiveView()
     }
@@ -354,7 +384,7 @@ SentrySDK.start { options in
 [SentrySDK startWithConfigureOptions:^(SentryOptions *options) {
     options.dsn = @"YOUR_DSN_HERE";
     options.attachViewHierarchy = YES;
-    options.beforeCaptureViewHierarchy = ^BOOL {
+    options.beforeCaptureViewHierarchy = ^BOOL(SentryEvent * _Nonnull event) {
         // Prevent view hierarchy capture in certain views
         return !isSensitiveView();
     };
@@ -362,14 +392,16 @@ SentrySDK.start { options in
 ```
 
 
-A block called after SDK initialization when the last execution terminated with a crash. This callback is invoked synchronously during SDK initialization, so keep any work here minimal.
+**Deprecated.** Use `onLastRunStatusDetermined` instead, which is called regardless of whether the app crashed.
+
+A block called after SDK initialization when the last execution terminated with a crash. This callback is invoked synchronously during SDK initialization, so keep any work here minimal. It is only executed once during the entire run of the program. Crash reporting is automatically disabled if a debugger is attached, and there is no guarantee this callback runs on the main thread.
 
 ```swift
 import Sentry
 
 SentrySDK.start { options in
     options.dsn = "YOUR_DSN_HERE"
-    options.onCrashedLastRun = {
+    options.onCrashedLastRun = { _ in
         // Perform actions when a crash was detected on last run
         print("App crashed on last run")
     }
@@ -381,9 +413,50 @@ SentrySDK.start { options in
 
 [SentrySDK startWithConfigureOptions:^(SentryOptions *options) {
     options.dsn = @"YOUR_DSN_HERE";
-    options.onCrashedLastRun = ^{
+    options.onCrashedLastRun = ^(SentryEvent * _Nonnull event) {
         // Perform actions when a crash was detected on last run
         NSLog(@"App crashed on last run");
+    };
+}];
+```
+
+
+A block called shortly after SDK initialization when the crash status of the last program execution has been determined. Unlike `onCrashedLastRun`, this callback is invoked regardless of whether the app crashed:
+
+- If the last run ended with a crash, `status` is `SentryLastRunStatus.didCrash` and `crashEvent` contains the crash event.
+- If the last run did not end with a crash, `status` is `SentryLastRunStatus.didNotCrash` and `crashEvent` is `nil`.
+
+This callback is only executed once per `SentrySDK.start(configureOptions:)` lifecycle, and it is not guaranteed to be called on the main thread. Crash reporting is automatically disabled while a debugger is attached, in which case the callback reports `didNotCrash` even if the app crashed.
+
+```swift
+import Sentry
+
+SentrySDK.start { options in
+    options.dsn = "YOUR_DSN_HERE"
+    options.onLastRunStatusDetermined = { status, crashEvent in
+        switch status {
+        case .didCrash:
+            print("App crashed on last run: \(String(describing: crashEvent))")
+        case .didNotCrash:
+            print("App did not crash on last run")
+        @unknown default:
+            break
+        }
+    }
+}
+```
+
+```objc
+@import Sentry;
+
+[SentrySDK startWithConfigureOptions:^(SentryOptions *options) {
+    options.dsn = @"YOUR_DSN_HERE";
+    options.onLastRunStatusDetermined = ^(SentryLastRunStatus status, SentryEvent * _Nullable crashEvent) {
+        if (status == SentryLastRunStatusDidCrash) {
+            NSLog(@"App crashed on last run: %@", crashEvent);
+        } else {
+            NSLog(@"App did not crash on last run");
+        }
     };
 }];
 ```
@@ -405,6 +478,18 @@ If one of the entries in the list matches the URL of an outgoing request, trace 
 String entries do not have to be full matches, meaning the URL of a request is matched when it _contains_ a string provided through the option.
 
 If `tracePropagationTargets` is not provided, trace data is attached to every outgoing request from the instrumented client.
+
+
+If set to `true`, the SDK will only continue a trace if the organization ID of the incoming trace found in the `baggage` header matches the organization ID of the current Sentry client.
+
+The client's organization ID is extracted from the DSN or can be set with the `orgId` option.
+
+If the organization IDs do not match, the SDK will start a new trace instead of continuing the incoming one. This is useful to prevent traces of unknown third-party services from being continued in your application.
+
+
+The organization ID for your Sentry project.
+
+The SDK will try to extract the organization ID from the DSN. If it cannot be found, or if you need to override it, you can provide the ID with this option. The organization ID is used for trace propagation and features like `strictTraceContinuation`.
 
 
 This option is available as of [version 9.0.0](https://github.com/getsentry/sentry-cocoa/blob/main/CHANGELOG.md#9000).
@@ -457,7 +542,57 @@ When enabled, uses faster but potentially incomplete view rendering for screensh
 Session Replay options allow you to configure how session replays are recorded and sent to Sentry. These options are available under `options.sessionReplay`.
 
 
-When enabled, uses faster but potentially incomplete view rendering for session replays. This can improve performance but may result in some views not being fully rendered in the replay.
+The sample rate for replays that begin recording immediately and last the entirety of the user's session. Specifying `0` means no sessions are recorded, `1.0` means all sessions are recorded.
+
+Learn more in the [Session Replay documentation](/session-replay/).
+
+
+The sample rate for replays that are recorded when an error occurs. A 30-second replay buffer prior to the error is included. Specifying `0` means no error replays are recorded, `1.0` means all error replays are recorded.
+
+Learn more in the [Session Replay documentation](/session-replay/).
+
+
+When enabled, all text in the app is masked during session replay by drawing a black rectangle over it.
+
+Learn more in the [Using Custom Masking for Session Replay](/session-replay/customredact/) documentation.
+
+
+When enabled, all non-bundled images in the app are masked during session replay by drawing a black rectangle over them.
+
+Learn more in the [Using Custom Masking for Session Replay](/session-replay/customredact/) documentation.
+
+
+The quality of the session replay video. Higher quality increases CPU and bandwidth usage. Available values: `low` (80% scale, 20k bitrate), `medium` (100% scale, 40k bitrate), `high` (100% scale, 60k bitrate).
+
+
+A list of custom `UIView` subclasses that should be masked during session replay. Every child of a masked view is also masked.
+
+Learn more in the [Using Custom Masking for Session Replay](/session-replay/customredact/) documentation.
+
+
+A list of custom `UIView` subclasses to be ignored during the masking step of session replay. Views of these classes are not masked, but their children may be. This property takes precedence over `maskedViewClasses`.
+
+Learn more in the [Using Custom Masking for Session Replay](/session-replay/customredact/) documentation.
+
+
+Adds a view type pattern to the set of excluded view types, preventing the SDK from traversing their subtrees during redaction. Matching uses partial string containment against `type(of: view).description()`. Use this to prevent crashes caused by traversing problematic view hierarchies.
+
+```swift
+options.sessionReplay.excludeViewTypeFromSubtreeTraversal("MyProblematicView")
+```
+
+
+Removes a view type from the excluded set, allowing its subtree to be traversed again. Matching uses exact string matching. Use this to re-enable traversal for a view type that was excluded by default.
+
+```swift
+options.sessionReplay.includeViewTypeInSubtreeTraversal("CameraUI.ChromeSwiftUIView")
+```
+
+
+When enabled, uses a faster view renderer for session replays that can be up to 4-5x faster than the default renderer. This reduces main thread interruptions and visual lag.
+
+
+When enabled, uses faster but potentially incomplete view rendering for session replays. This can improve performance but may result in some views not being fully rendered in the replay. Requires `enableViewRendererV2` to be enabled.
 
 > **Warning:** We discourage using this option as it can result in incomplete or missing views in session replays, which may make debugging more difficult. Only enable this option if you understand the trade-offs and have thoroughly tested your application.
 
@@ -466,10 +601,39 @@ Learn more about session replay performance in the [Performance Overhead](/sessi
 
 ## Profiling Options
 
-Profiling options allow you to configure how profiling data is collected. These options are available under `options.configureProfiling`.
+Profiling options allow you to configure how profiling data is collected. Set these via the `options.configureProfiling` closure, which receives a `SentryProfileOptions` object.
+
+```swift
+options.configureProfiling = { profiling in
+    profiling.lifecycle = .trace
+    profiling.sessionSampleRate = 1.0
+    profiling.profileAppStarts = true
+}
+```
+
+```objc
+options.configureProfiling = ^(SentryProfileOptions *profiling) {
+    profiling.lifecycle = SentryProfileLifecycleTrace;
+    profiling.sessionSampleRate = 1.0;
+    profiling.profileAppStarts = YES;
+};
+```
 
 
-When enabled, the profiler starts as early as possible during the app lifecycle, allowing you to profile app startup performance.
+The mode for starting and stopping the profiler:
+
+- `manual` — Profiling is controlled manually via `SentrySDK.startProfiler()` and `SentrySDK.stopProfiler()`. Profiling is independent of transactions and spans.
+- `trace` — Profiling starts automatically when there is at least one active root span, and stops when there are no root spans. This mode requires tracing to be enabled.
+
+
+The percentage of profile sessions to sample. Specifying `0` means no profiles are collected, `1.0` means all sessions are profiled.
+
+The sample decision is evaluated when the SDK starts and on each subsequent foreground event. Backgrounding and foregrounding the app starts a new profile session.
+
+
+When enabled, the profiler starts as early as possible during the app lifecycle, allowing you to profile app startup performance. The `sessionSampleRate` is evaluated on the previous launch and only takes effect when app start profiling activates on the next launch.
+
+If `lifecycle` is `manual`, profiling starts automatically on startup but you must call `SentrySDK.stopProfiler()` when your app startup is complete. If `lifecycle` is `trace`, profiling starts automatically on startup and stops when the root span associated with app startup ends.
 
 Learn more about profiling in the [Profiling documentation](/profiling/).
 
@@ -623,7 +787,6 @@ This option is only used when `enableSpotlight` is set to `true`.
 
 
 ## Metrics Options
-> **Note:** This feature is currently in open beta. Please reach out on [GitHub](https://github.com/getsentry/sentry-cocoa/discussions) if you have feedback or questions. Features in beta are still in-progress and may have bugs. We recognize the irony.
 
 
 When enabled, the SDK can send metrics to Sentry. Note that metrics are not collected automatically — you must manually call the `SentrySDK.metrics` API to record counters, gauges, and distributions.
@@ -641,7 +804,7 @@ import Sentry
 SentrySDK.start { options in
     options.dsn = "YOUR_DSN_HERE"
     // Metrics are enabled by default, no need to set enableMetrics = true
-    options.experimental.beforeSendMetric = { metric in
+    options.beforeSendMetric = { metric in
         // Create a mutable copy (SentryMetric is a struct)
         var metric = metric
 
@@ -658,3 +821,9 @@ SentrySDK.start { options in
     }
 }
 ```
+
+
+**Removed in version 9.12.0** — Metrics has graduated to GA. Use the top-level `enableMetrics` option instead. See [sentry-cocoa#7842](https://github.com/getsentry/sentry-cocoa/pull/7842).
+
+
+**Removed in version 9.12.0** — Metrics has graduated to GA. Use the top-level `beforeSendMetric` option instead. See [sentry-cocoa#7842](https://github.com/getsentry/sentry-cocoa/pull/7842).

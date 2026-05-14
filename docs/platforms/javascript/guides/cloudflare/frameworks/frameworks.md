@@ -1,7 +1,7 @@
 # Frameworks on Cloudflare
 
 
-Learn how to set up the Cloudflare SDK with popular Frameworks like Astro, SvelteKit, Remix, and Hono.
+Learn how to set up the Cloudflare SDK with popular frameworks like Astro, SvelteKit, and Remix.
 
 
-You can use the Sentry Cloudlare SDK in combination with Sentry meta-framework SDKs like SvelteKit or Remix to instrument your Cloudflare Pages applications that use these frameworks.
+You can use the Sentry Cloudflare SDK in combination with Sentry meta-framework SDKs like SvelteKit or Remix to instrument your Cloudflare Pages applications that use these frameworks.

@@ -4,7 +4,7 @@
 Learn how to manually instrument your code to use Sentry's Requests module.
 
 
-As a prerequisite to setting up [Requests](/product/insights/backend/requests/), you’ll need to first [set up performance monitoring](/tracing/). Once this is done, the Ruby SDK will automatically instrument outgoing HTTP requests made via `Net::HTTP`. If that doesn't fit your use case, you can set up using [custom instrumentation](#custom-instrumentation).
+As a prerequisite to setting up [Requests](/product/dashboards/sentry-dashboards/outbound-api-requests/), you’ll need to first [set up performance monitoring](/tracing/). Once this is done, the Ruby SDK will automatically instrument outgoing HTTP requests made via `Net::HTTP`. If that doesn't fit your use case, you can set up using [custom instrumentation](#custom-instrumentation).
 
 ## Custom Instrumentation
 

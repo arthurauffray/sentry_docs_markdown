@@ -41,7 +41,7 @@ and can later be uploaded to Sentry. A minidump typically includes:
 
 In addition to this information, you can add further metadata specific to
 Sentry, which can help in organizing and analyzing issues. For more information,
-see [Passing Additional Data](#minidump-additional).
+see [Passing Additional Data](#passing-additional-data).
 
 ## Creating and Uploading Minidumps
 
@@ -67,7 +67,7 @@ curl -X POST \
 
 To send additional information, add more form fields to this request. For a full
 description of fields accepted by Sentry, see [Passing Additional
-Data](#minidump-additional).
+Data](#passing-additional-data).
 
 ## Passing Additional Data
 
@@ -122,8 +122,8 @@ uploads. These limits are subject to future change and defined currently as:
 
 [Minidumps](/platforms/native/guides/minidumps/#what-is-a-minidump) may contain sensitive information about the target system, such as environment variables, local pathnames, or in-memory representations of input fields, including passwords. By default, Sentry only uses minidump files to create events and immediately drops them. All sensitive information is stripped from the resulting events.
 
-All attachments types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
-are stored for 30 days when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
+All attachment types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
+are retained for 30 or 90 days, based on [your plan's data retention period](/security-legal-pii/security/data-retention-periods/#default-data-retention-by-plan) when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
 
 ### Enabling Minidump Storage
 

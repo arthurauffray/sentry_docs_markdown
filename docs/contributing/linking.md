@@ -94,7 +94,7 @@ This type of link can be used also for linking to anchors on external pages:
 
 All images live in the `/public/` folder. You can reference images in this folder by using its full path (minus `/public/`).
 
-For instance, to use the image, `/public/product/alerts/issue-alert.png`, in any file:
+For instance, to use the image, `/public/product/monitors-and-alerts/alerts/issue-alert.png`, in any file:
 
 `<!-- Image: Image alt text -->`
 

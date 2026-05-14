@@ -7,7 +7,7 @@ Learn how to manually set up Sentry in your Azure Functions and capture your fir
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -17,14 +17,18 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add `@sentry/node` as a runtime dependency to your application:
+
 
 <!-- Platform-specific content: getting-started-install -->
 
 
-## Step 2: Configure
+## Configure
+
 
 Make sure to initialize Sentry at the top of your function file before importing any other modules:
+
 
 ```javascript
 const Sentry = require("@sentry/node");
@@ -68,9 +72,12 @@ Sentry.init({
 // your function code
 ```
 
+
 ### Capture Errors
 
+
 Because Azure Functions are short-lived, you have to explicitly `flush` Sentry events after calling `captureException`, or they may be lost before being sent to Sentry.
+
 
 ```javascript
 const Sentry = require("@sentry/node");
@@ -93,7 +100,8 @@ module.exports = async function (context, req) {
 };
 ```
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
@@ -104,7 +112,9 @@ Let's test your setup and confirm that Sentry is working correctly and sending d
 
 ### Issues
 
-First, let's verify that Sentry captures errors and creates issues in your Sentry project. Add an intentional error in your function:
+
+Let's verify that Sentry captures errors and creates issues in your Sentry project. Add an intentional error in your function:
+
 
 ```javascript
 const Sentry = require("@sentry/node");
@@ -130,11 +140,12 @@ module.exports = async function (context, req) {
 };
 ```
 
-Deploy and trigger your function to throw an error.
-
 
 ### Tracing
+
+
 To test tracing, update your function to include a custom span:
+
 
 ```javascript
 const Sentry = require("@sentry/node");
@@ -155,12 +166,12 @@ module.exports = async function (context, req) {
 };
 ```
 
-Deploy and trigger your function to start a child span.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -198,4 +209,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

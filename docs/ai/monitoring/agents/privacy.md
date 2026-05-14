@@ -19,12 +19,10 @@ You can override this by configuring it on a function call level. For more detai
 >
 > However, the following AI agent span attributes are not protected by default:
 >
-> - `gen_ai.prompt`
-> - `gen_ai.request.messages`
-> - `gen_ai.tool.input`
-> - `gen_ai.tool.output`
-> - `gen_ai.response.tool_calls`
-> - `gen_ai.response.text`
+> - `gen_ai.input.messages`
+> - `gen_ai.tool.call.arguments`
+> - `gen_ai.tool.call.result`
+> - `gen_ai.output.messages`
 > - `gen_ai.response.object`
 If you wish to enable Data Scrubbing for any of these fields you can add Organization or Project-level [Advanced Data Scrubbing](/product/data-management-settings/scrubbing/advanced-datascrubbing/) rule in **Security & Privacy** [settings](https://sentry.io/orgredirect/organizations/:orgslug/settings/organization/security-and-privacy) in the following format: `$span.data.'<span attribute>'`.
 

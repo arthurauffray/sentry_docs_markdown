@@ -73,6 +73,7 @@ In this step, you can choose from the following visualization types:
 - [Table](#table)
 - [Big Number](#big-number)
 - [Markdown](#markdown)
+- [Details](#details)
 
 ### Area Chart / Bar (Time Series) / Line Chart
 
@@ -103,6 +104,14 @@ A big number visualization displays the current value of a single function or [e
 ### Markdown
 
 Markdown visualizations allow you to display plain text or rich markdown content on your dashboard. This is ideal for providing incident playbooks, or other dashboard-specific instructions. When creating a widget, select a custom widget, and *Text (Markdown)* as the visualization type.
+
+<!-- Image: Markdown widget. =700x -->
+
+### Details
+
+Details widgets display a rendered view of a single event that matches your filter criteria. Instead of showing aggregated data, the details widget shows the actual content of an event, making it useful for keeping a specific example visible on your dashboard. Currently, details widgets are only available for the [spans](#spans) dataset.
+
+For example, if you filter for a specific database query using `span.op:db`, the widget will display a rendered example of a matching span, including the database query itself and the line of code that triggered it. This gives your team immediate context without having to navigate into the event details.
 
 <!-- Image: Markdown widget. =700x -->
 

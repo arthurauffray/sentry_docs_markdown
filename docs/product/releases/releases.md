@@ -25,8 +25,8 @@ Releases offer significant additional features when [fully configured](/product/
 
 - Determine the issues and regressions introduced in a new release
 - Predict which commit caused an issue and who is likely responsible
-- Resolve issues by including the issue number in your commit message
-- [Receive email notifications when your code gets deployed](/product/alerts/notifications/#deploy-notifications)
+- Resolve issues by including the issue number in a commit or pull request associated with a release
+- [Receive email notifications when your code gets deployed](/product/notifications/#deploy-notifications)
 
 > **Note:** We recommend notifying Sentry about a new release before deploying it. But if you don't, Sentry will automatically create a release entity in the system the first time it sees an event with that release identifier.
 
@@ -58,7 +58,7 @@ The "Resolved in the current release" option records the current release that's 
 
 ### Resolved in the Next Release
 
-The "Resolved in the next release" option works like resolving in the current release, but since the next release doesn’t exist yet, we record the latest version where the issue was seen. This updates automatically when a new release is created. For semantic versioning, the issue is resolved in the next newest of all current versions.
+The "Resolved in the next release" option works like resolving in the current release, but since the next release doesn’t exist yet, we record the latest version where the issue was seen. This updates automatically when a new release is created. For semantic versioning, the issue is resolved in the next newest of all current versions. When choosing the release that will resolve the issue, Sentry will skip any releases that you've archived.
 
 ### Resolved in a Commit
 

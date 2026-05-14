@@ -8,11 +8,11 @@ Collect Element Timing API data as Sentry metrics.
 
 _Import name: `Sentry.elementTimingIntegration`_
 
-The `elementTimingIntegration` collects render and load timing data from the browser's [Element Timing API](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) and emits it as [Sentry distribution metrics](/product/explore/metrics/). This lets you track how long key elements (hero images, text blocks, etc.) take to appear on screen.
+The `elementTimingIntegration` collects render and load timing data from the browser's [Element Timing API](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceElementTiming) and emits it as [Sentry Application Metrics](/product/explore/metrics/) (distributions). This lets you track how long key elements (hero images, text blocks, etc.) take to appear on screen.
 
 > **Note:** The Element Timing API is only supported in Chromium-based browsers (Chrome, Edge 77+). Firefox and Safari do not support it. The integration will silently do nothing in unsupported browsers.
 
-This integration requires [Sentry Metrics](/metrics) to be available in your Sentry organization.
+This integration requires [Sentry Application Metrics](/metrics) to be available in your Sentry organization.
 
 ```javascript
 Sentry.init({

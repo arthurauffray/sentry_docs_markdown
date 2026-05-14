@@ -14,7 +14,7 @@ Alternatively, images can also be added to the `public` folder and referenced us
 
 #### Local Images
 
-The file, `docs/product/alerts/alert-types.mdx`, can reference the local `docs/product/alerts/img/alert-details-example.png` image like so :
+The file, `docs/product/monitors-and-alerts/alerts/index.mdx`, can reference the local `docs/product/monitors-and-alerts/alerts/img/alert-details.png` image like so :
 
 ```markdown
 <!-- Image: Alert details ... -->
@@ -39,13 +39,13 @@ The image can then be used in multiple places (such as `docs/platforms/ruby/comm
 
 While we recommend storing images locally with the files that reference them, you can also put them in the `public` folder. By default, the docs platform assumes images referenced with paths starting with `/` live in the `public` folder, so you don't need to include `public` in the image path.
 
-The folder structure of `public` mimics that of `docs` so that you can reference these images with relative paths. For example, the file, `docs/product/alerts/alert-types.mdx`, can reference the image, `public/product/alerts/issue-alert.png`, like so :
+The folder structure of `public` mimics that of `docs` so that you can reference these images with relative paths. For example, the file, `docs/product/monitors-and-alerts/alerts/index.mdx`, can reference the image, `public/product/monitors-and-alerts/alerts/issue-alert.png`, like so :
 
 ```markdown
 <!-- Image: Issue alert -->
 ```
 
-Content files living elsewhere can also reference public images by using their full paths (excluding `public`). For example, the file, `docs/platform/apple/index.mdx`, can also reference the same image, `public/product/alerts/issue-alert.png`, like so:
+Content files living elsewhere can also reference public images by using their full paths (excluding `public`). For example, the file, `docs/platform/apple/index.mdx`, can also reference the same image, `public/product/monitors-and-alerts/alerts/issue-alert.png`, like so:
 
 ```markdown
 <!-- Image: Issue alert -->

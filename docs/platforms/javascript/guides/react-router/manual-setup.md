@@ -15,9 +15,16 @@ Learn how to manually set up Sentry in your React Router v7 app and capture your
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
+
+Choose the features you want to configure, and this guide will show you how:
+
+
+**Want to learn more about these features?**
+
 
 ### Install the Sentry SDK
+
 
 Run the command for your preferred package manager to add the SDK package to your application:
 
@@ -48,25 +55,26 @@ pnpm add @sentry/react-router
 ```
 
 
-## Step 2: Configure
-
-Choose the features you want to configure, and this guide will show you how:
-
-
-**Want to learn more about these features?**
-
+## Configure
 
 ### Expose Entry Point Files
 
+
 Before configuring Sentry, you need to make React Router's entry files (`entry.client.tsx` and `entry.server.tsx`) visible in your project. Run this command to expose them:
+
 
 ```bash
 npx react-router reveal
 ```
 
-### Configure Client-side Sentry
 
-Initialize Sentry in your `entry.client.tsx` file:
+### Configure Client-Side Sentry
+
+
+Initialize Sentry in your `entry.client.tsx` file.
+
+The `sentryOnError` handler integrates with React Router's [`onError` hook](https://reactrouter.com/how-to/error-reporting) to automatically capture and report client-side errors to Sentry.
+
 
 ```tsx {filename: entry.client.tsx}
 +import * as Sentry from "@sentry/react-router";
@@ -138,54 +146,14 @@ startTransition(() => {
 });
 ```
 
-#### Report Errors from Error Boundaries
 
-Update your `app/root.tsx` file to capture unhandled errors in your error boundary:
-
-```tsx {filename: app/root.tsx}
-+import * as Sentry from "@sentry/react-router";
-
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
-  let stack: string | undefined;
-
-  if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
-    details =
-      error.status === 404
-        ? "The requested page could not be found."
-        : error.statusText || details;
-  } else if (error && error instanceof Error) {
-    // you only want to capture non 404-errors that reach the boundary
-+   Sentry.captureException(error);
-    if (import.meta.env.DEV) {
-      details = error.message;
-      stack = error.stack;
-    }
-  }
-
-  return (
-    <main>
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre>
-          <code>{stack}</code>
-        </pre>
-      )}
-    </main>
-  );
-}
-// ...
-```
-
-### Configure Server-side Sentry
+### Configure Server-Side Sentry
 
 
-  Automatic server-side instrumentation is currently only supported on:
-    - **Node 20:** Version \<20.19
-    - **Node 22:** Version \<22.12
+Automatic server-side instrumentation is currently only supported on:
+
+- **Node 20:** Version \<20.19
+- **Node 22:** Version \<22.12
 
 If you're on a different version, you have two options:
 
@@ -224,6 +192,7 @@ export const action = Sentry.wrapServerAction(
 
 
 First, create a file called `instrument.server.mjs` in the root of your project to initialize Sentry:
+
 
 ```js
 
@@ -264,7 +233,9 @@ Sentry.init({
 });
 ```
 
+
 Next, replace the default `handleRequest` and `handleError` functions in your `entry.server.tsx` file with Sentry's wrapped versions:
+
 
 ```tsx {filename: entry.server.tsx}
 +import * as Sentry from '@sentry/react-router';
@@ -287,6 +258,7 @@ Next, replace the default `handleRequest` and `handleError` functions in your `e
 
 // ... rest of your server entry
 ```
+
 
 **Do you need to customize your handleRequest function?**
 
@@ -387,7 +359,9 @@ export function handleError(
 
 #### Load Instrumentation on Startup
 
+
 React Router runs in ESM mode, which means you need to load the Sentry instrumentation file before the application starts. Update your `package.json` scripts:
+
 
 ```json
 "scripts": {
@@ -396,12 +370,15 @@ React Router runs in ESM mode, which means you need to load the Sentry instrumen
 }
 ```
 
+
 <!-- Platform-specific content: node-options-windows -->
 
 
 **Deploying to Vercel, Netlify, and similar platforms**
 
+
 If you're deploying to platforms where you can't set the `NODE_OPTIONS` flag, import the instrumentation file directly at the top of your `entry.server.tsx`:
+
 
 ```tsx {filename: entry.server.tsx}
 +import './instrument.server';
@@ -411,13 +388,16 @@ If you're deploying to platforms where you can't set the `NODE_OPTIONS` flag, im
  // ... rest of your imports
 ```
 
+
 > **Incomplete Auto-instrumentation:** When you import the instrumentation file directly instead of using the `--import` flag, automatic instrumentation will be incomplete. You'll miss automatically captured spans and traces for some server-side operations. Only use this approach when the `NODE_OPTIONS` method isn't available.
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 The stack traces in your Sentry errors probably won't look like your actual code without unminifying them. To fix this, upload your source maps to Sentry.
 
+
 First, update `vite.config.ts` to include the `sentryReactRouter` plugin, making sure to pass both the Vite and Sentry configurations to it:
+
 
 ```typescript {diff}
 
@@ -439,6 +419,7 @@ export default defineConfig(config => {
 });
 ```
 
+
 To keep your auth token secure, always store it in an environment variable instead of directly in your files:
 
 
@@ -446,9 +427,14 @@ To keep your auth token secure, always store it in an environment variable inste
 SENTRY_AUTH_TOKEN=___ORG_AUTH_TOKEN___
 ```
 
+
 **Using environment variables in Vite configs**
 
-Vite doesn't automatically load `.env` files into `process.env` when evaluating the config file. If you store your auth token in a `.env` file and want to access it via `process.env.SENTRY_AUTH_TOKEN`, use Vite's [`loadEnv`](https://vite.dev/guide/api-javascript#loadenv) helper:
+
+Vite doesn't automatically load `.env` files into `process.env` when evaluating the config file. If you store your auth token in a `.env` file and want to access it via `process.env.SENTRY_AUTH_TOKEN`, use Vite's [`loadEnv`](https://vite.dev/guide/api-javascript#loadenv) helper.
+
+Alternatively, use a `.env.sentry-build-plugin` file, which the Sentry plugin reads automatically.
+
 
 ```javascript
 
@@ -466,10 +452,9 @@ export default defineConfig(({ mode }) => {
 });
 ```
 
-Alternatively, use a `.env.sentry-build-plugin` file, which the Sentry plugin reads automatically.
-
 
 Next, include the `sentryOnBuildEnd` hook in `react-router.config.ts`:
+
 
 ```typescript {diff}
 
@@ -484,18 +469,27 @@ export default {
 } satisfies Config;
 ```
 
-## Step 4: Avoid Ad Blockers With Tunneling (Optional)
+
+### Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 5: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-To verify that Sentry captures errors and creates issues in your Sentry project, throw an error in a loader:
+
+To verify that Sentry captures errors and creates issues in your Sentry project, throw an error in a loader.
+
+
+  Then, open the route in your browser and you should trigger an error.
+
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```tsx
 
@@ -509,14 +503,13 @@ export default function ExamplePage() {
 ```
 
 
-  Open the route in your browser and you should trigger an error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
-To test your tracing configuration, update the previous code snippet by starting a trace to measure the time it takes for the execution of your code:
+
+
+To test your tracing configuration, update the previous code snippet by starting a trace to measure the time it takes for the execution of your code.
+
+Then, open the route in your browser. You should start a trace and trigger an error.
+
 
 ```tsx
 
@@ -538,12 +531,12 @@ export default function ExamplePage() {
 }
 ```
 
-Open the route in your browser. You should start a trace and trigger an error.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -575,10 +568,11 @@ At this point, you should have integrated Sentry into your React Router Framewor
 Now's a good time to customize your setup and look into more advanced topics.
 Our next recommended steps for you are:
 
+- Explore [practical guides](/guides/) on what to monitor, log, track, and investigate after setup
 - Learn how to [manually capture errors](/usage)
 - Continue to [customize your configuration](/configuration)
 - Get familiar with [Sentry's product features](/product/) like tracing, insights, and alerts
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

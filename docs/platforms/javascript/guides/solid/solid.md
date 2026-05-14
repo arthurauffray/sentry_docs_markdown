@@ -4,15 +4,16 @@
 Learn how to manually set up Sentry in your Solid app and capture your first errors.
 
 
-> **Note:** This SDK guide is specifically for Solid. For instrumenting your SolidStart
->   app, see our [SolidStart guide](/platforms/javascript/guides/solidstart).
+> **Note:** This SDK guide is specifically for Solid. For instrumenting your SolidStart app, see our [SolidStart guide](/platforms/javascript/guides/solidstart).
 
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
+
 
 Run the command for your preferred package manager to add the Sentry SDK to your application:
+
 
 ```bash
 npm install @sentry/solid --save
@@ -26,7 +27,8 @@ yarn add @sentry/solid
 pnpm add @sentry/solid
 ```
 
-## Step 2: Configure
+
+## Configure
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -36,7 +38,9 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Initialize the Sentry SDK
 
+
 Initialize Sentry as early as possible in your application, for example, in your `index.(jsx|tsx)` file:
+
 
 ```javascript
 
@@ -104,30 +108,42 @@ if (!app) throw new Error("No #app element found in the DOM.");
 render(() => , app);
 ```
 
-## Step 3: Capture Solid Errors
+
+### Capture Solid Errors
+
 
 To automatically report exceptions from inside a component tree to Sentry, wrap Solid's `ErrorBoundary` with Sentry's helper function:
+
 
 <!-- Platform-specific content: getting-started-capture-errors -->
 
 
-## Step 4: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 5: Avoid Ad Blockers With Tunneling (Optional)
+### Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 6: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your pages:
+
+To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your pages.
+
+
+  Then, open the page in a browser and click the button to trigger a frontend
+  error.
+
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```javascript
 <button
@@ -141,14 +157,13 @@ To verify that Sentry captures errors and creates issues in your Sentry project,
 ```
 
 
-  Open the page in a browser and click the button to trigger a frontend error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
-To test your tracing configuration, update the previous code snippet to start a trace to measure the time it takes for the execution of your code:
+
+
+To test your tracing configuration, update the previous code snippet to start a trace to measure the time it takes for the execution of your code.
+
+Then, open the page in a browser and click the button to trigger a frontend error and trace.
+
 
 ```javascript
 <button
@@ -165,12 +180,12 @@ To test your tracing configuration, update the previous code snippet to start a 
 </button>
 ```
 
-Open the page in a browser and click the button to trigger a frontend error and trace.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -209,4 +224,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

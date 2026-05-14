@@ -31,7 +31,7 @@ All features listed below are **enabled by default** unless otherwise noted. Som
   - Rendering of UIViewControllers
   - Performance of HTTP requests
   - Distributed tracing
-  - [Insights for Mobile Vitals](/product/insights/mobile/mobile-vitals)
+  - [Dashboards for Mobile Vitals](/product/dashboards/sentry-dashboards/mobile/mobile-vitals)
     - Cold and warm start
     - Slow and frozen frames
     - [Prewarmed App Start Tracing](/tracing/instrumentation/automatic-instrumentation/#prewarmed-app-start-tracing)

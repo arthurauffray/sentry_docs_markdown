@@ -45,7 +45,7 @@ The App Start Instrumentation provides insight into how long your application ta
 
 The SDK differentiates between a cold and a warm start, but doesn't track hot starts or resumes. The measurements are available under `measurements.app_start_warm` and `measurements.app_start_cold`.
 
-Cold and warm start are Mobile Vitals, which you can learn about in the [full documentation](/product/insights/mobile/mobile-vitals).
+Cold and warm start are Mobile Vitals, which you can learn about in the [full documentation](/product/dashboards/sentry-dashboards/mobile/mobile-vitals).
 
 > **Note:** Sentry's App Start instrumentation aims to be as comprehensive and representative of the user experience as possible, and adheres to guidelines by the platform vendors. For this reason, App Starts reported by Sentry might be longer than what you see in other tools. Read more on the [Apple App Start docs](/platforms/apple/guides/ios/tracing/instrumentation/automatic-instrumentation/#app-start-tracing) and [Android App Start docs](/platforms/android/tracing/instrumentation/automatic-instrumentation/#app-start-instrumentation).
 
@@ -53,9 +53,9 @@ Cold and warm start are Mobile Vitals, which you can learn about in the [full do
 
 Unresponsive UI and animation hitches annoy users and degrade the user experience. Two measurements to track these types of experiences are slow frames and frozen frames. If you want your app to run smoothly, you should try to avoid both. The SDK adds these two measurements for the transactions you capture.
 
-Slow and frozen frames are Mobile Vitals, which you can learn about in the [full documentation](/product/insights/mobile/mobile-vitals).
+Slow and frozen frames are Mobile Vitals, which you can learn about in the [full documentation](/product/dashboards/sentry-dashboards/mobile/mobile-vitals).
 
-> **Note:** React Native mobile apps will not report [Web Vitals](/product/insights/web-vitals/). These values depend on APIs provided by browsers, and are not available in this context.
+> **Note:** React Native mobile apps will not report [Web Vitals](/product/dashboards/sentry-dashboards/frontend/web-vitals/). These values depend on APIs provided by browsers, and are not available in this context.
 
 #### AndroidX Support
 

@@ -83,3 +83,4 @@ To view and resolve the recorded error, log into [sentry.io](https://sentry.io) 
 ## Next Steps
 
 - Explore [practical guides](/guides/) on what to monitor, log, track, and investigate after setup
+- Dive straight into the API with our [API docs](https://getsentry.github.io/sentry-python/)

@@ -85,6 +85,7 @@ Defaults to `true` if `sendDefaultPii` is `true`.
   dsn: "_YOUR_DSN_HERE_",
   // Tracing must be enabled for agent monitoring to work
   tracesSampleRate: 1.0,
+  streamGenAiSpans: true,
   integrations: [
   Sentry.anthropicAIIntegration({
   // your options here

@@ -5,8 +5,7 @@ Learn how to set or override the transaction name to capture the user and gain c
 
 
 The current transaction name is used to group transactions in our
-[Insights](/product/insights/) product, as well as annotate error events
-with their point of failure.
+[pre-built Sentry Dashboards](/product/dashboards/sentry-dashboards/) product, as well as annotate error events with their point of failure.
 
 The transaction name can reference the current web app route, or the current
 task being executed. For example:

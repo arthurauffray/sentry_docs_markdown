@@ -7,11 +7,13 @@ Learn how to manually set up Sentry in your Electron app and capture your first 
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add the Sentry SDK to your application:
+
 
 ```bash
 npm install @sentry/electron --save
@@ -25,7 +27,8 @@ yarn add @sentry/electron
 pnpm add @sentry/electron
 ```
 
-## Step 2: Configure
+
+## Configure
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -37,7 +40,9 @@ You should initialize the SDK in both the `main` process and every `renderer` pr
 
 ### Configure the Main Process
 
+
 Initialize the SDK in your Electron `main` process as early as possible:
+
 
 ```javascript
 
@@ -61,9 +66,12 @@ Sentry.init({
 });
 ```
 
+
 ### Configure the Renderer Process
 
+
 Initialize the SDK in your Electron renderer processes as early as possible. All renderer events are sent through the main process so passing `dsn`, `release` or `environment` to renderer `init` will have no effect.
+
 
 ```javascript
 
@@ -111,7 +119,12 @@ Sentry.init({
 });
 ```
 
-### Configure any Utility Processes
+
+### Configure Any Utility Processes
+
+
+If your app uses utility processes, initialize Sentry in each one.
+
 
 ```javascript
 
@@ -123,16 +136,30 @@ Sentry.init({
 });
 ```
 
-> **Note:** If your app uses a preload script and `contextIsolation: true`, Sentry can't automatically capture errors that occur in the preload context. To include those, initialize Sentry in your preload script as well:
+
+> **Capturing errors in the preload context:** 
+> 
+> 
+>
+> If your app uses a preload script and `contextIsolation: true`, Sentry can't automatically capture errors that occur in the preload context. To include those, initialize Sentry in your preload script as well:
+>
+> 
+> 
 >
 > ```javascript
 >
 > Sentry.init(); // don't forget to add your configuration options
 > ```
+>
+> 
+> 
+> 
 
 **Did you change the userData directory?**
 
+
 If you change the `userData` directory used by your app, ensure this change is made before you configure the SDK as this path is used to cache scope and events between application restarts.
+
 
 ```javascript
 
@@ -144,7 +171,9 @@ Sentry.init({ dsn: "YOUR_DSN_HERE" });
 
 ### Using Framework-Specific SDKs
 
+
 If you're using a framework in your renderers, you can combine the Electron SDK with the framework SDK:
+
 
 ```javascript
 
@@ -161,20 +190,23 @@ init(
 );
 ```
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly.
 
 ### Issues
 
+
 **Main process error**
 
 Add an event listener that throws an error in your main process:
+
 
 ```javascript
 
@@ -184,9 +216,11 @@ app.on("ready", () => {
 });
 ```
 
+
 **Renderer process error**
 
 Add a test button in one of your HTML pages:
+
 
 ```html
 <button id="testError">Break the world</button>
@@ -194,7 +228,13 @@ Add a test button in one of your HTML pages:
 <script src="renderer.js"></script>
 ```
 
+
 Then, in your renderer, add the following:
+
+
+  Finally, start your app and trigger two errors that Sentry will capture: one from the
+  main process and one from the renderer.
+
 
 ```javascript
 document.getElementById("testError").addEventListener("click", () => {
@@ -203,12 +243,13 @@ document.getElementById("testError").addEventListener("click", () => {
 ```
 
 
-  Start your app and trigger two errors that Sentry will capture: one from the
-  main process and one from the renderer.
-
-
 ### Tracing
-To test tracing in your renderer, start a trace to measure the time it takes to execute your code:
+
+
+To test tracing in your renderer, start a trace to measure the time it takes to execute your code.
+
+Then, start your app and trigger two errors that Sentry will capture: one from the main process and one from the renderer. It will also start a trace with the defined name.
+
 
 ```javascript
 document.getElementById("testError").addEventListener("click", () => {
@@ -218,12 +259,12 @@ document.getElementById("testError").addEventListener("click", () => {
 });
 ```
 
-Start your app and trigger two errors that Sentry will capture: one from the main process and one from the renderer. It will also start a trace with the defined name.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -262,4 +303,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

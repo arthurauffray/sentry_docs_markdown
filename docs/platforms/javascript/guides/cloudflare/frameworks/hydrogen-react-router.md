@@ -13,7 +13,8 @@ You need:
 - A Sentry [account](https://sentry.io/signup/) and [project](/product/projects/)
 - Your Hydrogen application (v2025.5.0+), you want to host on Shopify Oxygen
 
-## Step 1: Install
+
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -23,7 +24,9 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add the React Router and Cloudflare SDK:
+
 
 ```bash
 npm install @sentry/react-router @sentry/cloudflare --save
@@ -37,11 +40,16 @@ yarn add @sentry/react-router @sentry/cloudflare
 pnpm add @sentry/react-router @sentry/cloudflare
 ```
 
-## Step 2: Configure
+
+## Configure
 
 ### Configure Client-side Sentry
 
-Initialize Sentry in your `entry.client.tsx` file:
+
+Initialize Sentry in your `entry.client.tsx` file.
+
+The `sentryOnError` handler integrates with React Router's [`onError` hook](https://reactrouter.com/how-to/error-reporting) to automatically capture and report client-side errors to Sentry.
+
 
 ```tsx
 
@@ -107,9 +115,12 @@ startTransition(() => {
 });
 ```
 
+
 ### Configure Server-side Sentry
 
+
 First, create an `instrument.server.mjs` file to initialize Sentry on the server:
+
 
 ```js
 
@@ -136,7 +147,9 @@ Sentry.init({
 });
 ```
 
+
 Next, update your `server.ts` file to use the `wrapRequestHandler` method from `@sentry/cloudflare`:
+
 
 ```ts
 
@@ -187,7 +200,9 @@ export default {
 
 ### Enable Distributed Tracing
 
+
 Update your `entry.server.tsx` file to inject trace meta tags:
+
 
 ```tsx
 
@@ -227,11 +242,13 @@ export default Sentry.wrapSentryHandleRequest(handleRequest);
 ```
 
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
+
 
 The stack traces in your Sentry errors probably won't look like your actual code without unminifying them. To fix this, upload your source maps to Sentry.
 
-First, update `vite.config.ts` to include the `sentryReactRouter` plugin, making sure to pass both the Vite and Sentry configurations to it:
+First, update `vite.config.ts` to include the `sentryReactRouter` plugin, making sure to pass both the Vite and Sentry configurations to it.
+
 
 ```ts
 
@@ -257,7 +274,9 @@ export default defineConfig((config) => ({
 }));
 ```
 
-Since the `buildEnd` hook will not be executed for Hydrogen, you need to manually upload source maps using the [Sentry CLI](/cli/) instead:
+
+Since the `buildEnd` hook will not be executed for Hydrogen, you need to manually upload source maps using the [Sentry CLI](/cli/) instead.
+
 
 ```bash
 # Inject debug IDs
@@ -266,13 +285,21 @@ sentry-cli sourcemaps inject /path/to/build/dir
 sentry-cli sourcemaps upload /path/to/build/dir
 ```
 
-## Step 4: Verify Your Setup
+
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-To verify that Sentry captures errors and creates issues in your Sentry project, throw an error in a loader:
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
+
+To verify that Sentry captures errors and creates issues in your Sentry project, throw an error in a loader.
+
+Next, open the `/sentry-test` route in your browser, and you should trigger an error.
+
 
 ```tsx
 
@@ -286,15 +313,13 @@ export default function SentryTestPage() {
 ```
 
 
-  Open the `/sentry-test` route in your browser, and you should trigger an
-  error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
-To test your tracing configuration, update the previous code snippet by starting a trace to measure the time it takes for the execution of your code:
+
+
+To test your tracing configuration, update the previous code snippet by starting a trace to measure the time it takes for the execution of your code.
+
+Open the `/sentry-test` route in your browser. You should start a trace and trigger an error.
+
 
 ```tsx
 
@@ -316,12 +341,12 @@ export default function SentryTestPage() {
 }
 ```
 
-Open the `/sentry-test` route in your browser. You should start a trace and trigger an error.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -361,4 +386,4 @@ Our next recommended steps for you are:
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

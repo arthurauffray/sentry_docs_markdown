@@ -4,7 +4,7 @@ On this page, we get you up and running with Sentry's SDK. If you are using our 
 
 ## Prerequisites
 
-* If you don't have an account and Sentry project established already, please head over to [Sentry](https://sentry.io/signup/), and then return to this page.
+- If you don't have an account and Sentry project established already, please head over to [Sentry](https://sentry.io/signup/), and then return to this page.
 
 ## Install
 
@@ -31,4 +31,5 @@ To view and resolve the recorded error, log into [sentry.io](https://sentry.io) 
 
 ## Next Steps
 
+- Learn how to set up [Source Context](/platforms/go/source-context/) for readable stack traces
 - Explore [practical guides](/guides/) on what to monitor, log, track, and investigate after setup

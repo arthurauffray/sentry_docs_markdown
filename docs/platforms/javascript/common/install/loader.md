@@ -12,7 +12,7 @@ To use the loader, go in the Sentry UI to **Settings > Projects > (select projec
 
 ```html
 <script
-  src="https://js.sentry-cdn.com/___PUBLIC_KEY___.min.js"
+  src="https://___JS_SDK_LOADER_HOST___/___PUBLIC_KEY___.min.js"
   crossorigin="anonymous"
 ></script>
 ```
@@ -56,7 +56,7 @@ Alternatively, you can set the loader to request the full SDK earlier: still as 
 
 ```html
 <script
-  src="https://js.sentry-cdn.com/___PUBLIC_KEY___.min.js"
+  src="https://___JS_SDK_LOADER_HOST___/___PUBLIC_KEY___.min.js"
   crossorigin="anonymous"
   data-lazy="no"
 ></script>
@@ -105,7 +105,7 @@ The loader script always includes a call to `Sentry.init` with a default configu
 </script>
 
 <script
-  src="https://js.sentry-cdn.com/___PUBLIC_KEY___.min.js"
+  src="https://___JS_SDK_LOADER_HOST___/___PUBLIC_KEY___.min.js"
   crossorigin="anonymous"
 ></script>
 ```
@@ -148,7 +148,7 @@ If you want to call any other method when using the Loader, you have to guard it
   };
 </script>
 
-<script src="https://js.sentry-cdn.com/___PUBLIC_KEY___.min.js" crossorigin="anonymous"></script>
+<script src="https://___JS_SDK_LOADER_HOST___/___PUBLIC_KEY___.min.js" crossorigin="anonymous"></script>
 
 <script>
   // Guard against window.Sentry not being available, e.g. due to Ad-blockers
@@ -186,7 +186,7 @@ If this is a critical issue for you, you have two options to ensure that all you
     };
   </script>
 
-  <script src="https://js.sentry-cdn.com/___PUBLIC_KEY___.min.js" crossorigin="anonymous"></script>
+  <script src="https://___JS_SDK_LOADER_HOST___/___PUBLIC_KEY___.min.js" crossorigin="anonymous"></script>
 
   <script>
     Sentry.onLoad(function () {

@@ -1,0 +1,15 @@
+# Foam
+
+
+Learn about Sentry's Foam integration, which reads Issues and suggests pull request fixes.
+
+
+This integration is maintained and supported by Foam.ai. For more details, check out our [Integration Platform documentation](/integrations/integration-platform/).
+
+## Install and Configure
+
+> **Note:** Sentry owner, manager, or admin permissions are required to install this integration.
+
+1. Navigate to **Settings > Integrations > Foam**
+
+2. Follow the interactive [set up guide from Foam](https://foam.ai)

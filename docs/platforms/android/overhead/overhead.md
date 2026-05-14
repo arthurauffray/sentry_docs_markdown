@@ -36,7 +36,7 @@ Note that increasing the max number of breadcrumbs **does not** improve performa
 
 ## Tracing and Performance Monitoring
 
-As stated in our [product docs on the topic](/product/insights/performance-overhead), Tracing adds some overhead, but should have minimal impact on the performance of your application. In typical scenarios, the expected overhead is less than 3% of the app's resource utilization.
+As stated in our [product docs on the topic](/product/dashboards/sentry-dashboards/), Tracing adds some overhead, but should have minimal impact on the performance of your application. In typical scenarios, the expected overhead is less than 3% of the app's resource utilization.
 
 ## Profiling
 

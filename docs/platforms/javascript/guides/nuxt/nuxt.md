@@ -7,15 +7,17 @@ Learn how to set up and configure Sentry in your Nuxt application using the inst
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
+
 
 To install Sentry using the installation wizard, run the following command within your project:
+
+The wizard then guides you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
+
 
 ```bash
 npx @sentry/wizard@latest -i nuxt
 ```
-
-The wizard then guides you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
 
 
 **Want to learn more about these features?**
@@ -32,12 +34,12 @@ This guide assumes that you enable all features and allow the wizard to create a
   - If it couldn't create a page, the wizard adds an example component instead
 
 
-## Step 2: Avoid Ad Blockers With Tunneling (Optional)
+## Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 3: Verify Your Setup
+## Verify Your Setup
 
 If you haven't tested your Sentry configuration yet, let's do it now. You can confirm that Sentry is working properly and sending data to your Sentry project by using the example page created by the installation wizard.
 
@@ -60,23 +62,29 @@ We **recommend testing in production mode** as it most closely resembles your de
 
 ### Run in Production Mode (Recommended)
 
+
 After building with `nuxi build`, run your project and make sure to load Sentry on the server side by explicitly adding it via `--import` (read more about this flag in [Installation Methods](/platforms/javascript/guides/nuxt/install)).
+
 
 ```
 # Start your app after building your project with `nuxi build`
 node --import ./.output/server/sentry.server.config.mjs .output/server/index.mjs
 ```
 
+
 ### Run in Development Mode
+
 
 The server config file is generated in the `.nuxt` directory the first time you run `nuxt dev`. If you delete your `.nuxt` directory, you'll need to run `nuxt dev` once without the `NODE_OPTIONS` variable to regenerate it.
 
 If you only want to use Sentry on the client-side or only need basic error monitoring on the server side, you can omit the `--import` flag when running your application.
 
+
 ```
 # Run the dev server with the --import flag after running `nuxt dev` once (without the flag)
 NODE_OPTIONS='--import ./.nuxt/dev/sentry.server.config.mjs' nuxt dev
 ```
+
 
 After building and running your project:
 
@@ -112,4 +120,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - If you encountered issues with our installation wizard, try [setting up Sentry manually](/platforms/javascript/guides/nuxt/manual-setup/)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

@@ -7,11 +7,11 @@ Learn how to manually set up Sentry in your Vue app and capture your first error
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
-### Install the Sentry SDK
 
 Run the command for your preferred package manager to add the Sentry SDK to your application:
+
 
 ```bash
 npm install @sentry/vue --save
@@ -25,7 +25,8 @@ yarn add @sentry/vue
 pnpm add @sentry/vue
 ```
 
-## Step 2: Configure
+
+## Configure
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -33,7 +34,10 @@ Choose the features you want to configure, and this guide will show you how:
 **Want to learn more about these features?**
 
 
-To initialize Sentry in your Vue application, add the following code snippet to your `main.js`:
+To initialize Sentry in your Vue application, add the following code snippet to your `main.js`.
+
+> **Note:** If you're creating more than one Vue 3 app within your application, check out how to initialize the SDK for [multiple apps](./features/multiple-apps).
+
 
 ```javascript {filename:main.js} {3, 12-41}
 
@@ -161,12 +165,13 @@ new Vue({
 }).$mount("#app");
 ```
 
-> **Note:** If you're creating more than one Vue 3 app within your application, check out how to initialize the SDK for [multiple apps](./features/multiple-apps).
 
 ### Configuration for Late-Defined Vue Apps
 
+
 If your Vue application is not defined from the start, you can add error monitoring for Vue-specific errors later on.
 To manually add the integration for late-defined Vue applications, update your `main.js` file:
+
 
 ```javascript
 
@@ -185,9 +190,14 @@ const app = createApp({
 Sentry.addIntegration(Sentry.vueIntegration({ app }));
 ```
 
+
 ### Configuration for Pinia
 
-To capture Pinia state data, use `Sentry.createSentryPiniaPlugin()` and add it to your Pinia store instance:
+
+To capture Pinia state data, use `Sentry.createSentryPiniaPlugin()` and add it to your Pinia store instance.
+
+Learn more about the [Pinia Plugin](./features/pinia) and its options.
+
 
 ```javascript
 
@@ -197,25 +207,33 @@ const pinia = createPinia();
 pinia.use(createSentryPiniaPlugin());
 ```
 
-Learn more about the [Pinia Plugin](./features/pinia) and its options.
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Avoid Ad Blockers With Tunneling (Optional)
+### Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 5: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-To verify that Sentry is capturing errors and creating issues in your Sentry project, add the following test button to one of your pages, which will trigger an error that Sentry will capture when you click it:
+
+To verify that Sentry is capturing errors and creating issues in your Sentry project, add the following test button to one of your pages, which will trigger an error that Sentry will capture when you click it.
+
+
+  Then, open the page in a browser and click the button to trigger a frontend
+  error.
+
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```javascript
 // ...
@@ -233,15 +251,13 @@ export default {
 ```
 
 
-  Open the page in a browser and click the button to trigger a frontend error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
 
-To test your tracing configuration, update the previous code snippet to start a performance trace to measure the time it takes for your code to execute:
+
+To test your tracing configuration, update the previous code snippet to start a performance trace to measure the time it takes for your code to execute.
+
+Then, open the page in a browser and click the button to trigger a frontend error and performance trace.
+
 
 ```javascript
 // ...
@@ -264,12 +280,12 @@ export default {
 
 ```
 
-Open the page in a browser and click the button to trigger a frontend error and performance trace.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -308,4 +324,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

@@ -8,7 +8,7 @@ By the end of this guide you'll be able to create and customize Sentry alerts an
 
 ## 1. Alerting Strategy
 
-After [integrating with Slack](https://sentry-docs-git-ob-alerts.sentry.dev/organization/integrations/notification-incidents/slack/) and adding your members and teams, it's time to create [Sentry alerts](/product/alerts/best-practices/) to ensure real-time issue detection, enabling faster debugging and reducing downtime. Configuring alerts using specific thresholds or conditions helps prioritize problems, improving system reliability and incident response time.
+After [integrating with Slack](/integrations/notification-incidents/slack/) and adding your members and teams, it's time to create [Sentry alerts](/product/monitors-and-alerts/alerts/#alerts-best-practices) to ensure real-time issue detection, enabling faster debugging and reducing downtime. Configuring alerts using specific thresholds or conditions helps prioritize problems, improving system reliability and incident response time.
 
 ### Alert Recommendations
 
@@ -24,7 +24,7 @@ After [integrating with Slack](https://sentry-docs-git-ob-alerts.sentry.dev/orga
 - **Anomaly Detection** - Sentry can simplify your alerting needs by automatically detecting anomalies and proactively alerting you.
 
 
-You can also create metric alerts for all you custom-instrumented transactions/spans based on key performance indicators such as [throughput](/product/alerts/alert-types/#performance).
+You can also create metric monitors for all your custom-instrumented transactions/spans based on key performance indicators such as throughput.
 
 
 ## 2. Sentry Dashboards and Discover

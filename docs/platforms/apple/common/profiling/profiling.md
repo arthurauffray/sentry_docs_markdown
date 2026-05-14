@@ -43,7 +43,7 @@ See the subsections below to learn about the various ways the profiler can be st
 
 ### Manual Lifecycle
 
-By default, the profiler can only be started and stopped manually with calls to `SentrySDK.startProfiler` and `SentrySDK.stopProfiler`. All code that executes on all threads in between those calls will be recorded. The snippets above demonstrate configuring manual profiling mode.
+By default, the profiler can only be started and stopped manually with calls to `SentrySDK.startProfiler()` and `SentrySDK.stopProfiler()`. All code that executes on all threads in between those calls will be recorded. The snippets above demonstrate configuring manual profiling mode.
 
 For example, if you wanted to profile everything that happens after starting a network request, and then update a table view with the contents of the response, you could do it like this (assuming you've already started the Sentry SDK with the options shown above):
 
@@ -109,13 +109,39 @@ Check out the [tracing setup documentation](/tracing/) for more detailed informa
 
 ### App Starts
 
-If configured with manual lifecycle, a profile starts on the next app launch, and continues until you call `SentrySDK.stopProfiler`.
+To profile your app's launch, set `profileAppStarts` to `true`:
 
-If configured with trace lifecycle, app start profiles are attached to a special performance transaction operation called `app.launch` and displayed in the product as `launch`. It is stopped either when `SentrySDK.startWithOptions` is called, or, if [Time to Initial Display (TTID)](/tracing/instrumentation/automatic-instrumentation/#time-to-initial-display)/[Time to Full Display (TTFD)](/tracing/instrumentation/automatic-instrumentation/#time-to-full-display) tracking is enabled, when the SDK determines that TTID/TTFD has been reached.
+```swift
+import Sentry
 
-> **Note:** The SDK must have been started with a call to `SentrySDK.startWithOptions` in order to stop a running launch profiler. If a launch profile is started but the SDK is not, the profiler will run for the duration of the user session. Ensure proper configuration if you selectively start the Sentry SDK along with launch profiling, so that you never set a launch profile to start on a launch where you might decide not to start the Sentry SDK.
+SentrySDK.start { options in
+    options.dsn = "YOUR_DSN_HERE"
+    options.configureProfiling = {
+        $0.sessionSampleRate = 1
+        $0.profileAppStarts = true
+    }
+}
+```
 
-> **Note:** Every time `SentrySDK.startWithOptions` is called with app start profiling configured, a separate sample decision is generated with `sessionSampleRate` and stored until the next app launch (as well as `tracesSampleRate` if trace profile lifecycle is configured). The same sample decision will apply for the remainder of the profile session following that subsequent launch.
+```objc
+@import Sentry;
+
+[SentrySDK startWithConfigureOptions:^(SentryOptions *options) {
+    options.dsn = @"YOUR_DSN_HERE";
+    options.configureProfiling = ^(SentryProfileOptions *profiling) {
+        profiling.sessionSampleRate = 1.f;
+        profiling.profileAppStarts = YES;
+    };
+}];
+```
+
+If configured with manual lifecycle, a profile starts on the next app launch, and continues until you call `SentrySDK.stopProfiler()`.
+
+If configured with trace lifecycle, app start profiles are attached to a special performance transaction operation called `app.launch` and displayed in the product as `launch`. It is stopped either when the SDK is started, or, if [Time to Initial Display (TTID)](/tracing/instrumentation/automatic-instrumentation/#time-to-initial-display)/[Time to Full Display (TTFD)](/tracing/instrumentation/automatic-instrumentation/#time-to-full-display) tracking is enabled, when the SDK determines that TTID/TTFD has been reached.
+
+> **Note:** The SDK must have been started in order to stop a running launch profiler. If a launch profile is started but the SDK is not, the profiler will run for the duration of the user session. Ensure proper configuration if you selectively start the Sentry SDK along with launch profiling, so that you never set a launch profile to start on a launch where you might decide not to start the Sentry SDK.
+
+> **Note:** Every time the SDK is started with app start profiling configured, a separate sample decision is generated with `sessionSampleRate` and stored until the next app launch (as well as `tracesSampleRate` if trace profile lifecycle is configured). The same sample decision will apply for the remainder of the profile session following that subsequent launch.
 
 ## Transaction-based Profiling (removed in 9.0.0)
 

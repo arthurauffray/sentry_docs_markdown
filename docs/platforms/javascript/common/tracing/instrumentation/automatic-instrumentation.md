@@ -97,7 +97,7 @@ Exclude requests from tracing, such as health checks or analytics pings:
 ### Interaction to Next Paint (INP)
 
 
-Automatically captures [INP](/product/insights/web-vitals/web-vitals-concepts/#interaction-to-next-paint-inp) events to measure responsiveness. Results appear in the [Web Vitals](/product/insights/web-vitals/) module.
+Automatically captures [INP](/product/dashboards/sentry-dashboards/frontend/web-vitals/web-vitals-concepts/#interaction-to-next-paint-inp) events to measure responsiveness. Results appear in the [Web Vitals](/product/dashboards/sentry-dashboards/frontend/web-vitals/) module.
 
 Default: `true` in SDK 8.x+, `false` in 7.x.
 

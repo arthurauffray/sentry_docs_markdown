@@ -8,7 +8,7 @@ Learn how to manually set up Sentry in your Remix app and capture your first err
 >   installer](/platforms/javascript/guides/remix).
 
 
-## Step 1: Install
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -17,6 +17,7 @@ Choose the features you want to configure, and this guide will show you how:
 
 
 ### Install the Sentry SDK
+
 
 Run the command for your preferred package manager to add the Sentry SDK to your application:
 

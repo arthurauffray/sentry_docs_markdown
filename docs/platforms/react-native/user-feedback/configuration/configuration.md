@@ -1,62 +1,54 @@
 # Configuration
 
 
-Learn about the User Feedback Widget configuration options.
+Learn about the User Feedback Form configuration options.
 
 
-The User Feedback Widget offers many customization options, and if the available options are insufficient, you can [use your own UI](/platforms/react-native/user-feedback/#user-feedback-api).
+The User Feedback Form offers many customization options, and if the available options are insufficient, you can [use your own UI](/platforms/react-native/user-feedback/#user-feedback-api).
 
-<!-- Image: An image showing the main customization options for the User Feedback Widget -->
-To collect user feedback from inside your application, use the `showFeedbackButton`/`hideFeedbackButton` to show/hide a button that triggers the Feedback Widget or the `showFeedbackWidget` method to present the widget directly.
-
-```JavaScript
-
-Sentry.wrap(RootComponent);
-
-Sentry.showFeedbackWidget();
-```
+<!-- Image: An image showing the main customization options for the User Feedback Form -->
+To collect user feedback from inside your application, use the `showFeedbackForm` method to present the form.
 
 ```JavaScript
 
 Sentry.wrap(RootComponent);
 
-Sentry.showFeedbackButton();
-Sentry.hideFeedbackButton();
+Sentry.showFeedbackForm();
 ```
 
 Note that [the root application component must be wrapped with `Sentry.wrap`](/platforms/react-native/#wrap-your-app) for this to work.
 
 ## General
 
-The following options can be configured for the integration in `feedbackIntegration({})` or passed in the `FeedbackWidget` component props:
+The following options can be configured for the integration in `feedbackIntegration({})` or passed in the `FeedbackForm` component props:
 
 
 | Key                    | Type                     | Default                               | Description                                                                                                                |
 | ---------------------- | ------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `showBranding`         | `boolean`                | `true`                                | Displays the Sentry logo.                                                                                                  |
-| `showName`             | `boolean`                | `true`                                | Displays the name field on the feedback widget.                                                                            |
-| `showEmail`            | `boolean`                | `true`                                | Displays the email field on the feedback widget.                                                                           |
-| `enableShakeToReport`  | `boolean`                | `false`                               | Opens the Feedback Widget when the user shakes the device.                                                                 |
+| `showName`             | `boolean`                | `true`                                | Displays the name field on the feedback form.                                                                              |
+| `showEmail`            | `boolean`                | `true`                                | Displays the email field on the feedback form.                                                                             |
+| `enableShakeToReport`  | `boolean`                | `false`                               | Opens the Feedback Form when the user shakes the device.                                                                   |
 | `enableScreenshot`     | `boolean`                | `false`                               | Allows the user to send a screenshot attachment with their feedback.                                                       |
 | `enableTakeScreenshot` | `boolean`                | `false`                               | Determines whether the "Take Screenshot" button is displayed.                                                            |
-| `isNameRequired`       | `boolean`                | `false`                               | Requires the name field on the feedback widget to be filled in.                                                            |
-| `isEmailRequired`      | `boolean`                | `false`                               | Requires the email field on the feedback widget to be filled in.                                                           |
+| `isNameRequired`       | `boolean`                | `false`                               | Requires the name field on the feedback form to be filled in.                                                              |
+| `isEmailRequired`      | `boolean`                | `false`                               | Requires the email field on the feedback form to be filled in.                                                             |
 | `shouldValidateEmail`  | `boolean`                | `true`                                | If set the email is validated with the following regular expression `"/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/"` |
 | `useSentryUser`        | `Record<string, string>` | `{ email: 'email', name: 'username'}` | Sets the default values for the `email` and `name` fields.                                                                 |
 
 
 ## Text Customization
 
-All the text that you see in the Feedback widget can be customized.
+All the text that you see in the Feedback Form can be customized.
 
-The following options can be configured for the integration in `feedbackIntegration({})` or passed in the `FeedbackWidget` component props:
+The following options can be configured for the integration in `feedbackIntegration({})` or passed in the `FeedbackForm` component props:
 
 | Key                            | Default                                                 | Description                                                         |
 | ------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------- |
-| `formTitle`                    | `"Report a Bug"`                                        | The title at the top of the feedback widget.                        |
-| `submitButtonLabel`            | `"Send Bug Report"`                                     | The label of the submit button used in the feedback widget.         |
-| `cancelButtonLabel`            | `"Cancel"`                                              | The label of cancel buttons used in the feedback widget.            |
-| `addScreenshotButtonLabel`     | `"Add a screenshot"`                                    | The label of the button to add a screenshot to the widget.          |
+| `formTitle`                    | `"Report a Bug"`                                        | The title at the top of the feedback form.                          |
+| `submitButtonLabel`            | `"Send Bug Report"`                                     | The label of the submit button used in the feedback form.           |
+| `cancelButtonLabel`            | `"Cancel"`                                              | The label of cancel buttons used in the feedback form.              |
+| `addScreenshotButtonLabel`     | `"Add a screenshot"`                                    | The label of the button to add a screenshot to the form.            |
 | `removeScreenshotButtonLabel`  | `"Remove screenshot"`                                   | The label of the button to remove the screenshot.                   |
 | `captureScreenshotButtonLabel` | `"Take a screenshot"`                                   | The label for the button that triggers the capture screenshot flow. |
 | `nameLabel`                    | `"Name"`                                                | The label of the name input field.                                  |
@@ -84,7 +76,7 @@ feedbackIntegration({
 
 ## Style Customization
 
-You can customize placement of the feedback components on the widget, as well as the fonts and colors.
+You can customize placement of the feedback components on the form, as well as the fonts and colors.
 
 The example below shows how to customize the submit button background color and border radius with the `feedbackIntegration`.
 
@@ -99,10 +91,10 @@ Sentry.feedbackIntegration({
     },
 });
 
-Sentry.showFeedbackWidget();
+Sentry.showFeedbackForm();
 ```
 
-The same can be achieved by passing the `styles` prop to the `FeedbackWidget` component:
+The same can be achieved by passing the `styles` prop to the `FeedbackForm` component:
 
 ```javascript
 
@@ -113,7 +105,7 @@ The following styles are available for customisation.
 
 | Style                 | Type         | Description                                     |
 | --------------------- | ------------ | ----------------------------------------------- |
-| `container`           | `ViewStyle`  | The widget container style.                     |
+| `container`           | `ViewStyle`  | The form container style.                       |
 | `title`               | `TextStyle`  | The title text style.                           |
 | `label`               | `TextStyle`  | The label text style (name, email).             |
 | `input`               | `TextStyle`  | The input field text style (name, email).       |
@@ -128,57 +120,17 @@ The following styles are available for customisation.
 | `screenshotThumbnail` | `ImageStyle` | The screenshot thumbnail image style.           |
 | `titleContainer`      | `ViewStyle`  | The title container style.                      |
 
-## Feedback Button Customization
-
-You can customize placement of the feedback button, as well as the fonts and colors.
-
-The example below shows how to customize the bottom margin with the `feedbackIntegration`.
-
-```javascript
-
-Sentry.init({
-  integrations: [
-    Sentry.feedbackIntegration({
-      buttonOptions: {
-        styles: {
-          triggerButton: {
-            marginBottom: 75,
-          },
-        },
-      },
-    }),
-  ],
-});
-
-Sentry.showFeedbackButton();
-```
-
-You can customize the button text with the following options.
-
-| Key                | Default          | Description                                                          |
-| ------------------ | ---------------- | -------------------------------------------------------------------- |
-| `triggerLabel`     | `"Report a Bug"` | The label for the Feedback widget button that opens the dialog.      |
-| `triggerAriaLabel` | -                | The aria label for the Feedback widget button that opens the dialog. |
-
-The following styles are available for customisation.
-
-| Style           | Type         | Description                       |
-| --------------- | ------------ | --------------------------------- |
-| `triggerButton` | `ViewStyle`  | The feedback widget button style. |
-| `triggerText`   | `TextStyle`  | The feedback widget text style.   |
-| `triggerIcon`   | `ImageStyle` | The feedback widget icon style.   |
-
 ## Event Callbacks
 
-The following callbacks can be configured for the integration in `feedbackIntegration({})` or passed in the `FeedbackWidget` component props:
+The following callbacks can be configured for the integration in `feedbackIntegration({})` or passed in the `FeedbackForm` component props:
 
 | Callback          | Parameters                                                 | Default behavior        | Description                                                                                                   |
 | ----------------- | ---------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `onFormOpen`      |                                                            |                         | Callback when widget is opened.                                                                               |
-| `onFormClose`     |                                                            | The widget is unmounted.| Callback when widget is closed and not submitted.                                                             |
+| `onFormOpen`      |                                                            |                         | Callback when form is opened.                                                                                 |
+| `onFormClose`     |                                                            | The form is unmounted.  | Callback when form is closed and not submitted.                                                               |
 | `onSubmitSuccess` | `data: FeedbackFormData`                                   |                         | Callback when feedback is successfully submitted.                                                             |
 | `onSubmitError`   | `error: Error`                                             |                         | Callback when feedback is unsuccessfully submitted.                                                           |
-| `onFormSubmitted` |                                                            | The widget is unmounted.| Callback when the feedback widget is submitted successfully, and the SuccessMessage is complete, or dismissed.|
+| `onFormSubmitted` |                                                            | The form is unmounted.  | Callback when the feedback form is submitted successfully, and the SuccessMessage is complete, or dismissed.  |
 | `onAddScreenshot` | `addScreenshot: (uri: string) => void`                     |                         | Callback when a screenshot is added.                                                                          |
 
 ## Screenshots
@@ -215,7 +167,7 @@ Sentry.init({
 });
 ```
 
-The `imagePicker` integration is used when launching the feedback widget with the `showFeedbackWidget` or the `FeedbackButton`. In order to use it with a custom `FeedbackWidget` component, you need to pass the `imagePicker` prop to the component as shown below:
+The `imagePicker` integration is used when launching the feedback form with `showFeedbackForm`. In order to use it with a custom `FeedbackForm` component, you need to pass the `imagePicker` prop to the component as shown below:
 
 ```javascript
 
@@ -246,13 +198,14 @@ Sentry.feedbackIntegration({
 
 ### Screenshot Button
 
-You can show a button that allows the user to take a screenshot in the Feedback Widget. The button is shown when `enableTakeScreenshot` is set to `true` in the `feedbackIntegration` method like in the example below.
+You can show a button that allows the user to take a screenshot in the Feedback Form. The button is shown when `enableTakeScreenshot` is set to `true` in the `feedbackIntegration` method like in the example below.
 
 ```javascript
 
 Sentry.init({
   integrations: [
     Sentry.feedbackIntegration({
+      enableTakeScreenshot: true,
       screenshotButtonOptions: {
         triggerLabel: 'Take Screenshot',
         styles: {
@@ -264,11 +217,9 @@ Sentry.init({
     }),
   ],
 });
-
-Sentry.showFeedbackButton();
 ```
 
-You can customize the Feedback Widget screenshot button text with the following options.
+You can customize the Feedback Form screenshot button text with the following options.
 
 | Key                | Default             | Description                               |
 | ------------------ | ------------------- | ----------------------------------------- |
@@ -287,7 +238,7 @@ The capture screenshot button can be customized too. The following styles are av
 
 ## Theming
 
-You can also customize the Feedback Widget colors to match your app's theme. The example below shows how to customize the widget background and foreground for the light and dark system themes with the `feedbackIntegration`.
+You can also customize the Feedback Form colors to match your app's theme. The example below shows how to customize the form background and foreground for the light and dark system themes with the `feedbackIntegration`.
 
 ```javascript
 
@@ -313,8 +264,8 @@ The available theme options are:
 | Key           | Type                        | Default    | Description                                              |
 | ------------- | ----------------------------| ---------- | -------------------------------------------------------- |
 | `colorScheme` | `"system", "light", "dark"` | `"system"` | The color theme. "system" will use your OS color scheme. |
-| `themeLight`  | Feedback Widget Theme       | -          | The light color scheme.                                  |
-| `themeDark`   | Feedback Widget Theme       | -          | The dark color scheme.                                   |
+| `themeLight`  | Feedback Form Theme         | -          | The light color scheme.                                  |
+| `themeDark`   | Feedback Form Theme         | -          | The dark color scheme.                                   |
 
 For each theme you can set the following colors:
 

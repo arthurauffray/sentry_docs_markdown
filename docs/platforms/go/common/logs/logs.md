@@ -35,6 +35,11 @@ If the `Debug` init option is set to true, calls to the `sentry.Logger` will als
 In order to properly attach the correct trace with each log entry, a `context.Context` is required.
 If you're using logs combined with tracing, you should pass the correct context to properly attach each trace with the appropriate logs.
 
+## Best Practices
+
+<!-- Platform-specific content: logs/best-practices -->
+
+
 ## Default Attributes
 
 <!-- Platform-specific content: logs/default-attributes -->

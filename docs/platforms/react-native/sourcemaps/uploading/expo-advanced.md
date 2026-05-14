@@ -209,14 +209,14 @@ SENTRY_AUTH_TOKEN=___ORG_AUTH_TOKEN___
 Upload the bundle and source maps to Sentry:
 
 ```bash
-npx sentry-cli sourcemaps upload \
+npx @sentry/cli sourcemaps upload \
   --debug-id-reference \
   --strip-prefix /path/to/project/root \
   index.android.bundle index.android.bundle.map
 ```
 
 ```bash
-npx sentry-cli sourcemaps upload \
+npx @sentry/cli sourcemaps upload \
   --debug-id-reference \
   --strip-prefix /path/to/project/root \
   main.jsbundle main.jsbundle.map
@@ -273,13 +273,13 @@ SENTRY_AUTH_TOKEN=___ORG_AUTH_TOKEN___
 Upload the bundle and source map to Sentry:
 
 ```bash
-npx sentry-cli sourcemaps upload \
+npx @sentry/cli sourcemaps upload \
   --strip-prefix /path/to/project/root \
   index.android.bundle index.android.bundle.map
 ```
 
 ```bash
-npx sentry-cli sourcemaps upload \
+npx @sentry/cli sourcemaps upload \
   --strip-prefix /path/to/project/root \
   main.jsbundle main.jsbundle.map
 ```

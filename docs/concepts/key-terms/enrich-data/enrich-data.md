@@ -42,7 +42,7 @@ These can all come in handy in both issue and metric alerts. For instance:
 
    <!-- Image: Metric alert configuration for the example rule -->
 
-Learn more in [Alerts](/product/alerts/).
+Learn more in [Alerts](/product/monitors-and-alerts/alerts/).
 
 ### Filter, Search, and Order Issues
 

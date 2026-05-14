@@ -4,7 +4,7 @@
 Learn how to add Sentry instrumentation for Cloudflare Durable Objects.
 
 
-_(Available in version [9.16.0](https://github.com/getsentry/sentry-javascript/releases/tag/9.16.0) and above)_
+_Available since version 9.16.0._
 
 You can use the `instrumentDurableObjectWithSentry` method to instrument [Cloudflare Durable Objects](https://developers.cloudflare.com/durable-objects/).
 
@@ -23,3 +23,7 @@ export const MyDurableObject = Sentry.instrumentDurableObjectWithSentry(
   MyDurableObjectBase
 );
 ```
+
+## RPC Trace Propagation
+
+To enable distributed tracing across RPC calls to your Durable Objects, see [Distributed Tracing](/tracing/distributed-tracing).

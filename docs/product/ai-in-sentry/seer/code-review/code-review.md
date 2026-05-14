@@ -12,7 +12,7 @@ Get error predictions and code reviews for better code and coverage.
 
 Set up Code Review in your GitHub organization or on specific repositories:
 
-1. Connect to GitHub through the [Sentry GitHub integration](/organization/integrations/source-code-mgmt/github/). You can follow the steps in [Seer settings](https://sentry.io/orgredirect/organizations/:orgslug/settings/seer/) to get started. **Note:** Seer can only be integrated with the cloud version of GitHub.
+1. Connect to GitHub through the [Sentry GitHub integration](/integrations/source-code-mgmt/github/). You can follow the steps in [Seer settings](https://sentry.io/orgredirect/organizations/:orgslug/settings/seer/) to get started. **Note:** Seer can only be integrated with the cloud version of GitHub.
 
 2. Select which repositories you want to connect to Sentry, go to [Seer SCM Settings](https://sentry.io/orgredirect/organizations/:orgslug/settings/seer/scm/) to make sure your repositories are connected.
 
@@ -20,7 +20,7 @@ Set up Code Review in your GitHub organization or on specific repositories:
 
 **Note:** Enabling Code Review for one a repository starts *active contributor pricing*. Learn more about [Seer pricing](/pricing/#seer-pricing).
 
-> **Note:** Currently Seer only supports the [GitHub integration](/organization/integrations/source-code-mgmt/github/).
+> **Note:** Currently Seer only supports the [GitHub integration](/integrations/source-code-mgmt/github/).
 
 ### GitHub Permissions
 
@@ -89,7 +89,7 @@ Error Prediction is automatically triggered by the following GitHub pull_request
 
   The status check shows as neutral if there's a temporary service issue or the review timed out. We use neutral status (rather than error) so users don't assume there's something wrong with their code when the issue is on our end. The status check does not fail based on code quality issues found during review - those appear as review comments on your PR.
   
-  If you don't see a status check at all, ensure that your GitHub integration has the required [Checks permission](/organization/integrations/source-code-mgmt/github/#github-permissions), and that [Code Review is enabled](https://sentry.io/orgredirect/organizations/:orgslug/settings/seer/repos/) for that repo.
+  If you don't see a status check at all, ensure that your GitHub integration has the required [Checks permission](/integrations/source-code-mgmt/github/#github-permissions), and that [Code Review is enabled](https://sentry.io/orgredirect/organizations/:orgslug/settings/seer/repos/) for that repo.
 
 - **Can I disable status checks while keeping AI Code Review comments?**
 

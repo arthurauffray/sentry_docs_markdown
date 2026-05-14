@@ -72,6 +72,10 @@ public static MauiApp CreateMauiApp()
             options.TracesSampleRate = 1.0;
             // 
 
+            // If your app doesn't have sensitive data, you can get screenshots on error events automatically
+            // https://docs.sentry.io/platforms/dotnet/guides/maui/configuration/options/#AttachScreenshot
+            options.AttachScreenshot = true;
+
             // Other Sentry options can be set here.
         })
 
@@ -84,6 +88,11 @@ public static MauiApp CreateMauiApp()
 ### Options
 
 As previously mentioned, this package is a wrapper around [Sentry.Extensions.Logging](/platforms/dotnet/guides/extensions-logging/) and [Sentry](/platforms/dotnet/). Please refer to the documentation of these packages to get the options that are defined at those levels.
+
+When targeting Android or Apple platforms, the embedded native SDKs can be configured via `options.Native`. See the platform-specific native options reference:
+
+- [Android Native Options](/platforms/dotnet/guides/android/configuration/native-options/)
+- [Apple Native Options](/platforms/dotnet/guides/apple/configuration/native-options/)
 
 Below, the options that are specific to `Sentry.Maui` will be described.
 

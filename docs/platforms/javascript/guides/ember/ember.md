@@ -7,16 +7,18 @@ Learn how to set up Sentry in your Ember application and capture your first erro
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add the Sentry SDK to your application:
+
 
 <!-- Platform-specific content: getting-started-install -->
 
 
-## Step 2: Configure
+## Configure
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -26,7 +28,9 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Initialize the SDK
 
+
 Configuration should happen as early as possible in your application's lifecycle. Add the following to your `app/app.js` file:
+
 
 ```javascript
 
@@ -81,23 +85,28 @@ export default class App extends Application {
 }
 ```
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Avoid Ad Blockers With Tunneling (Optional)
+### Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 5: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your templates, which will trigger an error that Sentry will capture when you click it:
+
+To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your templates, which will trigger an error that Sentry will capture when you click it.
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```handlebars
 {{! rest of your page }}
@@ -106,7 +115,12 @@ To verify that Sentry captures errors and creates issues in your Sentry project,
 </button>
 ```
 
-Next, add the corresponding action to your controller or component:
+
+Next, add the corresponding action to your controller or component.
+
+
+  Open the page in a browser and click the button to trigger a frontend error.
+
 
 ```javascript
 
@@ -120,14 +134,12 @@ export default class ApplicationController extends Controller {
 ```
 
 
-  Open the page in a browser and click the button to trigger a frontend error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
-To test your tracing configuration, update the previous code snippet to start a trace to measure the time it takes to execute your code:
+
+
+To test your tracing configuration, update the previous code snippet to start a trace to measure the time it takes to execute your code.
+Then, open the page in a browser and click the button to trigger a frontend error and a trace.
+
 
 ```javascript {3,8-12}
 
@@ -144,12 +156,12 @@ export default class ApplicationController extends Controller {
 }
 ```
 
-Open the page in a browser and click the button to trigger a frontend error and a trace.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -188,4 +200,4 @@ Our next recommended steps for you are:
 
 
 - Find various topics in [Troubleshooting](/platforms/javascript/guides/ember/troubleshooting/)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

@@ -46,6 +46,9 @@ Whether Crashpad should delay application shutdown until the upload of the crash
 Controls whether the SDK should propagate the W3C `traceparent` HTTP header alongside the `sentry-trace` header for [distributed tracing](https://docs.sentry.io/platforms/native/tracing/trace-propagation/custom-instrumentation/).
 
 
+Set this boolean to `false` to disable client reports. Client reports are a protocol feature that allows clients to send status information about themselves to Sentry. They’re currently used mainly to report outcomes for events that were never sent.
+
+
 ## Hooks
 
 These options can be used to hook the SDK in various ways to customize the reporting of events.

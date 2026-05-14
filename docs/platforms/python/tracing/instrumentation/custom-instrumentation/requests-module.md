@@ -4,7 +4,7 @@
 Learn how to manually instrument your code to use Sentry's Requests module.
 
 
-As a prerequisite to setting up [Requests](/product/insights/requests/), you’ll need to first [set up tracing](/tracing/). Once this is done, the Python SDK will automatically instrument outgoing HTTP requests made via `HTTPConnection` and show the data in the [requests-monitoring dashboard](https://sentry.io/orgredirect/organizations/:orgslug/insights/backend/http/). If that doesn't fit your use case, you can set up using custom instrumentation described below.
+As a prerequisite to setting up [Requests](/product/dashboards/sentry-dashboards/outbound-api-requests/), you’ll need to first [set up tracing](/tracing/). Once this is done, the Python SDK will automatically instrument outgoing HTTP requests made via `HTTPConnection` and show the data in the [requests-monitoring dashboard](https://sentry.io/orgredirect/organizations/:orgslug/dashboards/). If that doesn't fit your use case, you can set up using custom instrumentation described below.
 
 ## Custom Instrumentation
 

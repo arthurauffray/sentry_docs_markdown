@@ -4,7 +4,7 @@
 Learn how to get even more insights into Android app performance
 
 
-Performance V2 contains a set of features that enrich performance instrumentation. It tightly integrates with the [Mobile Vitals](/product/insights/mobile/mobile-vitals/) Insights module, enabling [App Start](/tracing/instrumentation/perf-v2/#app-start) and [Frames Delay](/tracing/instrumentation/perf-v2/#frames-delay) reporting.
+Performance V2 contains a set of features that enrich performance instrumentation. It tightly integrates with the [Mobile Vitals](/product/dashboards/sentry-dashboards/mobile/mobile-vitals/) dashboard module, enabling [App Start](/tracing/instrumentation/perf-v2/#app-start) and [Frames Delay](/tracing/instrumentation/perf-v2/#frames-delay) reporting.
 
 Since version 8 of the SDK, Performance V2 is generally available and enabled by default. In versions `7.4.0..<8.0.0`, this feature is available as _experimental_ and you need to opt in to use it:
 

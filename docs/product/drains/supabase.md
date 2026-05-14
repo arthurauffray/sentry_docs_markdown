@@ -6,7 +6,7 @@ Learn how to set up Supabase Log Drains to forward logs to Sentry.
 
 The [Sentry Supabase Log drain](https://supabase.com/docs/guides/telemetry/log-drains#sentry) will forward all logs from your Supabase stack to Sentry.
 
-> **Warning:** Supabase Log Drains are only available on the Supabase Team and Enterprise Plans
+> **Warning:** Supabase Log Drains are only available on the Supabase Pro, Team, and Enterprise Plans
 
 ## Prerequisites
 

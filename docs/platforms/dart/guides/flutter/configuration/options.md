@@ -216,7 +216,7 @@ This provides improved stack traces and richer crash context compared to the sta
 Set this boolean to `true` to automatically attach all threads to all logged events on Android.
 
 
-Set this boolean to `false` to disable auto [tracing](/product/insights/overview/) tracking.
+Set this boolean to `false` to disable auto [tracing](/product/dashboards/sentry-dashboards/) tracking.
 
 
 > **Note:** Available since version 8.0.0 of Sentry Apple SDK. It was named

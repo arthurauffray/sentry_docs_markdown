@@ -4,8 +4,6 @@
 Learn how to export Mastra AI tracing to Sentry.
 
 
-> **Note:** This is a server-side exporter for Mastra AI tracing that uses the Node.js Sentry SDK. It requires Node.js or compatible runtimes. Requires `@mastra/sentry@beta` package.
-
 [Mastra](https://mastra.ai/) is a framework for building AI-powered applications and agents with a modern TypeScript stack. The Mastra Sentry Exporter sends tracing data to Sentry using OpenTelemetry semantic conventions, providing insights into model performance, token usage, and tool executions.
 
 ## Installation
@@ -13,40 +11,60 @@ Learn how to export Mastra AI tracing to Sentry.
 Install the Mastra Sentry exporter package:
 
 ```bash
-npm install @mastra/sentry@beta
+npm install @mastra/sentry@latest
 ```
 
 ```bash
-yarn add @mastra/sentry@beta
+yarn add @mastra/sentry@latest
 ```
 
 ```bash
-pnpm add @mastra/sentry@beta
+pnpm add @mastra/sentry@latest
 ```
 
 ## Configuration
 
 ### Zero-Config Setup
 
-The Sentry exporter can automatically read configuration from environment variables:
+The Sentry exporter can automatically read configuration from environment variables (`SENTRY_DSN`, `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`):
 
 ```javascript
 
-// Reads from SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE
-const exporter = new SentryExporter();
+
+export const mastra = new Mastra({
+  observability: new Observability({
+    configs: {
+      sentry: {
+        serviceName: "my-service",
+        exporters: [new SentryExporter()],
+      },
+    },
+  }),
+});
 ```
 
 ### Explicit Configuration
 
-You can also configure the exporter explicitly:
+You can also pass configuration directly:
 
 ```javascript
 
-const exporter = new SentryExporter({
-  dsn: process.env.SENTRY_DSN,
-  environment: "production",
-  tracesSampleRate: 1.0,
-  release: "1.0.0",
+
+export const mastra = new Mastra({
+  observability: new Observability({
+    configs: {
+      sentry: {
+        serviceName: "my-service",
+        exporters: [
+          new SentryExporter({
+            dsn: process.env.SENTRY_DSN,
+            environment: "production",
+            tracesSampleRate: 1.0,
+          }),
+        ],
+      },
+    },
+  }),
 });
 ```
 
@@ -149,4 +167,4 @@ For complete documentation on using Mastra with Sentry, see the [Mastra Sentry E
 
 ## Supported Versions
 
-- `@mastra/sentry`: `>=1.0.0-beta.2`
+- `@mastra/sentry`: `>=1.0.0`

@@ -4,9 +4,6 @@
 Metrics let you to send, view, and query counters, gauges, and distributions from your Godot Engine game. Use these to track application health and drill down into related traces, logs, and errors.
 
 
-> **Note:** This feature is currently in open beta. Features in beta are still in progress
->   and may have bugs.
-
 ## Requirements
 
 <!-- Platform-specific content: metrics/requirements -->

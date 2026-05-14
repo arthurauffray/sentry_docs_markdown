@@ -98,3 +98,8 @@ Once builds are uploaded to Sentry, your team members and beta testers can downl
 3. Either scan the QR code from a mobile device or click the **Download** button to download the build directly
 
 <!-- Image: Install modal with QR code =400x -->
+
+
+## Using Webhooks
+
+You can use webhooks to be notified when a new installable build is available. To enable, you can follow these [docs](/integrations/integration-platform/webhooks/preprod-artifacts/).

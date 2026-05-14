@@ -4,18 +4,22 @@
 Learn how to set up and configure Sentry in your Remix application using the installation wizard, capture your first errors, and view them in Sentry.
 
 
+> **Remix 3 Not Yet Supported:** The current `@sentry/remix` SDK does not support [Remix 3](https://remix.run/blog/remix-3-beta-preview). If you're using Remix 3, the SDK may not work as expected. We're tracking support — check back for updates.
+
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
+
 
 To install Sentry using the installation wizard, run the following command within your project:
+
+The wizard then guides you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
+
 
 ```bash
 npx @sentry/wizard@latest -i remix
 ```
-
-The wizard then guides you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
 
 
 **Want to learn more about these features?**
@@ -33,9 +37,11 @@ This guide assumes that you enable all features and allow the wizard to create a
 - Adds an example page to your application to help verify your Sentry setup
 
 
-## Step 2: Server-Side Performance Monitoring
+## Configure Server-Side Performance Monitoring
+
 
 To capture performance data on the server side, wrap your Remix root component (`root.tsx`) with `withSentry`:
+
 
 ```tsx
 
@@ -59,12 +65,13 @@ function App() {
 export default withSentry(App);
 ```
 
-## Step 3: Avoid Ad Blockers With Tunneling (Optional)
+
+## Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 4: Verify Your Setup
+## Verify Your Setup
 
 If you haven't tested your Sentry configuration yet, let's do it now. You can confirm that Sentry is working properly and sending data to your Sentry project by using the example page created by the installation wizard:
 
@@ -97,4 +104,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 - If you encountered issues with our installation wizard, try [setting up Sentry manually](/manual-setup)
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

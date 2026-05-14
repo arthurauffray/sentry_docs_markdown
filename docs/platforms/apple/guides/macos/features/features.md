@@ -4,7 +4,7 @@
 Learn about Sentry's Apple SDK features for macOS.
 
 
-Sentry's Apple SDK for macOS enables automatic reporting of errors and exceptions, and identifies performance issues in your application. The minimum supported macOS version is 10.10. All features listed below are **enabled by default** unless otherwise noted.
+Sentry's Apple SDK for macOS enables automatic reporting of errors and exceptions, and identifies performance issues in your application. The minimum supported macOS version is 10.14. All features listed below are **enabled by default** unless otherwise noted.
 
 > **Note:** For macOS, a simple [manual setup](/platforms/apple/guides/macos/usage/#capturing-uncaught-exceptions) is required for the SDK to report uncaught exceptions.
 
@@ -55,7 +55,7 @@ macOS supports comprehensive [performance monitoring](/tracing/instrumentation):
 For macOS apps using UIKit (Mac Catalyst), the following features are also available:
 
 - [App start tracking](/tracing/instrumentation/automatic-instrumentation/#prewarmed-app-start-tracing) for cold and warm app start times
-- [Frame rate tracking](/product/insights/mobile/mobile-vitals) for UI rendering performance
+- [Frame rate tracking](/product/dashboards/sentry-dashboards/mobile/mobile-vitals) for UI rendering performance
 - [User interaction tracking](/tracing/instrumentation/automatic-instrumentation/#user-interaction-tracing) that automatically creates transactions for UI interactions
 - [Automatic performance transactions](/tracing/instrumentation/automatic-instrumentation/#uiviewcontroller-tracing) for UIViewController rendering
 

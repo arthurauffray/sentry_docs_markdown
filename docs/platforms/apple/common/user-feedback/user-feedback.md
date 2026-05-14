@@ -69,7 +69,7 @@ struct SwiftUIApp: App {
     init() {
         // start the SentrySDK as usual, as early as possible in your app's launch sequence
         SentrySDK.start { options in
-            options.configureUserFeedback { config in
+            options.configureUserFeedback = { config in
                 config.customButton = feedbackButton
             }
 
@@ -94,7 +94,7 @@ struct SwiftUIApp: App {
     init() {
         // start the SentrySDK as usual, as early as possible in your app's launch sequence
         SentrySDK.start { options in
-            options.configureUserFeedback { config in
+            options.configureUserFeedback = { config in
                 // configure user feedback and any other SDK options
             }
         }
@@ -160,7 +160,7 @@ You can enable shake-to-report so that shaking the device opens the User Feedbac
 
 ```swift
 SentrySDK.start { options in
-    options.configureUserFeedback { config in
+    options.configureUserFeedback = { config in
         config.useShakeGesture = true
     }
 }
@@ -181,6 +181,6 @@ SentrySDK.capture(feedback: .init(
     name: "John Doe",
     email: "john.doe@example.com",
     source: .custom,
-    screenshot: somePngImageData // optional
+    attachments: [Attachment(data: somePngImageData, filename: "screenshot.png")] // optional
 ))
 ```

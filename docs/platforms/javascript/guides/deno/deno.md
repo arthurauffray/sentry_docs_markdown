@@ -9,7 +9,7 @@ Learn how to manually set up Sentry in your Deno app and capture your first erro
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -19,18 +19,23 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Import the Sentry SDK
 
+
 Import the Sentry Deno SDK directly from the npm registry, before importing any other modules:
+
 
 ```javascript
 
 // your other imports
 ```
 
-## Step 2: Configure
+
+## Configure
 
 ### Initialize the Sentry SDK
 
+
 Initialize Sentry as early as possible in your app:
+
 
 ```javascript
 
@@ -59,34 +64,43 @@ Sentry.init({
 });
 ```
 
+
 ### Enable Network Access
 
+
 To make sure the SDK can send events, enable network access for your Sentry ingestion domain:
+
 
 ```bash
 deno run --allow-net=___ORG_INGEST_DOMAIN___ index.ts
 ```
 
+
 ### Allow Access to Source Files
 
+
 Grant read access to your source files so that the SDK can include your source code in stack traces:
+
 
 ```bash
 deno run --allow-read=./src index.ts
 ```
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
+
 First, let's verify that Sentry captures errors and creates issues in your Sentry project. Add the following code snippet to your main application file, which will call an undefined function, triggering an error that Sentry will capture:
+
 
 ```javascript
 setTimeout(() => {
@@ -100,26 +114,35 @@ setTimeout(() => {
 
 
 ### Tracing
+
+
 To test your tracing configuration, update the previous code snippet by starting a trace to measure the time it takes for the execution of your code:
+
+
 ```javascript
-Sentry.startSpan({
-  op: "test",
-  name: "My First Test Transaction",
-}, () => {
-  setTimeout(() => {
-    try {
-      foo();
-    } catch (e) {
-      Sentry.captureException(e);
-    }
-  }, 99);
-});
+Sentry.startSpan(
+  {
+    op: "test",
+    name: "My First Test Transaction",
+  },
+  () => {
+    setTimeout(() => {
+      try {
+        foo();
+      } catch (e) {
+        Sentry.captureException(e);
+      }
+    }, 99);
+  }
+);
 ```
 
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -158,4 +181,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

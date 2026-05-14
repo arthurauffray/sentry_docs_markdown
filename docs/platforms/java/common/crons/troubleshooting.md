@@ -6,7 +6,7 @@ Learn how to troubleshoot your Cron Monitoring setup.
 
 **How do I send an attachment with a check-in (such as a log output)?**
 
-Attachments aren't supported by our Java SDK yet. For now, you can use the [check-in attachments API](/product/crons/getting-started/http/#check-in-attachment-optional).
+Attachments aren't supported by our Java SDK yet. For now, you can use the [check-in attachments API](/product/monitors-and-alerts/monitors/crons/getting-started/http/#check-in-attachment-optional).
 
 
 **Why aren**

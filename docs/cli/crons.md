@@ -80,7 +80,7 @@ sentry-cli monitors run -s "0 * * * *" --check-in-margin 10 --max-runtime 5 --ti
 
 ### Specifying Monitor Environments (Optional)
 
-If your cron monitor runs in multiple environments you can use the `-e` flag to specify which [Monitor Environment](/product/crons/job-monitoring/#multiple-environments) to send check-ins to.
+If your cron monitor runs in multiple environments you can use the `-e` flag to specify which [Monitor Environment](/product/monitors-and-alerts/monitors/crons/job-monitoring/#multiple-environments) to send check-ins to.
 
 ```bash
 sentry-cli monitors run -e dev my-monitor-slug -- node path/to/file.js

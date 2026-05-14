@@ -11,7 +11,7 @@ If your use case is very specific, or not covered by Sentry, you'll find documen
 > - [Signal handlers](https://en.wikipedia.org/wiki/C_signal_handling) may overwrite each other, leading to one of the Sentry SDKs operating incorrectly.
 > - Third-party SDKs and libraries may leak users' PII data to the third-party's Sentry organization.
 >
-> We also [discourage using Sentry alongside other APM tools](https://sentry.zendesk.com/hc/en-us/articles/23961784367387) because it can lead to a number of side-effects that negatively impact performance and stability of the application.
+> We also [discourage using Sentry alongside other APM tools](https://www.sentry.help/en/articles/13965161-is-it-okay-to-run-multiple-apm-tools-in-parallel) because it can lead to a number of side-effects that negatively impact performance and stability of the application.
 
 
 <style jsx>{`

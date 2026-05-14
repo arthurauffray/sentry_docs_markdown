@@ -95,7 +95,7 @@ func application(_ application: UIApplication,
         // 
 
         // Enable logs to be sent to Sentry
-        options.experimental.enableLogs = true
+        options.enableLogs = true
         // 
     }
 
@@ -137,7 +137,7 @@ func application(_ application: UIApplication,
         // 
 
         // Enable logs to be sent to Sentry
-        options.experimental.enableLogs = YES;
+        options.enableLogs = YES;
         // 
     }];
 
@@ -179,7 +179,7 @@ struct SwiftUIApp: App {
 
             // 
             // Enable logs to be sent to Sentry
-            options.experimental.enableLogs = true
+            options.enableLogs = true
             // 
         }
     }
@@ -216,7 +216,7 @@ func application(_ application: UIApplication,
         // 
 
         // Enable logs to be sent to Sentry
-        options.experimental.enableLogs = true
+        options.enableLogs = true
         // 
     }
 
@@ -252,7 +252,7 @@ func application(_ application: UIApplication,
         // 
 
         // Enable logs to be sent to Sentry
-        options.experimental.enableLogs = YES;
+        options.enableLogs = YES;
         // 
     }];
 
@@ -289,7 +289,7 @@ struct SwiftUIApp: App {
             // 
 
             // Enable logs to be sent to Sentry
-            options.experimental.enableLogs = true
+            options.enableLogs = true
             // 
         }
     }
@@ -319,7 +319,7 @@ func applicationDidFinishLaunching() {
         // 
 
         // Enable logs to be sent to Sentry
-        options.experimental.enableLogs = true
+        options.enableLogs = true
         // 
     }
 }

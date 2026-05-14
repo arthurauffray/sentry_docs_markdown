@@ -9,7 +9,7 @@ An _error issue_ is a grouping of error events. What counts as an error varies b
 <!-- Image: Issue details -->
 
 ## Subscribe to Issue Alerts
-To subscribe to an error issue and receive alerts about it, click the bell icon, then fine tune [workflow notifications](/product/alerts/notifications/#workflow-notifications) related to the issue in **User Settings > Notifications**.
+To subscribe to an error issue and receive alerts about it, click the bell icon, then fine tune [workflow notifications](/product/notifications/#workflow-notifications) related to the issue in **User Settings > Notifications**.
 
 ## Error Levels
 The event description is displayed just below the issue title along with an icon representing the error level of the event:
@@ -25,7 +25,7 @@ The level can be:
 - Debug
 - Sample
 
-In the right hand sidebar, [sentry.io](https://sentry.io) reflects a summary that includes information such as how often the error issue has occurred in the last 24 hours and the last 30 days, as well as the last time and the first time the issue was seen. If the issue is linked to any GitHub or Jira issues, that's displayed here as well. You can also use this section to link to existing GitHub or Jira issues. Learn more about linking issues in [Integrations](/organization/integrations/). Lastly, there is a facet map, which shows the distribution of values for the tags for all events included in the error issue. All of these values are based on the environment that you've selected in the environment dropdown.
+In the right hand sidebar, [sentry.io](https://sentry.io) reflects a summary that includes information such as how often the error issue has occurred in the last 24 hours and the last 30 days, as well as the last time and the first time the issue was seen. If the issue is linked to any GitHub or Jira issues, that's displayed here as well. You can also use this section to link to existing GitHub or Jira issues. Learn more about linking issues in [Integrations](/integrations/). Lastly, there is a facet map, which shows the distribution of values for the tags for all events included in the error issue. All of these values are based on the environment that you've selected in the environment dropdown.
 
 
 ## Event Grouping Information

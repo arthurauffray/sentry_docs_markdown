@@ -76,6 +76,7 @@ sentry:
         enabled: true
         dbal:
             enabled: true
+            ignore_prepare_spans: false
             connections:
                 - default
         twig:

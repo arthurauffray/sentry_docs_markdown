@@ -31,7 +31,7 @@ Example: `The event's tags match monitor.slug equals my-monitor-slug-here`
 <!-- Image: Cron completed alert filter -->
 
 
-Learn more in [Issue Alert Configuration](/product/alerts/create-alerts/issue-alert-config/).
+Learn more in [Alerts](/product/monitors-and-alerts/alerts/).
 
 ## Rate Limits
 

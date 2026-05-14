@@ -11,7 +11,9 @@ Learn how to manually set up Sentry in your Svelte app and capture your first er
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add the Sentry SDK to your application:
+
 
 ```bash
 npm install @sentry/svelte --save
@@ -35,6 +37,7 @@ Choose the features you want to configure, and this guide will show you how:
 
 
 To use the SDK, initialize it in your Svelte entry point before bootstrapping your app. In a typical Svelte project, that is your `main.js` or `main.ts` file.
+
 
 ```javascript {filename: main.js}
 
@@ -152,12 +155,12 @@ export default app;
 ```
 
 
-## Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Avoid Ad Blockers With Tunneling (Optional)
+### Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
@@ -168,7 +171,15 @@ Let's test your setup and confirm that Sentry is working correctly and sending d
 
 ### Issues
 
-To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your pages, which will trigger an error that Sentry will capture when you click it:
+
+To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button to one of your pages, which will trigger an error that Sentry will capture when you click it.
+
+
+  Open the page in a browser and click the button to trigger a frontend error.
+
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```jsx {filename:SomeComponent.svelte}
 <button
@@ -193,15 +204,13 @@ To verify that Sentry captures errors and creates issues in your Sentry project,
 ```
 
 
-  Open the page in a browser and click the button to trigger a frontend error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
 
-To test your tracing configuration, update the previous code snippet to start a performance trace to measure the time it takes for the execution of your code:
+
+To test your tracing configuration, update the previous code snippet to start a performance trace to measure the time it takes for the execution of your code.
+
+Then, open the page in a browser and click the button to trigger a frontend error and performance trace.
+
 
 ```jsx {filename:SomeComponent.svelte}
 <button
@@ -233,12 +242,12 @@ To test your tracing configuration, update the previous code snippet to start a 
 </button>
 ```
 
-Open the page in a browser and click the button to trigger a frontend error and performance trace.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -277,4 +286,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

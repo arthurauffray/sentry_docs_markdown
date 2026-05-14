@@ -7,15 +7,15 @@ Learn how to set up and configure Sentry in your SvelteKit application using the
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
-To install Sentry using the installation wizard, run the following command within your project:
+
+Run the Sentry wizard to automatically configure Sentry in your SvelteKit application. It will then guide you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
+
 
 ```bash
 npx @sentry/wizard@latest -i sveltekit
 ```
-
-The wizard then guides you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
 
 
 **Want to learn more about these features?**
@@ -34,12 +34,12 @@ This guide assumes that you enable all features and allow the wizard to create a
 - Adds an example page to your application to help verify your Sentry setup
 
 
-## Step 2: Avoid Ad Blockers With Tunneling (Optional)
+## Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 3: Verify Your Setup
+## Verify Your Setup
 
 If you haven't tested your Sentry configuration yet, let's do it now. You can confirm that Sentry is working properly and sending data to your Sentry project by using the example page and route created by the installation wizard:
 
@@ -79,4 +79,4 @@ Our next recommended steps for you are:
 
 - If you encountered issues with our installation wizard, try [setting up Sentry manually](/platforms/javascript/guides/sveltekit/manual-setup/)
 - Find various support topics in [troubleshooting](/platforms/javascript/guides/sveltekit/troubleshooting/)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

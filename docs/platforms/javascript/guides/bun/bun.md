@@ -7,7 +7,7 @@ Learn how to manually set up Sentry in your Bun app and capture your first error
 <!-- Platform-specific content: getting-started-prerequisites -->
 
 
-## Step 1: Install
+## Install
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -17,18 +17,23 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Install the SDK
 
+
 Use the Bun package manager to add the Sentry SDK to your application:
+
 
 ```bash
 bun add @sentry/bun
 ```
 
-## Step 2: Configure
+
+## Configure
 
 ### Initialize the Sentry SDK
 
+
 Sentry should be initialized as early in your app as possible.
 Create a file named `instrument.js` in the root directory of your project and add the following code:
+
 
 ```javascript
 
@@ -56,29 +61,34 @@ Sentry.init({
 });
 ```
 
+
 ### Apply Instrumentation to Your App
 
+
 To make sure that Sentry initializes before any other modules, you need to preload your instrumentation file using the [`--preload`](https://bun.com/docs/runtime#param-preload) flag.
-Start your app using:
+
+> **Bundled Code Limitation:** Sentry's auto-instrumentation does not work with bundled code, including Bun's single-file executables. This is because auto-instrumentation relies on module loading hooks that are not available when code is bundled. If you need to bundle your application, you'll need to [manually instrument your code](/tracing/instrumentation/) instead of relying on auto-instrumentation.
+
 
 ```bash
 bun --preload ./instrument.js app.js
 ```
 
-> **Bundled Code Limitation:** Sentry's auto-instrumentation does not work with bundled code, including Bun's single-file executables. This is because auto-instrumentation relies on module loading hooks that are not available when code is bundled. If you need to bundle your application, you'll need to [manually instrument your code](/tracing/instrumentation/) instead of relying on auto-instrumentation.
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Verify Your Setup
+## Verify Your Setup
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
+
 First, let's verify that Sentry captures errors and creates issues in your Sentry project. Add the following code snippet to your main application file, which will call an undefined function, triggering an error that Sentry will capture:
+
 
 ```javascript
 setTimeout(() => {
@@ -92,7 +102,10 @@ setTimeout(() => {
 
 
 ### Tracing
+
+
 To test your tracing configuration, update the previous code snippet by starting a trace to measure the time it takes for the execution of your code:
+
 
 ```javascript
 Sentry.startSpan(
@@ -115,7 +128,9 @@ Sentry.startSpan(
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -155,4 +170,4 @@ Our next recommended steps for you are:
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

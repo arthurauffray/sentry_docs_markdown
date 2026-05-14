@@ -4,8 +4,6 @@
 Learn more about how Sentry can store additional files in the same request as event attachments.
 
 
-> **Note:** This feature is supported for iOS and Android only.
-
 Sentry can enrich your events for further investigation by storing additional files, such as config or log files, as attachments.
 
 ## Creating Attachments
@@ -86,9 +84,9 @@ The same result can be achieved by calling the corresponding function in bluepri
 
 <!-- Image: Upload attachmnet -->
 
-> **Note:** Sentry allows at most 40MB for a compressed request, and at most 200MB of uncompressed attachments per event, including the crash report file (if applicable). Uploads exceeding this size are rejected with HTTP error `413 Payload Too Large` and the data is dropped immediately. To add larger or more files, consider secondary storage options.
+> **Note:** Sentry allows at most 40MB for a compressed request, and at most 200MB of uncompressed attachments per event, including the crash report file (if applicable). Uploads exceeding this size are rejected with HTTP error `413 Payload Too Large` and the data is dropped immediately. To send files that exceed these limits, enable [Large Attachments](#large-attachments) on supported platforms.
 
-Attachments persist for 30 days; if your total storage included in your quota is exceeded, attachments will not be stored. You can delete attachments or their containing events at any time. Deleting an attachment does not affect your quota - Sentry counts an attachment toward your quota as soon as it is stored.
+Attachments are retained for 30 or 90 days, based on [your plan's data retention period](/security-legal-pii/security/data-retention-periods/#default-data-retention-by-plan); if your total storage included in your quota is exceeded, attachments will not be stored. You can delete attachments or their containing events at any time. Deleting an attachment does not affect your quota - Sentry counts an attachment toward your quota as soon as it is stored.
 
 Learn more about how attachments impact your [quota](/pricing/quotas/).
 
@@ -105,8 +103,8 @@ By default, access is granted to all members when storage is enabled. If a membe
 
 [Minidumps](/platforms/native/guides/minidumps/#what-is-a-minidump) may contain sensitive information about the target system, such as environment variables, local pathnames, or in-memory representations of input fields, including passwords. By default, Sentry only uses minidump files to create events and immediately drops them. All sensitive information is stripped from the resulting events.
 
-All attachments types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
-are stored for 30 days when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
+All attachment types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
+are retained for 30 or 90 days, based on [your plan's data retention period](/security-legal-pii/security/data-retention-periods/#default-data-retention-by-plan) when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
 
 
 > **Note:** ☝ This feature is supported on Windows, Linux, and Android.
@@ -138,3 +136,9 @@ Alternately, attachments also appear in the _Attachments_ tab on the **Issue Det
 The scale is bytes and the default is `20 MiB`. Please also check the
 [maximum attachment size of Relay](/product/relay/options/)
 to make sure your attachments don't get discarded there.
+
+## Large Attachments
+
+By default, all attachments are embedded inline in the event envelope, so they're subject to the [size limits](#uploading-attachments) above. To send larger files, enable the `EnableLargeAttachments` option in plugin settings — when enabled, attachments above an internal size threshold are uploaded out-of-band via a separate request and referenced from the envelope by location.
+
+> **Note:** Currently supported on Windows, Linux, Mac (with native backend) and consoles.

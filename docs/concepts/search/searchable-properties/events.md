@@ -14,7 +14,7 @@ You can search by event properties in the following [sentry.io](https://sentry.i
 - Issues - as indicated in the list below
 - Alerts - when creating a metric alert
 
-> **Note:** Please note that in Alerts only a limited number of properties are available for [filtering transaction events](/product/alerts/create-alerts/metric-alert-config/#tags--properties).
+> **Note:** Please note that in Alerts only a limited number of properties are available for filtering `transaction.*` values.
 
 When searching on event properties within the **Issues** page, the search will return any issue that has _one or more events_ matching the supplied event properties filter.
 
@@ -25,7 +25,7 @@ Below is a list of keys and tokens that can be used in the event search.
 
 ### `apdex(threshold)`
 
-Returns results with the [Apdex score](/product/insights/overview/metrics/#apdex) that you entered. Values must be between `0` and `1`. Higher apdex values indicate higher user satisfaction.
+Returns results with the Apdex score that you entered. Values must be between `0` and `1`. Higher apdex values indicate higher user satisfaction.
 
 - **Type:** number
 
@@ -337,43 +337,43 @@ Returns results with a matching maximum value for the field entered.
 
 ### `measurements.app_start_cold`
 
-A [cold start](/product/insights/mobile/mobile-vitals/app-starts/) on Android refers to when the app process is created from scratch. On iOS it is only the first time a process is created after a reboot or update.
+A [cold start](/product/dashboards/sentry-dashboards/mobile/mobile-vitals/app-starts/) on Android refers to when the app process is created from scratch. On iOS it is only the first time a process is created after a reboot or update.
 
 - **Type:** duration
 
 ### `measurements.app_start_warm`
 
-A [warm start](/product/insights/mobile/mobile-vitals/app-starts/) on Android refers to when the app launches with some saved state, for example it may have an existing process and only need to create a new Activity. On iOS it is any process creation that isn't a cold start.
+A [warm start](/product/dashboards/sentry-dashboards/mobile/mobile-vitals/app-starts/) on Android refers to when the app launches with some saved state, for example it may have an existing process and only need to create a new Activity. On iOS it is any process creation that isn't a cold start.
 
 - **Type:** duration
 
 ### `measurements.cls`
 
-[Cumulative Layout Shift (CLS)](/product/insights/web-vitals/web-vitals-concepts/#cumulative-layout-shift-cls) is the sum of individual layout shift scores for every unexpected element shift during the rendering process.
+[Cumulative Layout Shift (CLS)](/product/dashboards/sentry-dashboards/frontend/web-vitals/web-vitals-concepts/#cumulative-layout-shift-cls) is the sum of individual layout shift scores for every unexpected element shift during the rendering process.
 
 - **Type:** number
 
 ### `measurements.fcp`
 
-[First Contentful Paint (FCP)](/product/insights/web-vitals/web-vitals-concepts/#first-contentful-paint-fcp) measures the time for the first content to render in the viewport.
+[First Contentful Paint (FCP)](/product/dashboards/sentry-dashboards/frontend/web-vitals/web-vitals-concepts/#first-contentful-paint-fcp) measures the time for the first content to render in the viewport.
 
 - **Type:** duration
 
 ### `measurements.fid`
 
-[First Input Delay (FID)](/product/insights/web-vitals/web-vitals-concepts/#first-input-delay-fid) measures the response time when the user tries to interact with the viewport.
+[First Input Delay (FID)](/product/dashboards/sentry-dashboards/frontend/web-vitals/web-vitals-concepts/#first-input-delay-fid) measures the response time when the user tries to interact with the viewport.
 
 - **Type:** duration
 
 ### `measurements.fp`
 
-[First Paint (FP)](/product/insights/web-vitals/web-vitals-concepts/#first-paint-fp) measures the amount of time the first pixel takes to appear in the viewport, rendering any visual change from what was previously displayed.
+[First Paint (FP)](/product/dashboards/sentry-dashboards/frontend/web-vitals/web-vitals-concepts/#first-paint-fp) measures the amount of time the first pixel takes to appear in the viewport, rendering any visual change from what was previously displayed.
 
 - **Type:** duration
 
 ### `measurements.frames_frozen`
 
-[Slow and frozen frames](/product/insights/mobile/mobile-vitals/#slow-and-frozen-frames) measure the responsiveness of your app.
+[Slow and frozen frames](/product/dashboards/sentry-dashboards/mobile/mobile-vitals/#slow-and-frozen-frames) measure the responsiveness of your app.
 
 - **Type:** number
 
@@ -385,7 +385,7 @@ Returns results with a matching rate of frozen frames. That is, `measurements.fr
 
 ### `measurements.frames_slow`
 
-[Slow and frozen frames](/product/insights/mobile/mobile-vitals/#slow-and-frozen-frames) measure the responsiveness of your app.
+[Slow and frozen frames](/product/dashboards/sentry-dashboards/mobile/mobile-vitals/#slow-and-frozen-frames) measure the responsiveness of your app.
 
 - **Type:** number
 
@@ -403,7 +403,7 @@ Returns results with a matching total number of frames.
 
 ### `measurements.lcp`
 
-[Largest Contentful Paint (LCP)](/product/insights/web-vitals/web-vitals-concepts/#largest-contentful-paint-lcp) measures the render time for the largest content to appear in the viewport.
+[Largest Contentful Paint (LCP)](/product/dashboards/sentry-dashboards/frontend/web-vitals/web-vitals-concepts/#largest-contentful-paint-lcp) measures the render time for the largest content to appear in the viewport.
 
 - **Type:** duration
 
@@ -433,7 +433,7 @@ The [total stall time](/platforms/react-native/tracing/instrumentation/automatic
 
 ### `measurements.ttfb`
 
-[Time To First Byte (TTFB)](/product/insights/web-vitals/web-vitals-concepts/#time-to-first-byte-ttfb) measures the time that it takes for a user's browser to receive the first byte of page content.
+[Time To First Byte (TTFB)](/product/dashboards/sentry-dashboards/frontend/web-vitals/web-vitals-concepts/#time-to-first-byte-ttfb) measures the time that it takes for a user's browser to receive the first byte of page content.
 
 - **Type:** duration
 
@@ -680,7 +680,7 @@ Span ID of the root span of the root transaction in the event.
 
 ### `transaction`
 
-For [transactions](/product/insights/overview/transaction-summary/#what-is-a-transaction), the name of the transaction. For errors, the name of the associated transaction.
+For [transactions](/product/dashboards/sentry-dashboards/transaction-summary/#what-is-a-transaction), the name of the transaction. For errors, the name of the associated transaction.
 
 - **Type:** string
 
@@ -710,7 +710,7 @@ The [Unreal Crash Context Type](https://docs.unrealengine.com/4.27/en-US/API/Run
 
 ### `user_misery(number)`
 
-Returns transactions with the defined user misery value. [User Misery](/product/insights/overview/metrics/#user-misery) is a user-weighted performance metric that counts the number of unique users who were frustrated; "frustration" is measured as a response time four times the satisfactory response time threshold (in milliseconds). It highlights transactions that have the highest impact on users.
+Returns transactions with the defined user misery value. User Misery is a user-weighted performance metric that counts the number of unique users who were frustrated; "frustration" is measured as a response time four times the satisfactory response time threshold (in milliseconds). It highlights transactions that have the highest impact on users.
 
 - **Type:** number
 

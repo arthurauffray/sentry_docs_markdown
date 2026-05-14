@@ -28,7 +28,7 @@ visionOS has some limitations compared to iOS:
 visionOS supports comprehensive [performance monitoring](/tracing/instrumentation):
 
 - [App start tracking](/tracing/instrumentation/automatic-instrumentation/#prewarmed-app-start-tracing) for cold and warm app start times
-- [Frame rate tracking](/product/insights/mobile/mobile-vitals) for UI rendering performance and slow/frozen frame identification
+- [Frame rate tracking](/product/dashboards/sentry-dashboards/mobile/mobile-vitals) for UI rendering performance and slow/frozen frame identification
 - [User interaction tracking](/tracing/instrumentation/automatic-instrumentation/#user-interaction-tracing) that automatically creates transactions for UI interactions
 - [Network request monitoring](/tracing/instrumentation/automatic-instrumentation/#network-tracking) for HTTP request performance
 - [File I/O performance tracking](/tracing/instrumentation/automatic-instrumentation/#file-io-tracing) for file operations

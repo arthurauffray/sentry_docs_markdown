@@ -4,7 +4,7 @@
 Learn how Sentry and Bitbucket Pipelines automate release management and help identify suspect commits.
 
 
-> **Warning:** If you make changes to your organization slug, you'll need to update your configuration for this integration. Learn more in our [troubleshooting guide](/organization/integrations/troubleshooting).
+> **Warning:** If you make changes to your organization slug, you'll need to update your configuration for this integration. Learn more in our [troubleshooting guide](/integrations/troubleshooting).
 
 The [Sentry Release Pipe](https://bitbucket.org/sentryio/sentry-new-release) automates Sentry release management in Bitbucket Pipelines with just one step. After sending Sentry release information, you’ll be able to associate commits with releases. You'll also be able to apply source maps to see the original code in Sentry.
 

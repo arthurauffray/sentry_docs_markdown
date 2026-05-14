@@ -197,6 +197,9 @@ Set this boolean to `false` to disable tracing for `OPTIONS` requests. This opti
 Whether cache operations (`get`, `put`, `remove`, `flush`) should be traced. When enabled, the SDK creates spans for cache operations performed through the [JCache integration](/integrations/jcache/) or Spring Cache (e.g. `@Cacheable`, `@CachePut`, `@CacheEvict`).
 
 
+Whether Kafka queue operations should be traced. When enabled, the SDK creates `queue.publish` spans for producer sends and `queue.process` transactions for consumer record processing. See the [Kafka integration](/integrations/kafka/) for setup instructions.
+
+
 ## Profiling Options
 
 

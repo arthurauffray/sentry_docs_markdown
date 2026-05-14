@@ -32,13 +32,15 @@ The "Project" table in the "Usage Stats" tab of **Stats** breaks down your data 
 
 > **Note:** You can only update the columns of the Results table in **Discover** if your organization is on a Business plan.
 
-You can set up [a query](https://sentry.io/orgredirect/organizations/:orgslug/discover/results/?field=title&field=project&field=count%28%29&name=All+Events&query=event.type%3Aerror&sort=-count&statsPeriod=14d&yAxis=count%28%29) in **Discover** to take a more proactive approach to resolving your busiest issues. When you're building the query, search for `event.type:error` and then set the columns `issue`, `title`, `project`, and `count()`, as shown below:
+You can set up [a query](https://sentry.io/orgredirect/organizations/:orgslug/discover/results/?field=title&field=project&field=count%28%29&name=All+Events&query=event.type%3Aerror&sort=-count&statsPeriod=14d&yAxis=count%28%29) in **Discover** to take a more proactive approach to resolving your busiest issues. When you're building the query, select the "Errors" dataset and then set the columns `issue`, `title`, `project`, and `count()`, as shown below:
 
 <!-- Image: Busiest Projects -->
 
 Once the changes are applied, sort the "Results" table by the "COUNT()" column to display your busiest issues:
 
 <!-- Image: Busiest Issues -->
+
+Alternatively, go to **Feed** and sort the issues by "Events".
 
 Once you know where your quota is being used, you can start taking the steps below to control it.
 
@@ -50,9 +52,9 @@ Spike Protection protects users from spiking event volume. Typically, spikes are
 
 > **Note:** Quotas can only be updated by a Billing or Owner member of your Sentry organization.
 
-Once your event volume is approaching or has exceeded the quota, teammates with the "Owner" organization permission level will receive [notification](/product/alerts/notifications/#quota-notifications) emails. You can then choose to [increase](#increasing-quotas) or [decrease](#decreasing-quotas) your quota.
+Once your event volume is approaching or has exceeded the quota, teammates with the "Owner" organization permission level will receive [notification](/product/notifications/#quota-notifications) emails. You can then choose to [increase](#increasing-quotas) or [decrease](#decreasing-quotas) your quota.
 
-If this is your first time exceeding your errors quota and you're on a paid plan, you'll be entered into a one-time grace period. Learn more by reading this [help article](https://sentry.zendesk.com/hc/en-us/articles/23983502355099-What-happens-when-I-run-out-of-event-capacity-and-a-grace-period-is-triggered).
+If this is your first time exceeding your errors quota and you're on a paid plan, you'll be entered into a one-time grace period.
 
 ### Increasing Quotas
 

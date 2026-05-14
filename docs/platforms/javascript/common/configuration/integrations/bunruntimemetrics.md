@@ -6,6 +6,8 @@ Collect Bun runtime health metrics such as memory usage, CPU utilization, and ev
 
 > **Note:** This integration only works in the Bun runtime.
 
+_Available since version 10.47.0._
+
 _Import name: `Sentry.bunRuntimeMetricsIntegration`_
 
 The `bunRuntimeMetricsIntegration` periodically collects Bun runtime health metrics and sends them to Sentry. Metrics include memory usage, CPU utilization, event loop utilization, and process uptime.

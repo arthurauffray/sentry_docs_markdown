@@ -17,21 +17,23 @@ If you're using Angular 16 or older, install and [Set Up the SDK Manually](/manu
 at least Angular 17.
 
 
-## Step 1: Install
+## Install
 
-To install Sentry, run the following command within your project:
+
+Run the Sentry wizard to automatically configure Sentry in your Angular application. It will then guide you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
+
 
 ```bash
 npx @sentry/wizard@latest -i angular
 ```
-
-The wizard then guides you through the setup process, asking you to enable additional (optional) Sentry features for your application beyond error monitoring.
 
 
 **Want to learn more about these features?**
 
 
 This guide assumes that you enable all features and allow the wizard to add an example component to your application. You can add or remove features at any time, but setting them up now will save you the effort of configuring them manually later.
+
+Prefer to set things up yourself? Check out the [Manual Setup](/platforms/javascript/guides/angular/manual-setup/) guide.
 
 **What does the installation wizard change inside your application?**
 
@@ -42,12 +44,12 @@ This guide assumes that you enable all features and allow the wizard to add an e
 - Adds an example component to your application to help verify your Sentry setup
 
 
-## Step 2: Avoid Ad Blockers With Tunneling (Optional)
+## Avoid Ad Blockers With Tunneling (Optional)
 
 <!-- Platform-specific content: getting-started-tunneling -->
 
 
-## Step 3: Verify
+## Verify
 
 If you haven't tested your Sentry configuration yet, let's do it now. You can confirm that the Sentry SDK is sending data to your Sentry project by using the example component created by the installation wizard:
 
@@ -83,4 +85,5 @@ Our next recommended steps for you are:
 
 
 - If you encountered issues with our installation wizard, try [setting up Sentry manually](/manual-setup)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- Find various topics in [Troubleshooting](/troubleshooting)
+- [Get support](https://www.sentry.help/en/)

@@ -1,14 +1,14 @@
 # Native Backend
 
 
-Learn how to use the experimental native crash backend as an alternative to Crashpad on Windows and Linux.
+Learn how to use the experimental native crash backend as an alternative to the default backend on Windows, Linux, and macOS.
 
 
-The Sentry Unreal SDK uses Crashpad as the default crash reporting backend on Windows and Linux. As an alternative, you can enable the experimental native backend, which uses a different crash handling architecture built into the sentry-native SDK.
+The Sentry Unreal SDK uses Crashpad as the default crash reporting backend on Windows and Linux, and the sentry-cocoa SDK on macOS. As an alternative, you can enable the experimental native backend, which uses a different crash handling architecture built into the sentry-native SDK.
 
 > **Warning:** The native backend is experimental and under active development. It may have incomplete features or unexpected behavior. It is currently not supported in the FAB version of the plugin.
 
-> **Note:** This feature is supported on Windows and Linux only.
+> **Note:** This feature is supported on Windows, Linux, and macOS.
 
 ## Configuration
 

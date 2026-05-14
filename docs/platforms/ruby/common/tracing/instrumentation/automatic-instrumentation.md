@@ -18,4 +18,6 @@ Spans are instrumented for the following operations within a transaction:
 - Outgoing HTTP requests made with `Net::HTTP`
 - Redis operations
 
+The SDK also captures **queue time** as transaction data (not a child span) when a `X-Request-Start` header is present from your reverse proxy (Nginx, HAProxy, or Heroku). See [Automatic Queue Time Capture](/tracing/instrumentation/performance-metrics/#automatic-queue-time-capture) for setup instructions.
+
 Spans are only created within an existing transaction. If you're not using any of the supported frameworks, you'll need to [create transactions manually](/tracing/instrumentation/custom-instrumentation/).

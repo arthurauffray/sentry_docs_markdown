@@ -16,7 +16,7 @@ Sentry's React Native SDK enables automatic reporting of errors and exceptions, 
 - [Autolinking](https://reactnative.dev/blog/2019/07/03/version-60#native-modules-are-now-autolinked).
 - [Breadcrumbs](/enriching-events/breadcrumbs/) created for outgoing `http` request with XHR and Fetch; UI and system events; and console logs.
 - [Release health](/product/releases/health/) tracks crash free users and sessions.
-- [Tracing](/product/insights/overview/) creates transactions automatically for:
+- [Tracing](/product/dashboards/sentry-dashboards/) creates transactions automatically for:
   - [App Start](/tracing/instrumentation/automatic-instrumentation/#app-start-instrumentation) time.
   - [Routing Instrumentation](/tracing/instrumentation/automatic-instrumentation/#enable-routing-instrumentation) (React Navigation v4 and above and React Native Navigation).
   - [XHR and Fetch](/tracing/instrumentation/automatic-instrumentation/#fetchxml-request-instrumentation) requests.

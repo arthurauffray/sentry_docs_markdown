@@ -192,11 +192,11 @@ res = requests.post(
 
 For more information, see the [API reference](/api/releases/create-a-new-release-for-an-organization/).
 
-> **Note:** If you receive an "Unable to Fetch Commits" email, take a look at our [help center article](https://sentry.zendesk.com/hc/en-us/articles/23968845267739-Why-am-I-receiving-the-email-Unable-to-Fetch-Commits).
+> **Note:** If you receive an "Unable to Fetch Commits" email, take a look at our [help center article](https://www.sentry.help/en/articles/13964115-why-am-i-receiving-the-email-unable-to-fetch-commits).
 
 ## Resolve Issues by Commit
 
-Additionally, when you've started associating commits with a release, you'll be able to resolve issues by including the issue ID in your commit message. You can find the issue ID at the top of the **Issue Details** page, next to the assignee dropdown.
+Additionally, when you've started associating commits with a release, you can resolve issues as part of a release by including the issue ID in your commit message. You can find the issue ID at the top of the **Issue Details** page, next to the assignee dropdown.
 
 A commit message might look like this, for example:
 
@@ -206,6 +206,6 @@ Prevent empty queries on users
 Fixes SENTRY-317
 ```
 
-When Sentry sees this commit, we’ll reference the commit in the issue, and when you create a release in Sentry, we’ll mark the issue as resolved in that release. You can also resolve issues with pull requests by including `fixes <SENTRY-SHORT-ID>` in the title or description.
+When Sentry sees this commit, we’ll reference the commit in the issue, but we won’t mark the issue as resolved immediately. When you create a release in Sentry that includes the commit, we’ll mark the issue as resolved in that release. You can also resolve issues with pull requests by including `fixes <SENTRY-SHORT-ID>` in the title or description; Sentry resolves the issue when the pull request’s merge commit is included in a release.
 
 > **Note:** If you’re using GitHub, you may have a privacy setting enabled that prevents Sentry from identifying the user’s actual email address. To use the suggested owners feature, uncheck “Keep my email address private” in GitHub’s [account settings](https://github.com/settings/emails).

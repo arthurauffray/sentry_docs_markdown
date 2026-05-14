@@ -9,11 +9,14 @@ Learn how to set up Sentry in your Capacitor application, capture your first err
 
 > **Note:** This guide will show you setup instructions for Angular, React, Vue, and Nuxt. If you use any other JavaScript framework (or none at all) with Capacitor, follow the vanilla instructions outlined under "Other".
 
-## Step 1: Install
+
+## Install
 
 ### Install the Sentry SDK
 
+
 Run the command for your preferred package manager to add Sentry's Capacitor SDK and the SDK for the framework you're using to your application:
+
 
 <!-- Platform-specific content: getting-started-install -->
 
@@ -37,7 +40,7 @@ Currently, the Sentry Capacitor SDK only supports Angular 14 and newer. If you'r
 Both frameworks are fully compatible with the current and beta versions of Sentry Capacitor.
 
 
-## Step 2: Configure
+## Configure
 
 Choose the features you want to configure, and this guide will show you how:
 
@@ -47,29 +50,39 @@ Choose the features you want to configure, and this guide will show you how:
 
 ### Initialize the Sentry SDK
 
+
 Initialize Sentry as early as possible in your application's lifecycle.
 
 If you're using Angular, React, Vue, or Nuxt, make sure to forward the `init` method from the framework's Sentry SDK, as you can see in these code snippets. If you're following the vanilla setup, you don't need to do this.
 
+
 <!-- Platform-specific content: getting-started-config -->
 
 
-## Step 3: Add Readable Stack Traces With Source Maps (Optional)
+### Add Readable Stack Traces With Source Maps (Optional)
 
 <!-- Platform-specific content: getting-started-sourcemaps-short-version -->
 
 
-## Step 4: Provide Native Debug Information for iOS (Optional)
+### Provide Native Debug Information for iOS (Optional)
 
 You need to provide debug information to Sentry to make the stack-trace information for native crashes on iOS easier to understand. You can provide debug information by [uploading dSYM files](/platforms/javascript/guides/capacitor/dsym).
 
-## Step 5: Verify
+## Verify
 
 Let's test your setup and confirm that Sentry is working correctly and sending data to your Sentry project.
 
 ### Issues
 
-To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button and logic:
+
+To verify that Sentry captures errors and creates issues in your Sentry project, add the following test button and logic.
+
+
+  Open the page in a browser and click the button to trigger a frontend error.
+
+
+<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
+
 
 ```javascript
 @Component({
@@ -135,15 +148,12 @@ export default {
 ```
 
 
-  Open the page in a browser and click the button to trigger a frontend error.
-
-
-<!-- Platform-specific content: getting-started-browser-sandbox-warning -->
-
-
 ### Tracing
 
-To test your tracing configuration, update the previous code snippet and wrap the error in a custom span:
+
+To test your tracing configuration, update the previous code snippet and wrap the error in a custom span.
+Then, open the page in a browser and click the button to trigger a frontend error and trace.
+
 
 ```javascript
 
@@ -229,12 +239,12 @@ export default {
 </script>
 ```
 
-Open the page in a browser and click the button to trigger a frontend error and trace.
-
 
 ### Logs 
 
+
 To verify that Sentry catches your logs, add some log statements to your application:
+
 
 ```javascript
 Sentry.logger.info("User example action completed");
@@ -273,4 +283,4 @@ Now's a good time to customize your setup and look into more advanced topics. Ou
 
 
 - Find various topics in [Troubleshooting](/troubleshooting)
-- [Get support](https://sentry.zendesk.com/hc/en-us/)
+- [Get support](https://www.sentry.help/en/)

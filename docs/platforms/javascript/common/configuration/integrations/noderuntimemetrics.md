@@ -6,6 +6,8 @@ Collect Node.js runtime health metrics such as memory usage, CPU utilization, an
 
 > **Note:** This integration only works in the Node.js runtime.
 
+_Available since version 10.46.0._
+
 _Import name: `Sentry.nodeRuntimeMetricsIntegration`_
 
 The `nodeRuntimeMetricsIntegration` periodically collects Node.js runtime health metrics and sends them to Sentry. Metrics include memory usage, CPU utilization, event loop delay, and process uptime.

@@ -82,9 +82,23 @@ Learn more about enriching events with screenshots in our [Screenshots documenta
 > **Note:** Attaching screenshots to crash events is currently not supported on Android.
 
 
+When enabled, crash screenshots on Windows are captured out-of-process by the native SDK using OS-level APIs instead of the default in-process Unreal Engine renderer. This is more reliable during crashes since it doesn't depend on the rendering pipeline being functional. Requires `AttachScreenshot` to be enabled.
+
+Learn more in the [Screenshots documentation](/enriching-events/screenshots/).
+
+> **Experimental:** This feature is currently experimental and only supported on Windows.
+
+
 When enabled, game log file is automatically attached to all events captured if the current build configuration allows logging.
 
 This option is turned off by default.
+
+
+When enabled, attachments above an internal size threshold are uploaded out-of-band via a separate request before the event is sent, instead of being embedded in the envelope. This lets attachments exceed the inline envelope size limits. When disabled, oversized attachments are rejected by Sentry.
+
+Learn more in the [Attachments documentation](/enriching-events/attachments/#large-attachments).
+
+> **Note:** Currently supported on Windows, Linux, Mac (with native backend) and consoles.
 
 
 When enabled, [Nsight Aftermath](https://developer.nvidia.com/nsight-aftermath) mini-dump file is automatically attached to GPU crash events captured.
@@ -96,7 +110,7 @@ This option is turned on by default.
 > **Note:** On Windows, capturing GPU crashes requires [modifying the Unreal Engine source code](https://github.com/getsentry/sentry-unreal/issues/673).
 
 
-When enabled, the SDK uses the experimental native backend for crash reporting instead of the default Crashpad backend on Windows and Linux. This option requires a rebuild after changing.
+When enabled, the SDK uses the experimental native backend for crash reporting instead of the default backend (Crashpad on Windows/Linux, sentry-cocoa on macOS). This option requires a rebuild after changing.
 
 See [Native Backend](/configuration/native-backend/) for details and additional configuration options.
 
@@ -112,7 +126,7 @@ This option is turned off by default.
 
 When enabled, a standalone crash reporter dialog is shown to the user after a crash, allowing them to review crash details and provide feedback before the report is submitted to Sentry.
 
-See [Sentry Crash Reporter](/configuration/setup-crashreporter/#sentry-crash-reporter) for setup details and customization options.
+See [Sentry Crash Reporter](/configuration/crash-reporter/sentry-crash-reporter/) for setup details and customization options.
 
 > **Note:** This feature is supported on Windows and Linux only.
 

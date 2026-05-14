@@ -36,24 +36,26 @@ The documentation is organized into three levels:
   - 📄 `user-settings.md` *(intro)*
 - 📄 `account.md`
 
-### ai (16 docs total)
+### ai (17 docs total)
 
-- 📁 **monitoring** (11 docs)
+- 📁 **agent-skills** (1 docs)
+  - 📄 `agent-skills.md` *(intro)*
+- 📁 **monitoring** (12 docs)
   - 📄 `monitoring.md` *(intro)*
-  - 📁 **agents** (6 docs)
+  - 📁 **agents** (7 docs)
     - 📄 `agents.md` *(intro)*
     - 📄 `costs.md`
     - 📄 `dashboards.md`
     - 📄 `getting-started.md`
     - 📄 `naming.md`
     - 📄 `privacy.md`
+    - 📄 `sampling.md`
   - 📁 **conversations** (1 docs)
     - 📄 `conversations.md` *(intro)*
   - 📁 **mcp** (3 docs)
     - 📄 `dashboard.md`
     - 📄 `getting-started.md`
     - 📄 `mcp.md` *(intro)*
-- 📄 `agent-skills.md`
 - 📄 `ai.md`
 - 📄 `dotagents.md`
 - 📄 `mcp.md`
@@ -71,9 +73,10 @@ The documentation is organized into three levels:
 - 📄 `ratelimits.md`
 - 📄 `requests.md`
 
-### cli (8 docs total)
+### cli (10 docs total)
 
 - 📄 `cli.md`
+- 📄 `code-mappings.md`
 - 📄 `configuration.md`
 - 📄 `crons.md`
 - 📄 `dif.md`
@@ -81,6 +84,7 @@ The documentation is organized into three levels:
 - 📄 `logs.md`
 - 📄 `releases.md`
 - 📄 `send-event.md`
+- 📄 `snapshots.md`
 
 ### concepts (46 docs total)
 
@@ -194,7 +198,206 @@ The documentation is organized into three levels:
 - 📄 `querying-traces.md`
 - 📄 `session-replay.md`
 
-### organization (119 docs total)
+### integrations (109 docs total)
+
+- 📁 **cloud-monitoring** (5 docs)
+  - 📄 `cloud-monitoring.md` *(intro)*
+  - 📁 **aws-lambda** (2 docs)
+    - 📄 `aws-lambda.md` *(intro)*
+    - 📄 `how-it-works.md`
+  - 📁 **cloudflare-workers** (1 docs)
+    - 📄 `cloudflare-workers.md` *(intro)*
+  - 📁 **gcp-cloud-run** (1 docs)
+    - 📄 `gcp-cloud-run.md` *(intro)*
+- 📁 **coding-agents** (3 docs)
+  - 📄 `coding-agents.md` *(intro)*
+  - 📁 **claude** (1 docs)
+    - 📄 `claude.md` *(intro)*
+  - 📁 **cursor** (1 docs)
+    - 📄 `cursor.md` *(intro)*
+- 📁 **compliance** (6 docs)
+  - 📄 `compliance.md` *(intro)*
+  - 📁 **cloudeagle** (1 docs)
+    - 📄 `cloudeagle.md` *(intro)*
+  - 📁 **elba** (1 docs)
+    - 📄 `elba.md` *(intro)*
+  - 📁 **truto** (1 docs)
+    - 📄 `truto.md` *(intro)*
+  - 📁 **vanta** (1 docs)
+    - 📄 `vanta.md` *(intro)*
+  - 📁 **vanta-eu** (1 docs)
+    - 📄 `vanta-eu.md` *(intro)*
+- 📁 **data-forwarding** (5 docs)
+  - 📄 `data-forwarding.md` *(intro)*
+  - 📁 **amazon-sqs** (1 docs)
+    - 📄 `amazon-sqs.md` *(intro)*
+  - 📁 **grafana** (1 docs)
+    - 📄 `grafana.md` *(intro)*
+  - 📁 **segment** (1 docs)
+    - 📄 `segment.md` *(intro)*
+  - 📁 **splunk** (1 docs)
+    - 📄 `splunk.md` *(intro)*
+- 📁 **debugging** (12 docs)
+  - 📄 `debugging.md` *(intro)*
+  - 📁 **apigene** (1 docs)
+    - 📄 `apigene.md` *(intro)*
+  - 📁 **codecomet** (1 docs)
+    - 📄 `codecomet.md` *(intro)*
+  - 📁 **foamai** (1 docs)
+    - 📄 `foamai.md` *(intro)*
+  - 📁 **logicstar** (1 docs)
+    - 📄 `logicstar.md` *(intro)*
+  - 📁 **phoebeai** (1 docs)
+    - 📄 `phoebeai.md` *(intro)*
+  - 📁 **qckfx** (1 docs)
+    - 📄 `qckfx.md` *(intro)*
+  - 📁 **revisedev** (1 docs)
+    - 📄 `revisedev.md` *(intro)*
+  - 📁 **rookout** (1 docs)
+    - 📄 `rookout.md` *(intro)*
+  - 📁 **sevvy** (1 docs)
+    - 📄 `sevvy.md` *(intro)*
+  - 📁 **sourcery** (1 docs)
+    - 📄 `sourcery.md` *(intro)*
+  - 📁 **tembo** (1 docs)
+    - 📄 `tembo.md` *(intro)*
+- 📁 **deployment** (4 docs)
+  - 📄 `deployment.md` *(intro)*
+  - 📁 **expo** (1 docs)
+    - 📄 `expo.md` *(intro)*
+  - 📁 **heroku** (1 docs)
+    - 📄 `heroku.md` *(intro)*
+  - 📁 **vercel** (1 docs)
+    - 📄 `vercel.md` *(intro)*
+- 📁 **feature-flag** (8 docs)
+  - 📄 `feature-flag.md` *(intro)*
+  - 📁 **flagsmith** (1 docs)
+    - 📄 `flagsmith.md` *(intro)*
+  - 📁 **generic** (1 docs)
+    - 📄 `generic.md` *(intro)*
+  - 📁 **keyflow** (1 docs)
+    - 📄 `keyflow.md` *(intro)*
+  - 📁 **launchdarkly** (1 docs)
+    - 📄 `launchdarkly.md` *(intro)*
+  - 📁 **split** (1 docs)
+    - 📄 `split.md` *(intro)*
+  - 📁 **statsig** (1 docs)
+    - 📄 `statsig.md` *(intro)*
+  - 📁 **unleash** (1 docs)
+    - 📄 `unleash.md` *(intro)*
+- 📁 **integration-platform** (17 docs)
+  - 📄 `integration-platform.md` *(intro)*
+  - 📄 `internal-integration.md`
+  - 📄 `public-integration.md`
+  - 📄 `webhooks.md`
+  - 📁 **ui-components** (5 docs)
+    - 📄 `alert-rule-action.md`
+    - 📄 `formfield.md`
+    - 📄 `issue-link.md`
+    - 📄 `stacktrace-link.md`
+    - 📄 `ui-components.md` *(intro)*
+  - 📁 **webhooks** (8 docs)
+    - 📄 `comments.md`
+    - 📄 `errors.md`
+    - 📄 `installation.md`
+    - 📄 `issue-alerts.md`
+    - 📄 `issues.md`
+    - 📄 `metric-alerts.md`
+    - 📄 `preprod-artifacts.md`
+    - 📄 `seer.md`
+- 📁 **issue-tracking** (18 docs)
+  - 📄 `issue-tracking.md` *(intro)*
+  - 📄 `sourcegraph.md`
+  - 📁 **asana** (1 docs)
+    - 📄 `asana.md` *(intro)*
+  - 📁 **bugsniff** (1 docs)
+    - 📄 `bugsniff.md` *(intro)*
+  - 📁 **clickup** (1 docs)
+    - 📄 `clickup.md` *(intro)*
+  - 📁 **factory** (1 docs)
+    - 📄 `factory.md` *(intro)*
+  - 📁 **goast** (1 docs)
+    - 📄 `goast.md` *(intro)*
+  - 📁 **height** (1 docs)
+    - 📄 `height.md` *(intro)*
+  - 📁 **incidentio** (1 docs)
+    - 📄 `incidentio.md` *(intro)*
+  - 📁 **jira** (1 docs)
+    - 📄 `jira.md` *(intro)*
+  - 📁 **kitemaker** (1 docs)
+    - 📄 `kitemaker.md` *(intro)*
+  - 📁 **linear** (1 docs)
+    - 📄 `linear.md` *(intro)*
+  - 📁 **makeplane** (1 docs)
+    - 📄 `makeplane.md` *(intro)*
+  - 📁 **sentry-linear-agent** (1 docs)
+    - 📄 `sentry-linear-agent.md` *(intro)*
+  - 📁 **shortcut** (1 docs)
+    - 📄 `shortcut.md` *(intro)*
+  - 📁 **starsling** (1 docs)
+    - 📄 `starsling.md` *(intro)*
+  - 📁 **teamcamp** (1 docs)
+    - 📄 `teamcamp.md` *(intro)*
+  - 📁 **teamwork** (1 docs)
+    - 📄 `teamwork.md` *(intro)*
+- 📁 **notification-incidents** (14 docs)
+  - 📄 `notification-incidents.md` *(intro)*
+  - 📁 **blar** (1 docs)
+    - 📄 `blar.md` *(intro)*
+  - 📁 **cased** (1 docs)
+    - 📄 `cased.md` *(intro)*
+  - 📁 **discord** (1 docs)
+    - 📄 `discord.md` *(intro)*
+  - 📁 **glueai** (1 docs)
+    - 📄 `glueai.md` *(intro)*
+  - 📁 **msteams** (1 docs)
+    - 📄 `msteams.md` *(intro)*
+  - 📁 **opsgenie** (1 docs)
+    - 📄 `opsgenie.md` *(intro)*
+  - 📁 **pagerduty** (1 docs)
+    - 📄 `pagerduty.md` *(intro)*
+  - 📁 **pagertree** (1 docs)
+    - 📄 `pagertree.md` *(intro)*
+  - 📁 **rootly** (1 docs)
+    - 📄 `rootly.md` *(intro)*
+  - 📁 **signl4** (1 docs)
+    - 📄 `signl4.md` *(intro)*
+  - 📁 **slack** (1 docs)
+    - 📄 `slack.md` *(intro)*
+  - 📁 **spikesh** (1 docs)
+    - 📄 `spikesh.md` *(intro)*
+  - 📁 **telegram-alerts-bot** (1 docs)
+    - 📄 `telegram-alerts-bot.md` *(intro)*
+- 📁 **session-replay** (6 docs)
+  - 📄 `betterbugs.md`
+  - 📄 `fullstory.md`
+  - 📄 `jam.md`
+  - 📄 `openreplay.md`
+  - 📄 `session-replay.md` *(intro)*
+  - 📁 **atlas** (1 docs)
+    - 📄 `atlas.md` *(intro)*
+- 📁 **source-code-mgmt** (8 docs)
+  - 📄 `source-code-mgmt.md` *(intro)*
+  - 📁 **azure-devops** (1 docs)
+    - 📄 `azure-devops.md` *(intro)*
+  - 📁 **bitbucket** (1 docs)
+    - 📄 `bitbucket.md` *(intro)*
+  - 📁 **continuedev** (1 docs)
+    - 📄 `continuedev.md` *(intro)*
+  - 📁 **github** (1 docs)
+    - 📄 `github.md` *(intro)*
+  - 📁 **gitlab** (1 docs)
+    - 📄 `gitlab.md` *(intro)*
+  - 📁 **perforce** (1 docs)
+    - 📄 `perforce.md` *(intro)*
+  - 📁 **source-context** (1 docs)
+    - 📄 `source-context.md` *(intro)*
+- 📁 **third-party-integrations** (1 docs)
+  - 📄 `third-party-integrations.md` *(intro)*
+- 📄 `integrations.md`
+- 📄 `troubleshooting.md`
+
+### organization (14 docs total)
 
 - 📁 **authentication** (8 docs)
   - 📄 `authentication.md` *(intro)*
@@ -216,203 +419,13 @@ The documentation is organized into three levels:
   - 📄 `early-adopter-features.md` *(intro)*
 - 📁 **getting-started** (1 docs)
   - 📄 `getting-started.md` *(intro)*
-- 📁 **integrations** (105 docs)
-  - 📄 `integrations.md` *(intro)*
-  - 📄 `troubleshooting.md`
-  - 📁 **cloud-monitoring** (5 docs)
-    - 📄 `cloud-monitoring.md` *(intro)*
-    - 📁 **aws-lambda** (2 docs)
-      - 📄 `aws-lambda.md` *(intro)*
-      - 📄 `how-it-works.md`
-    - 📁 **cloudflare-workers** (1 docs)
-      - 📄 `cloudflare-workers.md` *(intro)*
-    - 📁 **gcp-cloud-run** (1 docs)
-      - 📄 `gcp-cloud-run.md` *(intro)*
-  - 📁 **compliance** (6 docs)
-    - 📄 `compliance.md` *(intro)*
-    - 📁 **cloudeagle** (1 docs)
-      - 📄 `cloudeagle.md` *(intro)*
-    - 📁 **elba** (1 docs)
-      - 📄 `elba.md` *(intro)*
-    - 📁 **truto** (1 docs)
-      - 📄 `truto.md` *(intro)*
-    - 📁 **vanta** (1 docs)
-      - 📄 `vanta.md` *(intro)*
-    - 📁 **vanta-eu** (1 docs)
-      - 📄 `vanta-eu.md` *(intro)*
-  - 📁 **cursor** (1 docs)
-    - 📄 `cursor.md` *(intro)*
-  - 📁 **data-forwarding** (5 docs)
-    - 📄 `data-forwarding.md` *(intro)*
-    - 📁 **amazon-sqs** (1 docs)
-      - 📄 `amazon-sqs.md` *(intro)*
-    - 📁 **grafana** (1 docs)
-      - 📄 `grafana.md` *(intro)*
-    - 📁 **segment** (1 docs)
-      - 📄 `segment.md` *(intro)*
-    - 📁 **splunk** (1 docs)
-      - 📄 `splunk.md` *(intro)*
-  - 📁 **debugging** (12 docs)
-    - 📄 `debugging.md` *(intro)*
-    - 📁 **apigene** (1 docs)
-      - 📄 `apigene.md` *(intro)*
-    - 📁 **codecomet** (1 docs)
-      - 📄 `codecomet.md` *(intro)*
-    - 📁 **foamai** (1 docs)
-      - 📄 `foamai.md` *(intro)*
-    - 📁 **logicstar** (1 docs)
-      - 📄 `logicstar.md` *(intro)*
-    - 📁 **phoebeai** (1 docs)
-      - 📄 `phoebeai.md` *(intro)*
-    - 📁 **qckfx** (1 docs)
-      - 📄 `qckfx.md` *(intro)*
-    - 📁 **revisedev** (1 docs)
-      - 📄 `revisedev.md` *(intro)*
-    - 📁 **rookout** (1 docs)
-      - 📄 `rookout.md` *(intro)*
-    - 📁 **sevvy** (1 docs)
-      - 📄 `sevvy.md` *(intro)*
-    - 📁 **sourcery** (1 docs)
-      - 📄 `sourcery.md` *(intro)*
-    - 📁 **tembo** (1 docs)
-      - 📄 `tembo.md` *(intro)*
-  - 📁 **deployment** (4 docs)
-    - 📄 `deployment.md` *(intro)*
-    - 📁 **expo** (1 docs)
-      - 📄 `expo.md` *(intro)*
-    - 📁 **heroku** (1 docs)
-      - 📄 `heroku.md` *(intro)*
-    - 📁 **vercel** (1 docs)
-      - 📄 `vercel.md` *(intro)*
-  - 📁 **feature-flag** (8 docs)
-    - 📄 `feature-flag.md` *(intro)*
-    - 📁 **flagsmith** (1 docs)
-      - 📄 `flagsmith.md` *(intro)*
-    - 📁 **generic** (1 docs)
-      - 📄 `generic.md` *(intro)*
-    - 📁 **keyflow** (1 docs)
-      - 📄 `keyflow.md` *(intro)*
-    - 📁 **launchdarkly** (1 docs)
-      - 📄 `launchdarkly.md` *(intro)*
-    - 📁 **split** (1 docs)
-      - 📄 `split.md` *(intro)*
-    - 📁 **statsig** (1 docs)
-      - 📄 `statsig.md` *(intro)*
-    - 📁 **unleash** (1 docs)
-      - 📄 `unleash.md` *(intro)*
-  - 📁 **integration-platform** (16 docs)
-    - 📄 `integration-platform.md` *(intro)*
-    - 📄 `internal-integration.md`
-    - 📄 `public-integration.md`
-    - 📄 `webhooks.md`
-    - 📁 **ui-components** (5 docs)
-      - 📄 `alert-rule-action.md`
-      - 📄 `formfield.md`
-      - 📄 `issue-link.md`
-      - 📄 `stacktrace-link.md`
-      - 📄 `ui-components.md` *(intro)*
-    - 📁 **webhooks** (7 docs)
-      - 📄 `comments.md`
-      - 📄 `errors.md`
-      - 📄 `installation.md`
-      - 📄 `issue-alerts.md`
-      - 📄 `issues.md`
-      - 📄 `metric-alerts.md`
-      - 📄 `seer.md`
-  - 📁 **issue-tracking** (18 docs)
-    - 📄 `issue-tracking.md` *(intro)*
-    - 📄 `sourcegraph.md`
-    - 📁 **asana** (1 docs)
-      - 📄 `asana.md` *(intro)*
-    - 📁 **bugsniff** (1 docs)
-      - 📄 `bugsniff.md` *(intro)*
-    - 📁 **clickup** (1 docs)
-      - 📄 `clickup.md` *(intro)*
-    - 📁 **factory** (1 docs)
-      - 📄 `factory.md` *(intro)*
-    - 📁 **goast** (1 docs)
-      - 📄 `goast.md` *(intro)*
-    - 📁 **height** (1 docs)
-      - 📄 `height.md` *(intro)*
-    - 📁 **incidentio** (1 docs)
-      - 📄 `incidentio.md` *(intro)*
-    - 📁 **jira** (1 docs)
-      - 📄 `jira.md` *(intro)*
-    - 📁 **kitemaker** (1 docs)
-      - 📄 `kitemaker.md` *(intro)*
-    - 📁 **linear** (1 docs)
-      - 📄 `linear.md` *(intro)*
-    - 📁 **makeplane** (1 docs)
-      - 📄 `makeplane.md` *(intro)*
-    - 📁 **sentry-linear-agent** (1 docs)
-      - 📄 `sentry-linear-agent.md` *(intro)*
-    - 📁 **shortcut** (1 docs)
-      - 📄 `shortcut.md` *(intro)*
-    - 📁 **starsling** (1 docs)
-      - 📄 `starsling.md` *(intro)*
-    - 📁 **teamcamp** (1 docs)
-      - 📄 `teamcamp.md` *(intro)*
-    - 📁 **teamwork** (1 docs)
-      - 📄 `teamwork.md` *(intro)*
-  - 📁 **notification-incidents** (14 docs)
-    - 📄 `notification-incidents.md` *(intro)*
-    - 📁 **blar** (1 docs)
-      - 📄 `blar.md` *(intro)*
-    - 📁 **cased** (1 docs)
-      - 📄 `cased.md` *(intro)*
-    - 📁 **discord** (1 docs)
-      - 📄 `discord.md` *(intro)*
-    - 📁 **glueai** (1 docs)
-      - 📄 `glueai.md` *(intro)*
-    - 📁 **msteams** (1 docs)
-      - 📄 `msteams.md` *(intro)*
-    - 📁 **opsgenie** (1 docs)
-      - 📄 `opsgenie.md` *(intro)*
-    - 📁 **pagerduty** (1 docs)
-      - 📄 `pagerduty.md` *(intro)*
-    - 📁 **pagertree** (1 docs)
-      - 📄 `pagertree.md` *(intro)*
-    - 📁 **rootly** (1 docs)
-      - 📄 `rootly.md` *(intro)*
-    - 📁 **signl4** (1 docs)
-      - 📄 `signl4.md` *(intro)*
-    - 📁 **slack** (1 docs)
-      - 📄 `slack.md` *(intro)*
-    - 📁 **spikesh** (1 docs)
-      - 📄 `spikesh.md` *(intro)*
-    - 📁 **telegram-alerts-bot** (1 docs)
-      - 📄 `telegram-alerts-bot.md` *(intro)*
-  - 📁 **session-replay** (6 docs)
-    - 📄 `betterbugs.md`
-    - 📄 `fullstory.md`
-    - 📄 `jam.md`
-    - 📄 `openreplay.md`
-    - 📄 `session-replay.md` *(intro)*
-    - 📁 **atlas** (1 docs)
-      - 📄 `atlas.md` *(intro)*
-  - 📁 **source-code-mgmt** (7 docs)
-    - 📄 `source-code-mgmt.md` *(intro)*
-    - 📁 **azure-devops** (1 docs)
-      - 📄 `azure-devops.md` *(intro)*
-    - 📁 **bitbucket** (1 docs)
-      - 📄 `bitbucket.md` *(intro)*
-    - 📁 **continuedev** (1 docs)
-      - 📄 `continuedev.md` *(intro)*
-    - 📁 **github** (1 docs)
-      - 📄 `github.md` *(intro)*
-    - 📁 **gitlab** (1 docs)
-      - 📄 `gitlab.md` *(intro)*
-    - 📁 **perforce** (1 docs)
-      - 📄 `perforce.md` *(intro)*
-  - 📁 **third-party-integrations** (1 docs)
-    - 📄 `third-party-integrations.md` *(intro)*
 - 📁 **membership** (1 docs)
   - 📄 `membership.md` *(intro)*
 - 📄 `organization.md`
 
-### platforms (1716 docs total)
+### platforms (1748 docs total)
 
-- 📁 **android** (107 docs)
+- 📁 **android** (108 docs)
   - 📄 `android.md` *(intro)*
   - 📁 **build-distribution** (3 docs)
     - 📄 `auto-update.md`
@@ -543,6 +556,8 @@ The documentation is organized into three levels:
   - 📁 **size-analysis** (2 docs)
     - 📄 `insights.md`
     - 📄 `size-analysis.md` *(intro)*
+  - 📁 **snapshots** (1 docs)
+    - 📄 `snapshots.md` *(intro)*
   - 📁 **tracing** (9 docs)
     - 📄 `tracing.md` *(intro)*
     - 📁 **instrumentation** (5 docs)
@@ -567,9 +582,9 @@ The documentation is organized into three levels:
     - 📄 `user-feedback.md` *(intro)*
     - 📁 **configuration** (1 docs)
       - 📄 `configuration.md` *(intro)*
-- 📁 **apple** (94 docs)
+- 📁 **apple** (95 docs)
   - 📄 `apple.md` *(intro)*
-  - 📁 **common** (78 docs)
+  - 📁 **common** (79 docs)
     - 📄 `common.md` *(intro)*
     - 📁 **configuration** (16 docs)
       - 📄 `app-hangs.md`
@@ -630,6 +645,8 @@ The documentation is organized into three levels:
       - 📄 `performance-overhead.md`
       - 📄 `session-replay.md` *(intro)*
       - 📄 `troubleshooting.md`
+    - 📁 **snapshots** (1 docs)
+      - 📄 `snapshots.md` *(intro)*
     - 📁 **sourcecontext** (1 docs)
       - 📄 `sourcecontext.md` *(intro)*
     - 📁 **tracing** (8 docs)
@@ -651,8 +668,8 @@ The documentation is organized into three levels:
       - 📄 `visionos.md` *(intro)*
     - 📁 **watchos** (2 docs)
       - 📄 `watchos.md` *(intro)*
-- 📁 **dart** (120 docs)
-  - 📁 **common** (43 docs)
+- 📁 **dart** (122 docs)
+  - 📁 **common** (44 docs)
     - 📄 `common.md` *(intro)*
     - 📁 **configuration** (6 docs)
       - 📄 `configuration.md` *(intro)*
@@ -672,10 +689,11 @@ The documentation is organized into three levels:
       - 📄 `feature-flags.md` *(intro)*
     - 📁 **features** (1 docs)
       - 📄 `features.md` *(intro)*
-    - 📁 **integrations** (6 docs)
+    - 📁 **integrations** (7 docs)
       - 📄 `dio.md`
       - 📄 `file.md`
       - 📄 `firebase-remote-config.md`
+      - 📄 `graphql.md`
       - 📄 `http-integration.md`
       - 📄 `integrations.md` *(intro)*
       - 📄 `logging.md`
@@ -693,14 +711,14 @@ The documentation is organized into three levels:
       - 📄 `usage.md` *(intro)*
     - 📁 **user-feedback** (1 docs)
       - 📄 `user-feedback.md` *(intro)*
-  - 📁 **guides** (77 docs)
-    - 📁 **flutter** (77 docs)
+  - 📁 **guides** (78 docs)
+    - 📁 **flutter** (78 docs)
       - 📄 `flutter.md` *(intro)*
       - 📄 `manual-setup.md`
       - 📄 `migration.md`
       - 📄 `native-init.md`
       - 📄 `troubleshooting.md`
-- 📁 **dotnet** (94 docs)
+- 📁 **dotnet** (97 docs)
   - 📄 `dotnet.md` *(intro)*
   - 📁 **common** (61 docs)
     - 📄 `common.md` *(intro)*
@@ -744,10 +762,10 @@ The documentation is organized into three levels:
       - 📄 `usage.md` *(intro)*
     - 📁 **user-feedback** (2 docs)
       - 📄 `user-feedback.md` *(intro)*
-  - 📁 **guides** (32 docs)
-    - 📁 **android** (1 docs)
+  - 📁 **guides** (35 docs)
+    - 📁 **android** (2 docs)
       - 📄 `android.md` *(intro)*
-    - 📁 **apple** (1 docs)
+    - 📁 **apple** (2 docs)
       - 📄 `apple.md` *(intro)*
     - 📁 **aspnet** (4 docs)
       - 📄 `aspnet.md` *(intro)*
@@ -760,6 +778,8 @@ The documentation is organized into three levels:
       - 📄 `aws-lambda.md` *(intro)*
     - 📁 **azure-functions-worker** (1 docs)
       - 📄 `azure-functions-worker.md` *(intro)*
+    - 📁 **blazor-server** (1 docs)
+      - 📄 `blazor-server.md` *(intro)*
     - 📁 **blazor-webassembly** (1 docs)
       - 📄 `blazor-webassembly.md` *(intro)*
     - 📁 **entityframework** (2 docs)
@@ -787,7 +807,7 @@ The documentation is organized into three levels:
       - 📄 `ignoring-exceptions.md`
       - 📄 `troubleshooting.md`
       - 📄 `xamarin.md` *(intro)*
-- 📁 **elixir** (31 docs)
+- 📁 **elixir** (33 docs)
   - 📄 `elixir.md` *(intro)*
   - 📄 `migration.md`
   - 📁 **configuration** (6 docs)
@@ -827,8 +847,12 @@ The documentation is organized into three levels:
       - 📄 `telemetry.md` *(intro)*
   - 📁 **logs** (1 docs)
     - 📄 `logs.md` *(intro)*
+  - 📁 **metrics** (1 docs)
+    - 📄 `metrics.md` *(intro)*
   - 📁 **security-policy-reporting** (1 docs)
     - 📄 `security-policy-reporting.md` *(intro)*
+  - 📁 **testing** (1 docs)
+    - 📄 `testing.md` *(intro)*
   - 📁 **tracing** (1 docs)
     - 📄 `tracing.md` *(intro)*
   - 📁 **usage** (3 docs)
@@ -841,8 +865,8 @@ The documentation is organized into three levels:
     - 📄 `user-feedback.md` *(intro)*
     - 📁 **configuration** (1 docs)
       - 📄 `configuration.md` *(intro)*
-- 📁 **go** (63 docs)
-  - 📁 **common** (51 docs)
+- 📁 **go** (65 docs)
+  - 📁 **common** (52 docs)
     - 📄 `common.md` *(intro)*
     - 📄 `migration.md`
     - 📄 `troubleshooting.md`
@@ -874,6 +898,8 @@ The documentation is organized into three levels:
       - 📄 `metrics.md` *(intro)*
     - 📁 **security-policy-reporting** (1 docs)
       - 📄 `security-policy-reporting.md` *(intro)*
+    - 📁 **source-context** (1 docs)
+      - 📄 `source-context.md` *(intro)*
     - 📁 **tracing** (12 docs)
       - 📄 `tracing.md` *(intro)*
     - 📁 **usage** (6 docs)
@@ -883,7 +909,7 @@ The documentation is organized into three levels:
       - 📄 `usage.md` *(intro)*
     - 📁 **user-feedback** (2 docs)
       - 📄 `user-feedback.md` *(intro)*
-  - 📁 **guides** (7 docs)
+  - 📁 **guides** (8 docs)
     - 📁 **echo** (1 docs)
       - 📄 `echo.md` *(intro)*
     - 📁 **fasthttp** (1 docs)
@@ -892,6 +918,8 @@ The documentation is organized into three levels:
       - 📄 `fiber.md` *(intro)*
     - 📁 **gin** (1 docs)
       - 📄 `gin.md` *(intro)*
+    - 📁 **grpc** (1 docs)
+      - 📄 `grpc.md` *(intro)*
     - 📁 **http** (1 docs)
       - 📄 `http.md` *(intro)*
     - 📁 **iris** (1 docs)
@@ -951,9 +979,9 @@ The documentation is organized into three levels:
       - 📄 `set-level.md` *(intro)*
   - 📁 **user-feedback** (1 docs)
     - 📄 `user-feedback.md` *(intro)*
-- 📁 **java** (112 docs)
+- 📁 **java** (113 docs)
   - 📄 `usage.md`
-  - 📁 **common** (95 docs)
+  - 📁 **common** (96 docs)
     - 📄 `common.md` *(intro)*
     - 📁 **async** (1 docs)
       - 📄 `async.md` *(intro)*
@@ -978,13 +1006,14 @@ The documentation is organized into three levels:
       - 📄 `feature-flags.md` *(intro)*
     - 📁 **gradle** (1 docs)
       - 📄 `gradle.md` *(intro)*
-    - 📁 **integrations** (12 docs)
+    - 📁 **integrations** (13 docs)
       - 📄 `caffeine.md`
       - 📄 `ehcache.md`
       - 📄 `graphql.md`
       - 📄 `graphql22.md`
       - 📄 `integrations.md` *(intro)*
       - 📄 `jcache.md`
+      - 📄 `kafka.md`
       - 📄 `launchdarkly.md`
       - 📄 `openfeature.md`
       - 📄 `quartz.md`
@@ -1038,8 +1067,8 @@ The documentation is organized into three levels:
       - 📄 `record-user.md`
       - 📄 `spring-boot.md` *(intro)*
       - 📄 `webflux.md`
-- 📁 **javascript** (451 docs)
-  - 📁 **common** (204 docs)
+- 📁 **javascript** (458 docs)
+  - 📁 **common** (205 docs)
     - 📄 `common.md` *(intro)*
     - 📄 `sampling.md`
     - 📁 **ai-agent-monitoring** (2 docs)
@@ -1055,7 +1084,7 @@ The documentation is organized into three levels:
       - 📄 `sentry-testkit.md`
       - 📄 `shared-environments.md`
       - 📄 `web-workers.md`
-    - 📁 **configuration** (99 docs)
+    - 📁 **configuration** (100 docs)
       - 📄 `apis.md`
       - 📄 `async-context.md`
       - 📄 `configuration.md` *(intro)*
@@ -1120,26 +1149,26 @@ The documentation is organized into three levels:
       - 📄 `usage.md` *(intro)*
     - 📁 **user-feedback** (3 docs)
       - 📄 `user-feedback.md` *(intro)*
-  - 📁 **guides** (240 docs)
+  - 📁 **guides** (246 docs)
     - 📁 **angular** (6 docs)
       - 📄 `angular.md` *(intro)*
       - 📄 `angular1.md`
       - 📄 `manual-setup.md`
     - 📁 **astro** (4 docs)
       - 📄 `astro.md` *(intro)*
-    - 📁 **aws-lambda** (15 docs)
+    - 📁 **aws-lambda** (16 docs)
       - 📄 `aws-lambda.md` *(intro)*
       - 📄 `troubleshooting.md`
     - 📁 **azure-functions** (3 docs)
       - 📄 `azure-functions.md` *(intro)*
     - 📁 **bun** (2 docs)
       - 📄 `bun.md` *(intro)*
-    - 📁 **capacitor** (12 docs)
+    - 📁 **capacitor** (13 docs)
       - 📄 `capacitor.md` *(intro)*
       - 📄 `dsym.md`
       - 📄 `ionic.md`
       - 📄 `troubleshooting.md`
-    - 📁 **cloudflare** (15 docs)
+    - 📁 **cloudflare** (16 docs)
       - 📄 `cloudflare.md` *(intro)*
     - 📁 **connect** (3 docs)
       - 📄 `connect.md` *(intro)*
@@ -1152,8 +1181,10 @@ The documentation is organized into three levels:
       - 📄 `deno.md` *(intro)*
     - 📁 **effect** (1 docs)
       - 📄 `effect.md` *(intro)*
-    - 📁 **electron** (21 docs)
+    - 📁 **electron** (20 docs)
       - 📄 `electron.md` *(intro)*
+    - 📁 **elysia** (1 docs)
+      - 📄 `elysia.md` *(intro)*
     - 📁 **ember** (3 docs)
       - 📄 `ember.md` *(intro)*
     - 📁 **express** (4 docs)
@@ -1177,6 +1208,8 @@ The documentation is organized into three levels:
       - 📄 `nestjs.md` *(intro)*
     - 📁 **nextjs** (14 docs)
       - 📄 `nextjs.md` *(intro)*
+    - 📁 **nitro** (1 docs)
+      - 📄 `nitro.md` *(intro)*
     - 📁 **node** (10 docs)
       - 📄 `node.md` *(intro)*
     - 📁 **nuxt** (15 docs)
@@ -1202,7 +1235,7 @@ The documentation is organized into three levels:
       - 📄 `manual-setup__v10.7.0.md`
       - 📄 `manual-setup__v8.x.md`
       - 📄 `sveltekit.md` *(intro)*
-    - 📁 **tanstackstart-react** (8 docs)
+    - 📁 **tanstackstart-react** (10 docs)
       - 📄 `tanstackstart-react.md` *(intro)*
     - 📁 **vue** (6 docs)
       - 📄 `vue.md` *(intro)*
@@ -1377,7 +1410,7 @@ The documentation is organized into three levels:
     - 📄 `usage.md` *(intro)*
     - 📁 **set-level** (1 docs)
       - 📄 `set-level.md` *(intro)*
-- 📁 **python** (139 docs)
+- 📁 **python** (140 docs)
   - 📄 `python.md` *(intro)*
   - 📄 `sampling.md`
   - 📄 `troubleshooting.md`
@@ -1419,7 +1452,7 @@ The documentation is organized into three levels:
       - 📄 `transaction-name.md` *(intro)*
   - 📁 **feature-flags** (1 docs)
     - 📄 `feature-flags.md` *(intro)*
-  - 📁 **integrations** (74 docs)
+  - 📁 **integrations** (75 docs)
     - 📄 `default-integrations.md`
     - 📄 `integrations.md` *(intro)*
     - 📁 **aiohttp** (2 docs)
@@ -1517,6 +1550,8 @@ The documentation is organized into three levels:
       - 📄 `pymongo.md` *(intro)*
     - 📁 **pyramid** (1 docs)
       - 📄 `pyramid.md` *(intro)*
+    - 📁 **pyreqwest** (1 docs)
+      - 📄 `pyreqwest.md` *(intro)*
     - 📁 **quart** (1 docs)
       - 📄 `quart.md` *(intro)*
     - 📁 **ray** (1 docs)
@@ -1604,8 +1639,10 @@ The documentation is organized into three levels:
     - 📄 `user-feedback.md` *(intro)*
     - 📁 **configuration** (1 docs)
       - 📄 `configuration.md` *(intro)*
-- 📁 **react-native** (108 docs)
+- 📁 **react-native** (116 docs)
   - 📄 `react-native.md` *(intro)*
+  - 📁 **ai-agent-monitoring** (1 docs)
+    - 📄 `ai-agent-monitoring.md` *(intro)*
   - 📁 **build-distribution** (1 docs)
     - 📄 `build-distribution.md` *(intro)*
   - 📁 **configuration** (10 docs)
@@ -1627,14 +1664,15 @@ The documentation is organized into three levels:
       - 📄 `debug-files.md` *(intro)*
     - 📁 **sensitive-data** (1 docs)
       - 📄 `sensitive-data.md` *(intro)*
-  - 📁 **enriching-events** (11 docs)
+  - 📁 **enriching-events** (12 docs)
     - 📄 `enriching-events.md` *(intro)*
     - 📁 **attachments** (1 docs)
       - 📄 `attachments.md` *(intro)*
     - 📁 **breadcrumbs** (1 docs)
       - 📄 `breadcrumbs.md` *(intro)*
-    - 📁 **context** (1 docs)
+    - 📁 **context** (2 docs)
       - 📄 `context.md` *(intro)*
+      - 📄 `default-context.md`
     - 📁 **event-processors** (1 docs)
       - 📄 `event-processors.md` *(intro)*
     - 📁 **identify-user** (1 docs)
@@ -1653,7 +1691,8 @@ The documentation is organized into three levels:
     - 📄 `feature-flags.md` *(intro)*
   - 📁 **features** (1 docs)
     - 📄 `features.md` *(intro)*
-  - 📁 **integrations** (11 docs)
+  - 📁 **integrations** (17 docs)
+    - 📄 `anthropic.md`
     - 📄 `component-names.md`
     - 📄 `component-tracking.md`
     - 📄 `consola.md`
@@ -1661,7 +1700,12 @@ The documentation is organized into three levels:
     - 📄 `custom.md`
     - 📄 `default.md`
     - 📄 `error-boundary.md`
+    - 📄 `google-genai.md`
+    - 📄 `graphql.md`
     - 📄 `integrations.md` *(intro)*
+    - 📄 `langchain.md`
+    - 📄 `langgraph.md`
+    - 📄 `openai.md`
     - 📄 `plugin.md`
     - 📄 `redux.md`
     - 📄 `unhandled-rejections.md`
@@ -1791,9 +1835,9 @@ The documentation is organized into three levels:
     - 📁 **rails** (1 docs)
   - 📁 **logs** (1 docs)
     - 📄 `logs.md` *(intro)*
-- 📁 **rust** (35 docs)
+- 📁 **rust** (36 docs)
   - 📄 `rust.md` *(intro)*
-  - 📁 **common** (31 docs)
+  - 📁 **common** (32 docs)
     - 📁 **configuration** (7 docs)
       - 📄 `configuration.md` *(intro)*
       - 📄 `draining.md`
@@ -1809,6 +1853,8 @@ The documentation is organized into three levels:
       - 📄 `enriching-events.md` *(intro)*
     - 📁 **logs** (1 docs)
       - 📄 `logs.md` *(intro)*
+    - 📁 **metrics** (1 docs)
+      - 📄 `metrics.md` *(intro)*
     - 📁 **security-policy-reporting** (1 docs)
       - 📄 `security-policy-reporting.md` *(intro)*
     - 📁 **source-context** (1 docs)
@@ -1907,9 +1953,9 @@ The documentation is organized into three levels:
       - 📄 `set-level.md` *(intro)*
   - 📁 **user-feedback** (1 docs)
     - 📄 `user-feedback.md` *(intro)*
-- 📁 **unreal** (44 docs)
+- 📁 **unreal** (47 docs)
   - 📄 `unreal.md` *(intro)*
-  - 📁 **configuration** (10 docs)
+  - 📁 **configuration** (13 docs)
     - 📄 `configuration.md` *(intro)*
     - 📄 `environments.md`
     - 📄 `filtering.md`
@@ -1918,12 +1964,14 @@ The documentation is organized into three levels:
     - 📄 `sampling.md`
     - 📁 **app-hangs** (1 docs)
       - 📄 `app-hangs.md` *(intro)*
+    - 📁 **building-plugin-dependencies** (1 docs)
+      - 📄 `building-plugin-dependencies.md` *(intro)*
+    - 📁 **crash-reporter** (3 docs)
+      - 📄 `crash-reporter.md` *(intro)*
     - 📁 **debug-symbols** (1 docs)
       - 📄 `debug-symbols.md` *(intro)*
     - 📁 **native-backend** (1 docs)
       - 📄 `native-backend.md` *(intro)*
-    - 📁 **setup-crashreporter** (1 docs)
-      - 📄 `setup-crashreporter.md` *(intro)*
   - 📁 **data-management** (10 docs)
     - 📄 `data-collected.md`
     - 📄 `data-management.md` *(intro)*
@@ -1980,10 +2028,11 @@ The documentation is organized into three levels:
   - 📄 `xbox.md` *(intro)*
 - 📄 `platforms.md`
 
-### pricing (15 docs total)
+### pricing (16 docs total)
 
-- 📁 **quotas** (13 docs)
+- 📁 **quotas** (14 docs)
   - 📄 `legacy-manage-transaction-quota.md`
+  - 📄 `manage-application-metrics-quota.md`
   - 📄 `manage-attachments-quota.md`
   - 📄 `manage-continuous-profile-hours.md`
   - 📄 `manage-cron-monitors.md`
@@ -1999,7 +2048,7 @@ The documentation is organized into three levels:
 - 📄 `legacy-pricing.md`
 - 📄 `pricing.md`
 
-### product (232 docs total)
+### product (188 docs total)
 
 - 📁 **ai-in-sentry** (5 docs)
   - 📄 `ai-in-sentry.md` *(intro)*
@@ -2011,19 +2060,6 @@ The documentation is organized into three levels:
       - 📄 `autofix.md` *(intro)*
     - 📁 **code-review** (1 docs)
       - 📄 `code-review.md` *(intro)*
-- 📁 **alerts** (10 docs)
-  - 📄 `alert-types.md`
-  - 📄 `alerts.md` *(intro)*
-  - 📄 `best-practices.md`
-  - 📁 **create-alerts** (5 docs)
-    - 📄 `create-alerts.md` *(intro)*
-    - 📄 `issue-alert-config.md`
-    - 📄 `metric-alert-config.md`
-    - 📄 `routing-alerts.md`
-    - 📄 `uptime-alert-config.md`
-  - 📁 **notifications** (2 docs)
-    - 📄 `notification-settings.md`
-    - 📄 `notifications.md` *(intro)*
 - 📁 **build-distribution** (1 docs)
   - 📄 `build-distribution.md` *(intro)*
 - 📁 **codecov** (4 docs)
@@ -2031,21 +2067,12 @@ The documentation is organized into three levels:
   - 📄 `how-it-works.md`
   - 📄 `set-up.md`
   - 📄 `troubleshooting.md`
-- 📁 **crons** (7 docs)
-  - 📄 `alerts-backend-insights-migration.md`
-  - 📄 `crons.md` *(intro)*
-  - 📄 `job-monitoring.md`
-  - 📄 `legacy-endpoint-migration.md`
-  - 📄 `troubleshooting.md`
-  - 📁 **getting-started** (2 docs)
-    - 📄 `getting-started.md` *(intro)*
-    - 📁 **http** (1 docs)
-      - 📄 `http.md` *(intro)*
-- 📁 **dashboards** (24 docs)
+- 📁 **dashboards** (25 docs)
   - 📄 `dashboards.md` *(intro)*
   - 📁 **custom-dashboards** (1 docs)
     - 📄 `custom-dashboards.md` *(intro)*
-  - 📁 **sentry-dashboards** (20 docs)
+  - 📁 **sentry-dashboards** (21 docs)
+    - 📄 `nextjs.md`
     - 📄 `outbound-api-requests.md`
     - 📄 `sentry-dashboards.md` *(intro)*
     - 📄 `transaction-summary.md`
@@ -2118,49 +2145,14 @@ The documentation is organized into three levels:
       - 📄 `web.md` *(intro)*
   - 📁 **trace-explorer** (1 docs)
     - 📄 `trace-explorer.md` *(intro)*
-- 📁 **insights** (27 docs)
-  - 📄 `getting-started.md`
-  - 📄 `insights.md` *(intro)*
-  - 📄 `performance-overhead.md`
-  - 📁 **backend** (7 docs)
-    - 📄 `backend.md` *(intro)*
-    - 📄 `queries.md`
-    - 📄 `requests.md`
-    - 📁 **caches** (2 docs)
-      - 📄 `cache-page.md`
-      - 📄 `caches.md` *(intro)*
-    - 📁 **queue-monitoring** (2 docs)
-      - 📄 `queue-monitoring.md` *(intro)*
-      - 📄 `queues-page.md`
-  - 📁 **frontend** (6 docs)
-    - 📄 `assets.md`
-    - 📄 `frontend.md` *(intro)*
-    - 📄 `network-requests.md`
-    - 📄 `session-health.md`
-    - 📁 **web-vitals** (2 docs)
-      - 📄 `web-vitals-concepts.md`
-      - 📄 `web-vitals.md` *(intro)*
-  - 📁 **mobile** (6 docs)
-    - 📄 `mobile.md` *(intro)*
-    - 📄 `network-requests.md`
-    - 📄 `session-health.md`
-    - 📁 **mobile-vitals** (3 docs)
-      - 📄 `app-starts.md`
-      - 📄 `mobile-vitals.md` *(intro)*
-      - 📄 `screen-loads.md`
-  - 📁 **overview** (5 docs)
-    - 📄 `metrics.md`
-    - 📄 `overview.md` *(intro)*
-    - 📄 `transaction-summary.md`
-    - 📁 **filters-display** (2 docs)
-      - 📄 `filters-display.md` *(intro)*
-      - 📄 `widgets.md`
-- 📁 **issues** (37 docs)
+- 📁 **issues** (39 docs)
   - 📄 `issues.md` *(intro)*
   - 📁 **grouping-and-fingerprints** (1 docs)
     - 📄 `grouping-and-fingerprints.md` *(intro)*
-  - 📁 **issue-details** (28 docs)
+  - 📁 **issue-details** (29 docs)
     - 📄 `issue-details.md` *(intro)*
+    - 📁 **ai-detected-issues** (1 docs)
+      - 📄 `ai-detected-issues.md` *(intro)*
     - 📁 **breadcrumbs** (1 docs)
       - 📄 `breadcrumbs.md` *(intro)*
     - 📁 **error-issues** (1 docs)
@@ -2186,6 +2178,8 @@ The documentation is organized into three levels:
     - 📄 `issue-priority.md` *(intro)*
   - 📁 **issue-views** (1 docs)
     - 📄 `issue-views.md` *(intro)*
+  - 📁 **monitors-and-alerts** (1 docs)
+    - 📄 `monitors-and-alerts.md` *(intro)*
   - 📁 **ownership-rules** (1 docs)
     - 📄 `ownership-rules.md` *(intro)*
   - 📁 **reprocessing** (1 docs)
@@ -2196,27 +2190,24 @@ The documentation is organized into three levels:
       - 📄 `escalating-issues.md` *(intro)*
   - 📁 **suspect-commits** (1 docs)
     - 📄 `suspect-commits.md` *(intro)*
-- 📁 **new-monitors-and-alerts** (17 docs)
-  - 📄 `new-monitors-and-alerts.md` *(intro)*
-  - 📁 **alerts** (4 docs)
+- 📁 **monitors-and-alerts** (12 docs)
+  - 📄 `monitors-and-alerts.md` *(intro)*
+  - 📁 **alerts** (1 docs)
     - 📄 `alerts.md` *(intro)*
-    - 📄 `best-practices.md`
-    - 📁 **notifications** (2 docs)
-      - 📄 `notification-settings.md`
-      - 📄 `notifications.md` *(intro)*
-  - 📁 **monitors** (12 docs)
+  - 📁 **monitors** (10 docs)
     - 📄 `monitors.md` *(intro)*
-    - 📁 **crons** (7 docs)
-      - 📄 `alerts-backend-insights-migration.md`
+    - 📁 **crons** (5 docs)
       - 📄 `crons.md` *(intro)*
       - 📄 `job-monitoring.md`
-      - 📄 `legacy-endpoint-migration.md`
       - 📄 `troubleshooting.md`
     - 📁 **uptime-monitoring** (4 docs)
       - 📄 `automatic-detection.md`
       - 📄 `troubleshooting.md`
       - 📄 `uptime-monitoring.md` *(intro)*
       - 📄 `uptime-tracing.md`
+- 📁 **notifications** (2 docs)
+  - 📄 `notification-settings.md`
+  - 📄 `notifications.md` *(intro)*
 - 📁 **onboarding** (3 docs)
   - 📄 `alerts-dashboards.md`
   - 📄 `data-enrichment.md`
@@ -2288,13 +2279,15 @@ The documentation is organized into three levels:
 - 📁 **size-analysis** (2 docs)
   - 📄 `integrating-into-ci.md`
   - 📄 `size-analysis.md` *(intro)*
+- 📁 **snapshots** (4 docs)
+  - 📄 `integrating-into-ci.md`
+  - 📄 `snapshots.md` *(intro)*
+  - 📁 **reviewing-snapshots** (1 docs)
+    - 📄 `reviewing-snapshots.md` *(intro)*
+  - 📁 **uploading-snapshots** (1 docs)
+    - 📄 `uploading-snapshots.md` *(intro)*
 - 📁 **stats** (1 docs)
   - 📄 `stats.md` *(intro)*
-- 📁 **uptime-monitoring** (4 docs)
-  - 📄 `automatic-detection.md`
-  - 📄 `troubleshooting.md`
-  - 📄 `uptime-monitoring.md` *(intro)*
-  - 📄 `uptime-tracing.md`
 - 📁 **user-feedback** (2 docs)
   - 📄 `setup.md`
   - 📄 `user-feedback.md` *(intro)*

@@ -107,6 +107,7 @@ Sentry.init({
   dsn: "_YOUR_DSN_HERE_",
   // Tracing must be enabled for agent monitoring to work
   tracesSampleRate: 1.0,
+  streamGenAiSpans: true,
   integrations: [
     Sentry.langGraphIntegration({
       // your options here

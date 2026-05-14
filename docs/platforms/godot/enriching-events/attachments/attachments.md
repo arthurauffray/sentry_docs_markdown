@@ -68,7 +68,7 @@ SentrySDK.clear_attachments()
 
 > **Note:** Sentry allows at most 40MB for a compressed request, and at most 200MB of uncompressed attachments per event, including the crash report file (if applicable). Uploads exceeding this size are rejected with HTTP error `413 Payload Too Large` and the data is dropped immediately. To add larger or more files, consider secondary storage options.
 
-Attachments are saved for 30 days. Newly submitted attachments will not be stored if your total storage quota has been exceeded. You can delete attachments or their containing events at any time. Deleting an attachment does not affect your quota - Sentry counts an attachment toward your quota as soon as it is stored.
+Attachments are retained for 30 or 90 days, based on [your plan's data retention period](/security-legal-pii/security/data-retention-periods/#default-data-retention-by-plan). Newly submitted attachments will not be stored if your total storage quota has been exceeded. You can delete attachments or their containing events at any time. Deleting an attachment does not affect your quota - Sentry counts an attachment toward your quota as soon as it is stored.
 
 Learn more about how attachments impact your [quota](/pricing/quotas/).
 
@@ -85,8 +85,8 @@ By default, access is granted to all members when storage is enabled. If a membe
 
 [Minidumps](/platforms/native/guides/minidumps/#what-is-a-minidump) may contain sensitive information about the target system, such as environment variables, local pathnames, or in-memory representations of input fields, including passwords. By default, Sentry only uses minidump files to create events and immediately drops them. All sensitive information is stripped from the resulting events.
 
-All attachments types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
-are stored for 30 days when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
+All attachment types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
+are retained for 30 or 90 days, based on [your plan's data retention period](/security-legal-pii/security/data-retention-periods/#default-data-retention-by-plan) when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
 
 
 > **Note:** ☝ This feature is supported on Windows, Linux, and Android.

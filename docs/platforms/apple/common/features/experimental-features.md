@@ -68,22 +68,6 @@ Indicators for reliable environments include:
 
 Learn more in the [Session Replay](/session-replay/) documentation.
 
-## Metrics
-
-Use [Metrics](/metrics/) to send counters, gauges, and distributions from your application to Sentry. Once in Sentry, these metrics can be viewed alongside related errors, traces, and logs, and searched using their individual attributes.
-
-The metrics feature is enabled by default, but metrics are not collected automatically. You must manually call the `SentrySDK.metrics` API to record metrics (e.g., `SentrySDK.metrics.count(key: "my_counter", value: 1)`). To disable the feature entirely:
-
-```swift
-options.experimental.enableMetrics = false
-```
-
-```objc
-options.experimental.enableMetrics = NO;
-```
-
-Learn more in the [Metrics documentation](/metrics/).
-
 ## Providing Feedback
 
 Let us know if you have feedback through [GitHub issues](https://github.com/getsentry/sentry-cocoa/issues). Your feedback helps us improve these experimental features and move them toward stable releases.

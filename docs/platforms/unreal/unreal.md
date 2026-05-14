@@ -13,15 +13,16 @@ Unreal Engine SDK builds on top of other Sentry SDKs and extends them with Unrea
   - macOS by using the [macOS SDK](/platforms/apple/guides/macos/) to support Objective-C, Swift, C and C++
   - iOS by using the [iOS SDK](/platforms/apple/guides/ios/) to support Objective-C, Swift, C and C++
   - Android by using the [Android SDK](/platforms/android/) to support Java, Kotlin, C and C++
-- Compatible with default [Crash Reporter Client](/platforms/unreal/configuration/setup-crashreporter/) provided along with Unreal Engine
-- [Sentry Crash Reporter](/platforms/unreal/configuration/setup-crashreporter/#sentry-crash-reporter) dialog for collecting user feedback on crashes
+- [Crash Reporter](/platforms/unreal/configuration/crash-reporter/) support
+  - [Sentry Crash Reporter](/platforms/unreal/configuration/crash-reporter/sentry-crash-reporter/) - standalone app for collecting user feedback after a crash
+  - Compatibility with the default [Crash Reporter Client](/platforms/unreal/configuration/crash-reporter/crash-reporter-client/) provided along with Unreal Engine
 - [PlayStation](/platforms/playstation/), [Xbox](/platforms/xbox/) and [Nintendo Switch](/platforms/nintendo-switch/) support
 - [Release health](/platforms/unreal/configuration/releases/) to keep track of crash free users and sessions
 - [Structured Logging](/platforms/unreal/logs/) to capture and send log messages with additional context
 - [Metrics](/platforms/unreal/metrics/) to track counters, gauges, and distributions
 - [Offline Caching](/platforms/unreal/configuration/options/#EnableOfflineCaching) stores event data to disk in case the device is not online
 
-> **Warning:** To automatically capture crashes on Windows with UE 5.1 or older, you have to configure the [Crash Reporter Client](/platforms/unreal/configuration/setup-crashreporter/). Starting from UE 5.2, the provided API allows you to switch between default (CRC) and third-party (Sentry) crash-handling solutions, so the CRC configuration step isn't required. The two are mutually exclusive and can't be used simultaneously.
+> **Warning:** To automatically capture crashes on Windows with UE 5.1 or older, you have to configure the [Crash Reporter Client](/platforms/unreal/configuration/crash-reporter/crash-reporter-client/). Starting from UE 5.2, the provided API allows you to switch between default (CRC) and third-party (Sentry) crash-handling solutions, so the CRC configuration step isn't required. The two are mutually exclusive and can't be used simultaneously.
 
 On this page, we get you up and running with Sentry's SDK.
 
@@ -98,8 +99,8 @@ To view and resolve the recorded error, log into [sentry.io](https://sentry.io) 
 
 [Minidumps](/platforms/native/guides/minidumps/#what-is-a-minidump) may contain sensitive information about the target system, such as environment variables, local pathnames, or in-memory representations of input fields, including passwords. By default, Sentry only uses minidump files to create events and immediately drops them. All sensitive information is stripped from the resulting events.
 
-All attachments types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
-are stored for 30 days when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
+All attachment types, including log files, screenshots and minidumps (if you enable Store Minidumps As Attachments),
+are retained for 30 or 90 days, based on [your plan's data retention period](/security-legal-pii/security/data-retention-periods/#default-data-retention-by-plan) when sent to Sentry. Note that Sentry does not apply data scrubbing to attachments.
 
 
 > **Note:** ☝ This feature is supported on Windows, Linux, and Android.

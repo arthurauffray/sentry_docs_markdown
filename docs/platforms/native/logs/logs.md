@@ -26,6 +26,11 @@ With Sentry Structured Logs, you can send text-based log information from your a
 <!-- Platform-specific content: logs/options -->
 
 
+## Best Practices
+
+<!-- Platform-specific content: logs/best-practices -->
+
+
 ## Default Attributes
 
 <!-- Platform-specific content: logs/default-attributes -->

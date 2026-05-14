@@ -34,7 +34,7 @@ All SDKs that currently support transaction-based Profiling will be migrated ove
 
 > **Note:** If Continuous Profiling or UI Profiling are not supported on your SDK, you can fall back to the older transaction-based Profiling implementation for the platforms below.
 >
-> Transaction-based Profiling requires Sentry's tracing product being enabled beforehand. To enable tracing and performance monitoring features in the SDK, check out our [Insights guide](/product/insights/).
+> Transaction-based Profiling requires Sentry's tracing product being enabled beforehand. To enable tracing and performance monitoring features in the SDK, check out our [pre-built Sentry Dashboards](/product/dashboards/sentry-dashboards/).
 
 #### Mobile
 

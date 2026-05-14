@@ -115,6 +115,20 @@ Learn more about enriching events with screenshots in our [Screenshots documenta
 _(New in version 4.11.0)_
 
 
+Configures masking for error screenshots. When `attachScreenshot` is enabled, these options control what gets masked in the captured screenshot. Both `maskAllText` and `maskAllImages` default to `true`. You can also specify native view classes to mask or unmask using `maskedViewClasses` and `unmaskedViewClasses`.
+
+```javascript
+screenshot: {
+  maskAllText: true,
+  maskAllImages: true,
+  maskedViewClasses: ["MKMapView"],
+  unmaskedViewClasses: ["MyCustomSafeView"],
+}
+```
+
+Learn more in our [Screenshots documentation](/enriching-events/screenshots/).
+
+
 Renders a JSON representation of the entire view hierarchy of the application when an error happens and includes it as an attachment.
 Learn more about enriching events with the view hierarchy in our [View Hierarchy documentation](/enriching-events/viewhierarchy/).
 
@@ -255,10 +269,13 @@ This provides improved stack traces and richer crash context compared to the sta
 Set this boolean to `true` to automatically attach all threads to all logged events on Android.
 
 
+Set this boolean to `true` to attach full stack traces for all threads to all captured events on iOS. Requires `attachStacktrace` to be enabled (default: `true`).
+
+
 When enabled, ANR events whose stacktraces contain only system frames (for example, `java.lang` or `android.os`) are assigned a static fingerprint and grouped into a single issue, rather than creating many separate issues. Set this to `false` to restore per-stacktrace ANR grouping.
 
 
-Set this boolean to `false` to disable auto [performance monitoring](/product/insights/) tracking.
+Set this boolean to `false` to disable auto [performance monitoring](/product/dashboards/sentry-dashboards/) tracking.
 
 
 Set this boolean to `false` to disable [out of memory](/platforms/apple/guides/ios/configuration/out-of-memory/) tracking on iOS.

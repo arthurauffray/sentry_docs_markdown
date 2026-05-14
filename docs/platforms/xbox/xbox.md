@@ -11,10 +11,17 @@ Support is available on Xbox Series X|S as well as Xbox One, by adding the Sentr
 Crash collection as well as non-fatal events can be captured, on devkits as well as retail devices.
 
 
-You can also use Sentry's [Unity](/platforms/unity/game-consoles/) and [Unreal Engine SDKs](/platforms/unreal/game-consoles/) with Xbox.
+## Using with Game Engines
+
+If you're using Unity or Unreal Engine, use the engine-specific SDK instead of integrating the console SDK directly. The game engine SDKs wrap the console SDK and provide engine-specific features:
+
+- [Sentry SDK for Unity on consoles](/platforms/unity/game-consoles/) - captures C# exceptions and syncs context with native crashes
+- [Sentry SDK for Unreal Engine on consoles](/platforms/unreal/game-consoles/) - provides C++ and Blueprint APIs on top of the console SDK
+
+For custom engines or native C++ games, request access to integrate the console SDK directly as described above.
+
 
 > **Note:** Access to Sentry's error and crash reporting for consoles is a paid feature. We will review the pricing and details with you during the verification process.
-
 ----
 
 "Microsoft", "Xbox" are trademarks of the Microsoft group of companies.

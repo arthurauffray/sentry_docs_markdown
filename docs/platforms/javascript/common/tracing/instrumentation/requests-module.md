@@ -4,7 +4,7 @@
 Learn how to manually instrument your code to use Sentry's Requests module.
 
 
-As a prerequisite to setting up [Requests](/product/insights/requests/), you'll need to first [set up tracing](/tracing/). Once this is done, the JavaScript SDK will automatically instrument outgoing HTTP requests. If that doesn't fit your use case, follow this guide to manually instrument your requests.
+As a prerequisite to setting up [Requests](/product/dashboards/sentry-dashboards/outbound-api-requests/), you'll need to first [set up tracing](/tracing/). Once this is done, the JavaScript SDK will automatically instrument outgoing HTTP requests. If that doesn't fit your use case, follow this guide to manually instrument your requests.
 
 For detailed information about which data can be set, see the [Requests Module developer specifications](https://develop.sentry.dev/sdk/performance/modules/requests/).
 

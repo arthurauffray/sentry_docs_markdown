@@ -1,15 +1,10 @@
 # Set Up
 
 
-Learn how to set up Sentry's Metrics feature using our supported SDKs.
+Learn how to set up Sentry's Application Metrics using our supported SDKs.
 
 
-> **Note:** Metrics is currently in Open Beta for non-Enterprise plans running supported SDKs.
->   If you'd like access, please comment with your org slug on [this GitHub
->   discussion](https://github.com/getsentry/sentry/discussions/102275) or contact
->   us at feedback-metrics@sentry.io.
-
-To set up Sentry Metrics, use the links below for supported SDKs. After it's been set up, you'll be able to send counters, gauges, and distributions from your code and view them in Sentry with direct links to related traces.
+To set up Sentry's Application Metrics, use the links below for supported SDKs. After it's been set up, you'll be able to send counters, gauges, and distributions from your code and view them in Sentry with direct links to related traces.
 
 ## Supported SDKs
 
@@ -51,6 +46,10 @@ To set up Sentry Metrics, use the links below for supported SDKs. After it's bee
 
 - 
 - 
+- 
+
+### Elixir
+
 - 
 
 ### Mobile
@@ -122,12 +121,11 @@ To set up Sentry Metrics, use the links below for supported SDKs. After it's bee
 
 ## Upcoming SDKs
 
-We're actively working on adding Metrics functionality to additional SDKs:
+We're actively working on adding Application Metrics support to additional SDKs:
 
 - Rust
-- Elixir
 
-If you don't see your platform listed above, please reach out to us on [GitHub](https://github.com/getsentry/sentry/discussions/102275), [Discord](https://discord.gg/sentry) or contact us at [feedback-metrics@sentry.io](mailto:feedback-metrics@sentry.io), we'll get it prioritized!
+If you don't see your platform listed above, please reach out to us on [GitHub](https://github.com/getsentry/sentry/discussions/102275) or [Discord](https://discord.gg/sentry) and we'll get it prioritized.
 
 ## Best Practices
 

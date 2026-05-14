@@ -14,7 +14,7 @@ import Sentry
 
 SentrySDK.start { options in
     options.dsn = "YOUR_DSN_HERE"
-    options.enableOutOfMemoryTracking = false
+    options.enableWatchdogTerminationTracking = false
 }
 ```
 
@@ -23,6 +23,6 @@ SentrySDK.start { options in
 
 [SentrySDK startWithConfigureOptions:^(SentryOptions *options) {
     options.dsn = @"YOUR_DSN_HERE";
-    options.enableOutOfMemoryTracking = NO;
+    options.enableWatchdogTerminationTracking = NO;
 }];
 ```

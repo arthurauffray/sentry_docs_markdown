@@ -40,6 +40,11 @@ We don't recommend flushing too often, because each flush sends a network reques
 <!-- Platform-specific content: logs/options -->
 
 
+## Best Practices
+
+<!-- Platform-specific content: logs/best-practices -->
+
+
 ## Default Attributes
 
 <!-- Platform-specific content: logs/default-attributes -->

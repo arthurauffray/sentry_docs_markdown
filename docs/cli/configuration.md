@@ -26,7 +26,7 @@ You can manually create an [Organization Token](https://sentry.io/orgredirect/or
 
 You can also sign in to your Sentry account (if you're not already) and create an Auth Token directly from this page.
 
-> **Note:** Some CLI functionality, such as [Crons Monitoring](/product/crons/getting-started/cli/), is dependent on [Data Source Name (DSN)](/concepts/key-terms/dsn-explainer/) authentication.
+> **Note:** Some CLI functionality, such as [Crons Monitoring](/cli/crons/), is dependent on [Data Source Name (DSN)](/concepts/key-terms/dsn-explainer/) authentication.
 
 You can create an Auth Token from this page in one of the following three ways:
 
